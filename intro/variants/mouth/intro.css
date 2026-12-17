@@ -1,0 +1,65 @@
+/* Intro "boca", hero principal: entrada de una sola vez sobre la primera pantalla; el diente 3D sale de la boca y vuela al hueco del hero (.mx-slot). Ver intro.js. */
+.mx-intro{--mx-ease:cubic-bezier(.22,1,.36,1);--mx-blue:#1d56bc;--mx-ink:#18181b;--mx-soft:#52525b;
+  position:relative;z-index:60;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;pointer-events:none;-webkit-font-smoothing:antialiased;
+  font-family:Inter,"Inter Fallback",system-ui,sans-serif;color:var(--mx-ink)}
+.mx-intro [hidden]{display:none!important}
+.mx-intro__stage{position:fixed;left:0;top:0;width:100%;height:100vh;height:100svh;overflow:hidden;pointer-events:auto}
+.mx-intro__stage.is-clear{pointer-events:none}
+.mx-intro__stage.is-gone{visibility:hidden}
+/* Fondo del hero (info-subtle → page): al irse la boca se apaga y queda el hero de abajo. */
+.mx-intro__bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,#fff 40%,#f3f6fb 100%);will-change:opacity}
+.mx-arco{position:absolute;left:0;top:0;width:640px;height:740px;transform-origin:0 0;mix-blend-mode:multiply;will-change:transform,opacity}
+.mx-frente{mix-blend-mode:normal}
+.mx-arco__sup,.mx-arco__inf{position:absolute;left:0;width:640px;will-change:transform}
+.mx-arco__sup{top:0;height:368px}.mx-arco__inf{top:368px;height:372px}
+.mx-arco img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.mx-canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+
+.mx-intro__ui{position:absolute;inset:0;pointer-events:none;will-change:transform,opacity}
+.mx-intro__logo{position:absolute;left:50%;top:30px;height:clamp(28px,2.5vw,36px);width:auto;transform:translateX(-50%);display:block}
+/* Título como el de medilens: Inter 400, apretado, la segunda mitad en azul. */
+.mx-intro__titulo{position:absolute;left:0;right:0;top:clamp(84px,11vh,104px);margin:0;padding:0 24px;text-align:center;font-weight:400;
+  font-size:clamp(44px,5.6vw,84px);line-height:1;letter-spacing:-.045em;color:var(--mx-ink);text-wrap:balance}
+.mx-intro__titulo span{color:var(--mx-blue)}
+
+/* Chip "Tooth 30" sobre el molar al principio. */
+.mx-intro__chip{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,opacity}
+.mx-intro__chip-txt{position:absolute;left:0;bottom:44px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 10px;border-radius:999px;
+  background:#fff;color:var(--mx-ink);font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 0 0 1px rgba(9,9,11,.05),0 8px 20px -6px rgba(29,86,188,.28)}
+.mx-intro__chip-txt i{width:8px;height:8px;border-radius:50%;background:var(--mx-blue);box-shadow:0 0 0 3px rgba(29,86,188,.18)}
+.mx-intro__chip-linea{position:absolute;left:-.5px;bottom:4px;width:1px;height:40px;background:linear-gradient(var(--mx-blue),rgba(29,86,188,0));transform-origin:top}
+.mx-intro__chip::after{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--mx-blue)}
+
+.mx-intro__cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:44px;padding:4px 18px 4px 4px;
+  border:0;border-radius:999px;background:rgba(255,255,255,.8);color:var(--mx-soft);font:500 13px/1 Inter,"Inter Fallback",system-ui,sans-serif;cursor:pointer;
+  box-shadow:0 0 0 1px rgba(24,24,27,.06),0 1px 2px rgba(24,40,72,.06);transition:background-color 150ms ease}
+.mx-intro__flecha{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--mx-blue);color:#fff}
+.mx-intro__flecha svg{display:block}
+.mx-intro button:focus-visible{outline:2px solid var(--mx-blue);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.mx-intro__cue:hover{background:#fff}}
+
+/* Hueco del hero, arriba de "Included": el diente queda chico, flotando. */
+.mx-slot{display:block;width:104px;height:104px;margin:0 auto 4px}
+.mx-hueco{position:relative;width:100%;height:100%}
+.mx-hueco img{position:absolute;left:50%;top:0;height:100%;width:auto;transform:translateX(-50%)}
+
+@media (prefers-reduced-motion:no-preference){
+  .mx-intro.is-ready .mx-intro__logo{animation:mx-sube-x .8s var(--mx-ease) .1s backwards}
+  .mx-intro.is-ready .mx-intro__titulo{animation:mx-sube .9s var(--mx-ease) .2s backwards}
+  .mx-intro.is-ready .mx-intro__cue{animation:mx-sube-x .8s var(--mx-ease) .6s backwards}
+  .mx-intro.is-3d .mx-intro__chip-txt{animation:mx-sube-x .6s var(--mx-ease) .5s backwards}
+  .mx-intro.is-3d .mx-intro__chip-linea{animation:mx-crece .5s var(--mx-ease) .4s backwards}
+  .mx-intro.is-ready .mx-intro__flecha svg{animation:mx-bob 1.6s ease-in-out 1.6s infinite alternate}
+}
+@keyframes mx-sube{from{opacity:0;transform:translateY(14px)}}
+@keyframes mx-sube-x{from{opacity:0;transform:translate(-50%,10px)}}
+@keyframes mx-crece{from{transform:scaleY(0)}}
+@keyframes mx-bob{to{transform:translateY(3px)}}
+
+@media (max-width:767px){
+  .mx-intro__logo{top:24px}
+  .mx-intro__titulo{top:72px;font-size:38px;line-height:1.05}
+  .mx-intro__titulo span{display:block}
+  .mx-intro__cue{bottom:24px}
+  .mx-slot{width:64px;height:64px;margin-bottom:2px}
+}

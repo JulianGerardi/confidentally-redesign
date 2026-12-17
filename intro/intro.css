@@ -1,0 +1,126 @@
+/* Intro 3D, versión clara (ronda 6). Pista de scroll + escenario sticky; el hero queda debajo por el margin negativo.
+   Fondo pastel del login de la plataforma, logo entero arriba, diente envuelto por sus órbitas, puntos de hallazgo que
+   abren la píldora del modo voz al pasar el mouse (o al tocarlos) y "Scroll to website" abajo (ver DECISIONES.md). */
+.cx-intro{--cx-ease:cubic-bezier(.23,1,.32,1);--cx-blue:#1d56bc;--cx-y:47%;
+  --cx-ink:#09090b;--cx-ink-soft:#3f3f46;--cx-muted:#f4f4f5;
+  position:relative;z-index:60;height:220vh;margin-bottom:-100vh;pointer-events:none;-webkit-font-smoothing:antialiased;
+  font-family:Inter,"Inter Fallback",system-ui,sans-serif}
+.cx-intro [hidden]{display:none!important}
+.cx-intro__stage{position:sticky;top:0;height:100vh;overflow:hidden;pointer-events:auto;will-change:opacity;
+  background:linear-gradient(160deg,#f7faff 0%,#e3edff 100%)}
+.cx-intro__stage.is-gone{visibility:hidden;pointer-events:none}
+/* salida: una vez pasado el umbral se completa sola, con el hero subiendo debajo */
+.cx-intro__stage.is-leaving{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 450ms var(--cx-ease),visibility 0s linear 450ms}
+.cx-intro__stage:not(.is-leaving){transition:opacity 300ms var(--cx-ease)}
+
+/* Fondo: el degradé del login (info-subtle → info-strong-bg) con manchas pastel que derivan lento. */
+.cx-intro__bg{position:absolute;inset:0;pointer-events:none}
+.cx-intro__blob{position:absolute;border-radius:50%;will-change:transform}
+.cx-intro__blob--1{left:50%;top:var(--cx-y);width:70vmax;height:70vmax;margin:-35vmax 0 0 -35vmax;background:radial-gradient(closest-side,rgba(47,116,245,.2),rgba(47,116,245,0))}
+.cx-intro__blob--2{left:-14vmax;top:-18vmax;width:62vmax;height:62vmax;background:radial-gradient(closest-side,rgba(186,170,255,.5),rgba(186,170,255,0))}
+.cx-intro__blob--3{right:-16vmax;bottom:-22vmax;width:64vmax;height:64vmax;background:radial-gradient(closest-side,rgba(125,211,252,.5),rgba(125,211,252,0))}
+.cx-intro__halo{position:absolute;left:50%;top:50%;width:min(70vh,92vw);height:min(70vh,92vw);transform:translate(-50%,-50%);border-radius:50%;will-change:transform;
+  background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,.55) 52%,rgba(95,208,255,.12) 78%,rgba(95,208,255,0))}
+.cx-intro__canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cx-intro__luz{position:absolute;left:50%;top:var(--cx-y);width:180vmax;height:180vmax;border-radius:50%;opacity:0;pointer-events:none;will-change:transform,opacity;
+  transform:translate(-50%,-50%) scale(.25);background:radial-gradient(closest-side,var(--cx-page,#f7faff) 58%,rgba(58,160,224,.25) 76%,rgba(29,86,188,0) 100%)}
+.cx-intro__ui{position:absolute;inset:0;will-change:transform,opacity}
+
+/* Logo entero (isotipo + CONFIDENTALLY), el mismo archivo que usa el login. */
+.cx-intro__logo{position:absolute;left:50%;top:32px;height:clamp(36px,3.9vw,56px);width:auto;transform:translateX(-50%);display:block}
+
+/* Hallazgos: un punto que late sobre el diente (área de toque de 44 px); al acercar el mouse, tocarlo o enfocarlo sale la
+   píldora del modo voz (PILDORA + BOLA + TRAMO + Pill) y la guía se dibuja desde la píldora hasta el punto. */
+.cx-intro__notas{position:absolute;inset:0;pointer-events:none}
+.cx-intro__guias{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cx-intro__guias line{stroke:var(--cx-blue);stroke-opacity:.6;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 120ms var(--cx-ease)}
+.cx-intro__guias line.is-open{stroke-dashoffset:0;transition:stroke-dashoffset 200ms var(--cx-ease) 40ms}
+.cx-intro__pin{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;
+  background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cx-intro__pin-bola{position:relative;display:block;width:12px;height:12px;border-radius:50%;
+  box-shadow:0 0 0 2px #fff,0 0 0 6px rgba(var(--tr),.16),0 0 16px 3px rgba(var(--tr),.5);transition:transform 160ms var(--cx-ease)}
+.cx-intro__pin-bola::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(var(--tr),.7);opacity:0;transform:scale(.6)}
+.cx-intro__pin.is-open .cx-intro__pin-bola{transform:scale(1.3)}
+.cx-intro__pin.is-open .cx-intro__pin-bola::before{animation:none;opacity:.6;transform:scale(1)}
+.cx-intro.is-ui-off .cx-intro__pin{visibility:hidden}
+.cx-intro__pin--ok{--tr:26,128,77;background:#1a804d}.cx-intro__pin--info{--tr:29,86,188;background:#1d56bc}.cx-intro__pin--warn{--tr:153,102,13;background:#99660d}
+.cx-intro__nota{position:absolute;left:0;top:0}
+.cx-intro__nota.is-open{z-index:2}
+.cx-intro__nota .cx-nota{opacity:0;transform:translate3d(var(--dx,0),var(--dy,6px),0) scale(.97);transform-origin:var(--o,50% 50%);
+  transition:opacity 120ms var(--cx-ease),transform 120ms var(--cx-ease)}
+.cx-intro__nota[data-lado=izq]{--dx:8px;--dy:0;--o:100% 50%}.cx-intro__nota[data-lado=der]{--dx:-8px;--dy:0;--o:0 50%}
+.cx-intro__nota[data-lado=arriba]{--dy:6px;--o:50% 100%}.cx-intro__nota[data-lado=abajo]{--dy:-6px;--o:50% 0}
+.cx-intro__nota.is-open .cx-nota{opacity:1;transform:none;transition-duration:180ms}
+.cx-nota{display:flex;align-items:center;gap:10px;height:44px;padding:4px 14px 4px 4px;border-radius:999px;background:#fff;white-space:nowrap;
+  font-size:13px;line-height:1;color:var(--cx-ink);box-shadow:0 0 0 1px rgba(9,9,11,.05),0 4px 6px -1px rgba(9,20,54,.08),0 12px 28px -6px rgba(29,86,188,.18)}
+.cx-nota__bola{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex-shrink:0;border-radius:50%;color:#fff;font-size:13px;font-weight:700}
+.cx-nota__tramo{display:flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;background:var(--cx-muted);color:var(--cx-ink-soft);font-weight:500}
+.cx-nota__cond{font-weight:500}
+.cx-nota__estado{display:inline-flex;align-items:center;padding:1px 8px;border:1px solid;border-radius:999px;font-size:11px;font-weight:600;line-height:16px}
+.cx-nota__estado--ok{border-color:#1a804d;background:#f0fcf5;color:#1a804d}
+.cx-nota__estado--info{border-color:#174596;background:#f0f5ff;color:#174596}
+.cx-nota__estado--warn{border-color:#99660d;background:#fffaf0;color:#99660d}
+.cx-intro:not(.is-anclado) .cx-intro__notas{visibility:hidden}
+
+/* Póster: el diente horneado mientras carga three.js; se funde cuando el canvas ya pintó. */
+.cx-intro__poster{transition:opacity 600ms var(--cx-ease)}
+.cx-intro__poster.is-out{opacity:0}
+
+/* "Scroll to website": píldora como las del modo voz, con la flecha en la bola azul. */
+.cx-intro__cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:44px;padding:4px 18px 4px 4px;
+  border:0;border-radius:999px;background:rgba(255,255,255,.72);color:var(--cx-ink-soft);font:500 13px/1 Inter,"Inter Fallback",system-ui,sans-serif;cursor:pointer;
+  box-shadow:0 0 0 1px rgba(9,9,11,.05),0 1px 2px rgba(9,20,54,.06);transition:background-color 150ms ease}
+.cx-intro__flecha{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--cx-blue);color:#fff}
+.cx-intro__flecha svg{display:block}
+.cx-intro button:focus-visible{outline:2px solid var(--cx-blue);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.cx-intro__cue:hover{background:#fff}}
+
+/* Entrada al cargar: fondo, diente, logo y la píldora de scroll; los hallazgos aparecen de a uno cuando ya están anclados. */
+@media (prefers-reduced-motion:no-preference){
+  .cx-intro.is-ready .cx-intro__blob--1{animation:cx-fade 1.4s var(--cx-ease) backwards}
+  .cx-intro.is-ready .cx-intro__blob--2{animation:cx-fade 1.4s var(--cx-ease) backwards,cx-deriva 16s ease-in-out 1.4s infinite alternate}
+  .cx-intro.is-ready .cx-intro__blob--3{animation:cx-fade 1.4s var(--cx-ease) backwards,cx-deriva 19s ease-in-out 1.4s infinite alternate-reverse}
+  .cx-intro.is-ready .cx-intro__canvas{animation:cx-rise-big 1.2s var(--cx-ease) .1s backwards}
+  .cx-intro.is-ready .cx-intro__fallback{animation:cx-fade 1.2s var(--cx-ease) .1s backwards}
+  .cx-intro.is-ready .cx-intro__logo{animation:cx-rise-x .8s var(--cx-ease) .3s backwards}
+  .cx-intro.is-ready .cx-intro__cue{animation:cx-rise-x .8s var(--cx-ease) .6s backwards}
+  .cx-intro.is-ready .cx-intro__flecha svg{animation:cx-bob 1.6s ease-in-out 1.6s infinite alternate}
+  .cx-intro.is-anclado .cx-intro__pin-bola{animation:cx-pop .35s var(--cx-ease) backwards;animation-delay:calc(900ms + var(--i) * 80ms)}
+  /* la pista: cada punto late despacio, de a uno, para invitar a pasar el mouse */
+  .cx-intro.is-anclado .cx-intro__pin-bola::before{animation:cx-pulso 2.8s var(--cx-ease) infinite;animation-delay:calc(1500ms + var(--i) * 600ms)}
+  .cx-intro.is-paused .cx-intro__blob,.cx-intro.is-paused .cx-intro__flecha svg,.cx-intro.is-paused .cx-intro__pin-bola::before{animation-play-state:paused}
+}
+@keyframes cx-fade{from{opacity:0}}
+@keyframes cx-rise-big{from{opacity:0;transform:translateY(16px)}}
+@keyframes cx-rise-x{from{opacity:0;transform:translate(-50%,10px)}}
+@keyframes cx-deriva{to{transform:translate(4vmax,-3vmax)}}
+@keyframes cx-bob{to{transform:translateY(3px)}}
+@keyframes cx-pop{from{opacity:0;transform:scale(.6)}}
+@keyframes cx-pulso{0%{opacity:.7;transform:scale(.6)}70%,100%{opacity:0;transform:scale(1.9)}}
+
+/* Sin WebGL: el diente horneado en imagen, mismo lugar y tamaño. */
+/* tooth-static.webp se hornea a 1040×846 con el encuadre de escritorio: alto de la imagen = alto del escenario. */
+.cx-intro__fallback{position:absolute;left:50%;top:50%;width:calc(100vh * 1.229);transform:translate(-50%,-50%);pointer-events:none}
+.cx-intro__fallback img{display:block;width:100%;height:auto}
+
+/* ?bake: sólo el diente, sobre transparente, para hornear tooth-static.webp */
+.cx-intro.is-bake .cx-intro__stage{background:none}
+.cx-intro.is-bake .cx-intro__bg,.cx-intro.is-bake .cx-intro__ui,.cx-intro.is-bake .cx-intro__poster{display:none}
+
+@media (max-width:767px){
+  .cx-intro{--cx-y:46%}
+  .cx-intro__logo{top:26px}
+  .cx-nota{height:36px;gap:8px;padding:3px 10px 3px 3px;font-size:12px}
+  .cx-nota__bola{width:30px;height:30px;font-size:12px}
+  .cx-nota__tramo{height:30px;padding:0 10px}
+  .cx-intro__cue{bottom:24px}
+}
+/* encuadre de teléfono (cámara más lejos, ver redimensionar en intro.js; 390×844 ≈ 5.8/8.1) */
+@media (max-aspect-ratio:3/4){.cx-intro__fallback{width:calc(72vh * 1.229)}}
+@media (prefers-reduced-motion:reduce){
+  .cx-intro__stage,.cx-intro__stage:not(.is-leaving){transition:none}
+  .cx-intro__nota .cx-nota{transform:none}
+  .cx-intro__guias line,.cx-intro__guias line.is-open{transition:none}
+  .cx-intro__pin-bola{transition:none}
+  .cx-intro__pin-bola::before{opacity:.45;transform:scale(1)}
+}

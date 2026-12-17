@@ -1,0 +1,104 @@
+/* Intro, variante "dentalo" (ref/dribbble/dentalo-2.png): diente con cintas azules al centro y datos del producto en dos columnas. */
+.dx-intro{--dx-ease:cubic-bezier(.22,1,.36,1);--dx-blue:#1d56bc;--dx-ink:#09090b;--dx-ink-soft:#3f3f46;--dx-ink-medium:#52525b;--dx-line:#e4e4e7;
+  --dx-page:#f8fbff;--dx-cy:52%;
+  position:relative;z-index:60;height:220vh;margin-bottom:-100vh;pointer-events:none;-webkit-font-smoothing:antialiased;
+  font-family:Inter,"Inter Fallback",system-ui,sans-serif;color:var(--dx-ink)}
+.dx-intro [hidden]{display:none!important}
+.dx-stage{position:sticky;top:0;height:100vh;overflow:hidden;pointer-events:auto;background:var(--dx-page)}
+.dx-stage.is-gone{visibility:hidden;pointer-events:none}
+.dx-stage.is-leaving{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 450ms var(--dx-ease),visibility 0s linear 450ms}
+.dx-stage:not(.is-leaving){transition:opacity 300ms var(--dx-ease)}
+
+/* fondo casi blanco con un brillo celeste muy suave detrás del diente */
+.dx-glow{position:absolute;left:50%;top:var(--dx-cy);width:min(110vh,96vw);height:min(110vh,96vw);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(198,224,255,.55),rgba(227,237,255,.35) 45%,rgba(248,251,255,0))}
+.dx-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dx-fallback{position:absolute;left:50%;top:var(--dx-cy);width:var(--dx-img,600px);transform:translate(-50%,-50%);pointer-events:none}
+.dx-fallback img{display:block;width:100%;height:auto}
+.dx-poster{transition:opacity 600ms var(--dx-ease)}
+.dx-poster.is-out{opacity:0}
+
+/* destello de cuatro puntas sobre la corona */
+.dx-spark{position:absolute;left:0;top:0;width:72px;height:72px;margin:-36px 0 0 -36px;pointer-events:none;color:#8fd2ff;
+  filter:drop-shadow(0 0 6px rgba(90,184,240,.9)) drop-shadow(0 0 16px rgba(47,116,245,.45))}
+.dx-spark svg{display:block;width:100%;height:100%}
+.dx-spark--2{width:30px;height:30px;margin:-15px 0 0 -15px}
+
+.dx-ui{position:absolute;inset:0}
+.dx-ui>*{will-change:transform,opacity}
+
+/* logo sobre una línea divisoria, como el separador de Amigo */
+.dx-top{position:absolute;left:max(40px,6vw);right:max(40px,6vw);top:28px;display:flex;align-items:center;gap:24px}
+.dx-top i{flex:1;height:1px;background:linear-gradient(90deg,rgba(199,217,251,0),#c7d9fb)}
+.dx-top i:last-child{background:linear-gradient(90deg,#c7d9fb,rgba(199,217,251,0))}
+.dx-logo{display:block;height:clamp(30px,2.6vw,40px);width:auto}
+
+.dx-grid{position:absolute;left:max(48px,7vw);right:max(48px,7vw);top:max(120px,15vh);bottom:max(56px,8vh);display:grid;grid-template-columns:minmax(0,360px) 1fr minmax(0,320px)}
+.dx-col{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.dx-col--l{grid-column:1}.dx-col--r{grid-column:3}
+.dx-eyebrow{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:9999px;background:#fff;box-shadow:inset 0 0 0 1px var(--dx-line);
+  font-size:12px;line-height:1;font-weight:500;color:var(--dx-ink-soft);white-space:nowrap}
+.dx-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dx-blue)}
+.dx-h{margin:20px 0 0;font-size:clamp(30px,2.8vw,40px);line-height:1.12;font-weight:400;letter-spacing:-.028em;text-wrap:balance}
+.dx-h span{color:var(--dx-blue)}
+
+.dx-stats{display:flex;flex-direction:column;gap:clamp(24px,4.4vh,44px);margin:0}
+.dx-stat{margin:0}
+.dx-num{display:block;font-size:clamp(40px,3.9vw,56px);line-height:1;font-weight:400;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--dx-ink)}
+.dx-num b{font-weight:400;color:var(--dx-blue)}
+.dx-cap{display:block;margin-top:10px;max-width:26ch;font-size:14px;line-height:1.5;color:var(--dx-ink-medium);text-wrap:pretty}
+.dx-cap::before{content:"";display:block;width:24px;height:1px;margin-bottom:10px;background:#8eaadd}
+.dx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.dx-copy p{margin:0;max-width:34ch;font-size:15px;line-height:1.6;color:var(--dx-ink-medium);text-wrap:pretty}
+.dx-cue{display:inline-flex;align-items:center;gap:10px;height:44px;margin-top:24px;padding:4px 18px 4px 4px;border:0;border-radius:999px;background:var(--dx-blue);color:#fff;
+  font:500 13px/1 Inter,"Inter Fallback",system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 20px -8px rgba(29,86,188,.55);transition:background-color 150ms ease}
+.dx-cue__flecha{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16)}
+.dx-cue__flecha svg{display:block}
+.dx-intro button:focus-visible{outline:2px solid var(--dx-blue);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.dx-cue:hover{background:#1a4da9}}
+
+@media (prefers-reduced-motion:no-preference){
+  .dx-intro.is-ready .dx-glow{animation:dx-fade 1.4s var(--dx-ease) backwards}
+  .dx-intro.is-ready .dx-canvas,.dx-intro.is-ready .dx-fallback{animation:dx-rise 1.2s var(--dx-ease) .1s backwards}
+  .dx-intro.is-ready .dx-top{animation:dx-fade .8s var(--dx-ease) .2s backwards}
+  .dx-intro.is-ready .dx-col>*{animation:dx-rise .8s var(--dx-ease) backwards;animation-delay:calc(.35s + var(--i,0) * 90ms)}
+  .dx-intro.is-ready .dx-spark{animation:dx-pop .6s var(--dx-ease) 1s backwards}
+  .dx-intro.is-ready .dx-spark svg{animation:dx-twinkle 3.2s ease-in-out 1.6s infinite}
+  .dx-intro.is-ready .dx-spark--2 svg{animation-delay:2.6s}
+  .dx-intro.is-ready .dx-cue__flecha svg{animation:dx-bob 1.6s ease-in-out 1.6s infinite alternate}
+  .dx-intro.is-paused :is(.dx-spark svg,.dx-cue__flecha svg){animation-play-state:paused}
+}
+@keyframes dx-fade{from{opacity:0}}
+@keyframes dx-rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes dx-pop{from{opacity:0;transform:scale(.4)}}
+@keyframes dx-twinkle{0%,100%{transform:scale(1) rotate(0)}45%{transform:scale(.72) rotate(12deg);opacity:.75}}
+@keyframes dx-bob{to{transform:translateY(3px)}}
+
+/* ?bake: sólo el diente y las cintas, cuadrado de 1000 px sobre transparente, para tooth-static.webp */
+.dx-intro.is-bake .dx-stage{width:1000px;height:1000px;background:none}
+.dx-intro.is-bake :is(.dx-glow,.dx-ui,.dx-poster,.dx-spark){display:none}
+
+/* teléfono: titular arriba, diente al medio, datos en 2 × 2 abajo y el botón al pie */
+@media (max-width:767px){
+  .dx-top{top:22px;left:20px;right:20px;gap:16px}
+  .dx-logo{height:28px}
+  .dx-grid{left:20px;right:20px;top:76px;bottom:88px;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;column-gap:16px}
+  .dx-col{display:contents}
+  .dx-head{grid-column:1/-1;grid-row:1;text-align:center}
+  .dx-h{margin-top:12px;font-size:26px}
+  .dx-stats{grid-row:3;gap:18px}
+  .dx-col--l .dx-stats{grid-column:1}.dx-col--r .dx-stats{grid-column:2;grid-row:3}
+  .dx-num{font-size:34px}
+  .dx-cap{margin-top:6px;font-size:12px;line-height:1.4}
+  .dx-cap::before{margin-bottom:6px;width:18px}
+  .dx-copy{position:absolute;left:50%;bottom:-68px;transform:translateX(-50%)}
+  .dx-copy p{display:none}
+  .dx-cue{margin:0;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(29,86,188,.55)}
+  .dx-spark{width:48px;height:48px;margin:-24px 0 0 -24px}
+}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){
+  .dx-intro.is-ready .dx-copy{animation:dx-rise-x .8s var(--dx-ease) .7s backwards}
+}
+@keyframes dx-rise-x{from{opacity:0;transform:translate(-50%,10px)}}
+@media (prefers-reduced-motion:reduce){.dx-stage,.dx-stage:not(.is-leaving){transition:none}}

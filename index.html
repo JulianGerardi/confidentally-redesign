@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentally · Every visit documented. Every decision defended.</title>
+<meta name="description" content="Cloud-based clinical records for dental practices. Chart in real time or after the visit, get consents signed on screen and close every visit with a signed note. HIPAA compliant.">
+<script>document.documentElement.classList.add('js','intro-wait')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lines/Line2.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lines/LineMaterial.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lines/LineGeometry.js" crossorigin>
+<!-- default intro: intro/variants/mouth/; ?intro=<key> loads another variant, ?intro=current the previous intro/ (gallery: intro-variants.html) -->
+<script>{const k=new URLSearchParams(location.search).get('intro'),v=k=='current'?'':['medilens','dentalo','oravieo','smilix','vista'].includes(k)?k:'mouth',d=v?`intro/variants/${v}/`:'intro/';document.documentElement.dataset.introKey=v||'current';window.__introDir=d;document.write(`<link rel="modulepreload" href="${d}intro.js"><link rel="preload" href="${v=='smilix'?d+'tooth':'intro/molar'}.bin" as="fetch" crossorigin><link rel="preload" href="intro/logo-${v=='oravieo'?'white':'full'}.png" as="image"><link rel="stylesheet" href="${d}intro.css">`)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens: 09-final/PLATFORM-TOKENS.md (red-dental-studio src/index.css) */
+/* metric-matched fallback so the Inter swap does not move text */
+@font-face{font-family:"Inter Fallback";src:local("Arial");size-adjust:107.4%;ascent-override:90.2%;descent-override:22.48%;line-gap-override:0%}
+:root{
+--blue:#1d56bc;--blue-hover:#1a4da9;--blue-active:#174596;--blue-glow:#2f74f5;--blue-sky:#37a9e1;
+--grad:linear-gradient(135deg,#1e58be 0%,#37a9e1 100%);
+--info-subtle:#f7faff;--info-bg:#f0f5ff;--info-strong:#e3edff;--info-line:#c7d9fb;--info-line-strong:#8eaadd;
+--ink:#09090b;--ink-soft:#3f3f46;--ink-medium:#52525b;--ink-muted:#71717a;--ink-faint:#a1a1aa;
+--page:#fafbfe;--card:#fff;--muted-bg:#f4f4f5;--line:#e4e4e7;--line-soft:#f1f1f4;--line-strong:#d4d4d8;
+--ok:#1a804d;--ok-bg:#f0fcf5;
+/* platform dark theme (:root.dark) */
+--dk-bg:#121212;--dk-card:#1f1f1f;--dk-pop:#262626;--dk-line:rgba(255,255,255,.08);--dk-border:#363636;--dk-hover:#2e2e2e;
+--dk-ink:#e0e0e0;--dk-soft:#d1d1d1;--dk-muted:#949494;--dk-primary:#3578bb;--dk-primary-hover:#336ba3;--dk-light:#243142;--dk-light-fg:#87aad9;
+--r-md:6px;--r-lg:8px;--r-xl:11.2px;--r-2xl:14.4px;
+--shadow-xs:0 1px 2px 0 rgb(0 0 0/.05);
+--shadow-panel:0 1px 2px 0 rgb(16 24 40/.06),0 1px 3px 0 rgb(16 24 40/.08);
+--shadow-floating:0 1px 2px 0 rgb(16 24 40/.04),0 4px 16px -2px rgb(16 24 40/.10);
+--shadow-floating-dk:0 0 0 1px rgb(255 255 255/.09),0 8px 24px -4px rgb(0 0 0/.5);
+--shadow-shot:0 24px 60px rgb(29 86 188/.12),0 0 0 1px #f1f1f4;
+--ease:cubic-bezier(.22,1,.36,1);--ease-io:cubic-bezier(.77,0,.175,1);--t1:120ms;--t2:220ms;--t3:320ms;
+--col:1152px;--content:1152px;--section:112px;--gut:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:Inter,"Inter Fallback",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--page);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:none}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:var(--r-md)}
+.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:90;border-radius:var(--r-md)}
+.skip:focus{left:8px}
+.wrap{width:min(var(--content),calc(100% - 2*var(--gut)));margin:0 auto}
+.col{width:min(var(--col),calc(100% - 2*var(--gut)));margin:0 auto}
+.sec{padding-top:var(--section)}
+
+/* type: stepped sizes, whole pixels */
+.h1{font-size:68px;line-height:1.06;font-weight:400;letter-spacing:-.035em;text-wrap:balance}
+.h2{font-size:48px;line-height:1.12;font-weight:400;letter-spacing:-.028em;text-wrap:balance;max-width:30ch}
+.h3{font-size:32px;line-height:1.2;font-weight:400;letter-spacing:-.022em;text-wrap:balance}
+.accent{color:var(--blue)}
+.lead{font-size:17px;line-height:1.65;color:var(--ink-medium);text-wrap:pretty;max-width:680px}
+.ct{font-size:16px;line-height:24px;font-weight:500;color:var(--ink)}
+.cd{font-size:14px;line-height:22px;color:var(--ink-muted);text-wrap:pretty}
+.head{display:flex;flex-direction:column;align-items:center;text-align:center}
+.head .h2{margin-top:20px}
+.head .lead{margin-top:20px;text-wrap:balance}
+.head>.btn,.head>.more{margin-top:32px}
+.head.left{align-items:flex-start;text-align:left}
+.head.left .h2{max-width:18ch}
+.head.left .lead{text-wrap:pretty}
+
+/* eyebrow pill */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:9999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:12px;line-height:1;font-weight:500;color:var(--ink-soft);white-space:nowrap}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);flex:none}
+.eyebrow.dark{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--dk-line);color:var(--dk-soft)}
+.eyebrow.dark::before{background:var(--dk-light-fg)}
+
+/* buttons = platform button.tsx: md 32 / lg 36 / lg@coarse 44 ("xl"), 13px, 500, rounded-md, symmetric padding, colors only */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 16px;border:1px solid transparent;border-radius:var(--r-md);font:500 13px/1 Inter,"Inter Fallback",ui-sans-serif,system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color var(--t1) var(--ease),border-color var(--t1) var(--ease),color var(--t1) var(--ease)}
+.btn.md{height:32px;padding:0 12px;gap:6px}
+.btn.xl{height:44px}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:active{background:var(--blue-active)}
+.btn-secondary{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-secondary:active{background:var(--line)}
+.btn-primary.dk{background:var(--dk-primary)}
+.btn-secondary.dk{background:var(--dk-card);color:var(--dk-soft);border-color:var(--dk-border)}
+.more{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:500;color:var(--blue)}
+.more .i{transition:transform var(--t2) var(--ease)}
+
+/* platform pill md */
+.pill{display:inline-flex;align-items:center;gap:4px;height:21px;padding:0 10px;border:1px solid;border-radius:9999px;font-size:11px;line-height:1;font-weight:600;white-space:nowrap}
+.pill .i{width:12px;height:12px}
+.pill-info{color:var(--blue-active);border-color:var(--blue-active);background:var(--info-bg)}
+.pill-ok{color:var(--ok);border-color:var(--ok);background:var(--ok-bg)}
+
+/* floating screenshot */
+.shot{position:absolute;background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-floating),0 0 0 1px rgb(16 24 40/.04);overflow:hidden}
+.shot img{width:100%;height:auto}
+/* fade where a screenshot bleeds out of its card; text sits above it */
+
+/* ===== 01 hero ===== */
+.s1{position:relative;background:#fff;overflow:hidden}
+.glow{position:absolute;left:50%;top:-180px;width:900px;height:520px;margin-left:-450px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,116,245,.16),rgba(55,169,225,.06) 60%,transparent);pointer-events:none}
+/* the glow fades in from the hero's top edge, so it never shows a hard line while the intro hands off */
+.glow{-webkit-mask-image:linear-gradient(transparent 180px,#000 320px);mask-image:linear-gradient(transparent 180px,#000 320px)}
+:root{--hdr:72px}
+html{scroll-padding-top:var(--hdr)}
+#top{scroll-margin-top:calc(-1 * var(--hdr))}
+.s1{padding-top:var(--hdr)}
+/* sticky header: hidden during the intro; the glass layer fades in once the hero top passes under it */
+.hdr{position:fixed;left:0;right:0;top:0;z-index:70;transition:transform var(--t3) var(--ease),opacity var(--t3) var(--ease)}
+.hdr::before{content:"";position:absolute;inset:0;background:rgb(255 255 255/.78);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:0 1px 0 rgb(16 24 40/.07),0 6px 16px -8px rgb(16 24 40/.10);opacity:0;transition:opacity var(--t2) var(--ease);pointer-events:none}
+.hdr.solid::before{opacity:1}
+.intro-wait .hdr,[data-intro=active] .hdr{opacity:0;transform:translateY(-100%);visibility:hidden;pointer-events:none;transition:transform var(--t3) var(--ease),opacity var(--t3) var(--ease),visibility 0s linear var(--t3)}
+.hdr-sen{position:absolute;left:0;top:8px;width:1px;height:1px;pointer-events:none}
+.nav{position:relative;display:flex;align-items:center;justify-content:space-between;height:var(--hdr)}
+.nav-logo{display:block;border-radius:var(--r-md)}
+.nav-logo img{width:212px;height:40px}
+.nav-menu{display:none;width:36px;height:36px;padding:0;place-items:center;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;color:var(--ink);cursor:pointer;transition:background-color var(--t1) var(--ease)}
+.nav-menu:active{background:var(--line)}
+/* small screens: the section links open in a top sheet */
+.mnav{position:fixed;inset:0;z-index:80;visibility:hidden;transition:visibility 0s linear var(--t3)}
+.mnav.open{visibility:visible;transition:none}
+.mnav-bg{position:absolute;inset:0;background:rgb(9 9 11/.32);opacity:0;transition:opacity var(--t3) var(--ease)}
+.mnav-sheet{position:absolute;left:0;right:0;top:0;padding:16px var(--gut) 24px;background:#fff;border-radius:0 0 var(--r-2xl) var(--r-2xl);box-shadow:var(--shadow-floating);transform:translateY(-100%);transition:transform var(--t3) cubic-bezier(.23,1,.32,1)}
+.mnav.open .mnav-bg{opacity:1}
+.mnav.open .mnav-sheet{transform:none}
+.mnav-top{display:flex;align-items:center;justify-content:space-between;height:40px}
+.mnav ul{margin-top:16px;display:flex;flex-direction:column}
+.mnav ul a{display:flex;align-items:center;height:48px;padding:0 4px;border-bottom:1px solid var(--line-soft);font-size:16px;font-weight:500;color:var(--ink)}
+.mnav .btn{margin-top:20px;width:100%}
+.mnav .btn+.btn{margin-top:8px}
+.nav-r{display:flex;align-items:center;gap:20px}
+.nav ul{display:flex;gap:2px}
+.nav ul a{display:inline-flex;white-space:nowrap;align-items:center;height:36px;padding:0 10px;border-radius:var(--r-md);font-size:14px;font-weight:500;color:var(--ink-soft);transition:color var(--t1) var(--ease),background-color var(--t1) var(--ease)}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:40px}
+.latest{position:relative;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 6px;background:#fff;border-radius:9999px;box-shadow:inset 0 0 0 1px var(--line),var(--shadow-xs);font-size:13px;font-weight:500;color:var(--ink-soft);isolation:isolate}
+.latest .i{color:var(--ink-faint);transition:transform var(--t2) var(--ease),color var(--t2) var(--ease)}
+.latest::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(90deg,var(--blue),var(--blue-sky),var(--blue-glow),var(--blue));background-size:300% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity var(--t2) var(--ease);pointer-events:none;z-index:-1}
+.hero .h1{margin-top:20px}
+.h1 .ln{display:block}
+.hero .lead{margin-top:20px;max-width:760px;text-wrap:balance}
+.hero-cta{margin-top:28px;display:flex;gap:12px;align-items:center;justify-content:center}
+/* hero laptop, top-down: screen on (blue glow) → dentist's hands → idle typing; scroll-linked (DECISIONES 2026-12-16 r15) */
+.s1{padding-top:0;overflow:clip}
+.hero{z-index:2}
+.lap{position:relative;height:calc(100svh + 115vh)}
+.lap-pin{position:sticky;top:0;height:100svh;padding-top:var(--hdr);overflow:hidden;display:flex;flex-direction:column}
+.lap-room{position:relative;flex:1;min-height:0;container-type:size;--fw:min(140vw,200vh,(100cqh - 28px) * 5.57);--fh:calc(var(--fw) * .429);transition:opacity .9s var(--ease)}
+.lap-f{position:absolute;left:50%;width:var(--fw);height:var(--fh);margin-left:calc(var(--fw) / -2);top:max(calc(28px - var(--fh) * .503),calc(100% - var(--fh)));pointer-events:none}
+.lap-f>*{position:absolute}
+.lap-f>img{inset:0;width:100%;height:100%}
+.lap-f>.on{opacity:var(--g,0)}
+.lap-f>img{-webkit-mask:linear-gradient(transparent 38%,#000 48%);mask:linear-gradient(transparent 38%,#000 48%)}
+/* screen light: the lid strip (x 33.5–66.5 %, y 50.3–58 % of the frame) lights up and spills up/out, plus a faint bounce on the keys (DECISIONES 2026-12-16 r16) */
+.lap-lit{display:contents}
+.lap-lit>i,.lap-refl{position:absolute;opacity:var(--g,0)}
+.lap-beam{left:0;width:100%;top:6%;height:44.6%;transform-origin:50% 100%;transform:scaleY(calc(.3 + .7 * var(--g,0)));background:radial-gradient(26% 100% at 50% 100%,rgb(143 179 238/.6),rgb(47 116 245/.24) 36%,rgb(29 86 188/.07) 68%,rgb(29 86 188/0));-webkit-mask:conic-gradient(from -90deg at 50% 260%,transparent 50deg,#000 64deg 116deg,transparent 130deg),linear-gradient(to top,#0000,#000 14%);-webkit-mask-composite:source-in;mask:conic-gradient(from -90deg at 50% 260%,transparent 50deg,#000 64deg 116deg,transparent 130deg),linear-gradient(to top,#0000,#000 14%);mask-composite:intersect}
+.lap-bloom{left:30%;width:40%;top:45.5%;height:15%;transform:scale(calc(.75 + .25 * var(--g,0)));background:radial-gradient(closest-side,rgb(234 242 255/.6),rgb(143 179 238/.5) 45%,rgb(47 116 245/.3) 72%,rgb(47 116 245/0))}
+.lap-scr{left:33.5%;width:33%;top:50.3%;height:7.8%;clip-path:polygon(4% 12%,96% 12%,89% 100%,11% 100%);background:linear-gradient(rgb(234 242 255/.9),rgb(143 179 238/.55));mix-blend-mode:screen}
+.lap-refl{left:30%;width:40%;top:57%;height:20%;background:radial-gradient(50% 70% at 50% 0%,rgb(143 179 238/.55),rgb(47 116 245/.18) 55%,rgb(47 116 245/0));mix-blend-mode:screen}
+.lap-hands{inset:0;transform:translateY(calc((1 - var(--h,0)) * 42% - 4%));opacity:calc(var(--h,0) * 1.6)}
+.lap-hands img{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 50% 0 0);filter:drop-shadow(0 6px 10px rgb(15 23 42/.18));will-change:translate}
+.lap-hands img+img{clip-path:inset(0 0 0 50%)}
+@keyframes breathe{to{scale:1.04}}
+@keyframes tap{0%,100%{translate:0 0}35%{translate:.4px -2px}55%{translate:0 .6px}}
+.intro-wait .lap-room{opacity:0}
+.lf{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 16px 8px;font-size:12px;color:#52525b}
+.lf ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px clamp(20px,3vw,40px);font-size:14px;font-weight:500;color:#3f3f46}
+@media (max-width:767px){.lap{height:calc(100svh + 80vh)}.lap-room{--fw:min(280vw,150vh,(100cqh - 28px) * 5.57)}.lf ul{gap:4px 16px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.lap{height:auto}.lap-pin{position:relative;--g:1;--h:1}}
+.b9{position:relative;background:var(--card);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-panel)}
+.chips{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;background:#fff;border-radius:var(--r-md);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-xs);font-size:13px;font-weight:500;color:var(--ink-soft);white-space:nowrap}
+.chips li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+
+/* ===== 02 one section: problem + team + compliance (subtle platform-blue wash) ===== */
+.uni{padding:var(--section) 0 0;background:radial-gradient(46% 40% at 10% 6%,rgba(47,116,245,.07),transparent 70%),radial-gradient(40% 34% at 94% 42%,rgba(55,169,225,.09),transparent 70%),radial-gradient(50% 36% at 40% 100%,rgba(29,86,188,.05),transparent 70%),linear-gradient(180deg,var(--page),#f3f7ff 50%,var(--page))}
+.fd{position:absolute;left:24px;right:24px;container-type:inline-size;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+.vis.fade-x{-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
+/* tight card crops with their own rounded corners: they sit on the card, no white plate */
+.fd>div{position:relative;transition:transform var(--t2) var(--ease)}
+.fd img{width:100%;height:auto;filter:drop-shadow(0 1px 2px rgb(16 24 40/.06)) drop-shadow(0 6px 14px rgb(16 24 40/.08))}
+.fd .busy{position:absolute;inset:0;border-radius:calc(100cqw * 16 / 788);box-shadow:0 0 0 1.5px var(--blue),0 0 0 6px rgb(29 86 188/.16);opacity:0;pointer-events:none}
+
+/* ===== 03 features: pinned scroll sequence (3 steps) ===== */
+.seq{position:relative;height:300vh}
+.pin{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:start;padding-top:clamp(24px,5vh,56px);column-gap:56px;row-gap:32px}
+.pin>.head{grid-area:1/1/2/3}
+.pin>.head .h2{margin-top:16px}
+.pin>.head .h2{max-width:24ch}
+.snav{grid-area:2/1;display:flex;gap:8px;list-style:none}
+.snav li{flex:1}
+.snav button{display:block;width:100%;padding:0;border:0;background:none;font:500 13px/18px Inter,"Inter Fallback",ui-sans-serif,system-ui,sans-serif;color:var(--ink-muted);text-align:left;cursor:pointer;transition:color var(--t2) var(--ease)}
+.snav button[aria-current]{color:var(--ink)}
+.snav .bar{display:block;height:2px;margin-bottom:12px;border-radius:2px;background:var(--line);overflow:hidden}
+.snav .bar i{display:block;height:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0)}
+.snav .n{margin-right:6px;font-variant-numeric:tabular-nums;color:var(--blue)}
+.step{display:contents}
+/* outgoing text leaves fast and up; the incoming one waits for it, so the two never overlap */
+.stxt{grid-area:3/1;align-self:start;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity 120ms var(--ease),transform 120ms var(--ease)}
+.stxt .lead{margin-top:20px}
+.sv{grid-area:2/2/4/3;position:relative;align-self:start;height:clamp(380px,56vh,500px);border-radius:var(--r-2xl);overflow:hidden;background:var(--sg);opacity:0;transition:opacity .5s var(--ease)}
+.sv::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(29,86,188,.08)}
+/* real screenshot framed as an app window, with even air inside the gradient panel */
+/* every screen sits in a flat vector tablet (landscape): gradient body, light bezel edge, camera dot */
+.sv{display:grid;place-items:center}
+.sv{perspective:1300px}
+.sv .tab{--tilt:rotateY(-20deg) rotateX(5deg);position:relative;width:min(100% - 112px,580px);padding:14px;border-radius:28px;transform-style:preserve-3d;background:linear-gradient(150deg,#dbe8ff,#b9d0fb 55%,#a3c1f7);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.75),inset 0 2px 0 rgb(255 255 255/.9),18px 26px 0 -14px rgb(29 86 188/.13);transform:translateY(24px) var(--tilt) scale(.98);transition:transform .6s var(--ease)}
+.sv .tab::after{content:"";position:absolute;top:22px;bottom:22px;right:0;width:12px;border-radius:0 6px 6px 0;background:linear-gradient(#a9c4f5,#8fb0ec);transform-origin:100% 50%;transform:rotateY(-90deg)}
+.sv .tab::before{content:"";position:absolute;left:50%;top:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#7f9fd8;box-shadow:inset 0 0 0 1px rgb(255 255 255/.5)}
+.sv .tab img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:0 0;border-radius:12px;background:#fff}
+.g1{--sg:linear-gradient(155deg,#dbe7fd 0%,#eaf1ff 55%,#dff1fd 100%)}
+.g2{--sg:linear-gradient(155deg,#e0f0fd 0%,#edf3ff 50%,#dde8fd 100%)}
+.g3{--sg:linear-gradient(155deg,#e3ebfe 0%,#f0f5ff 50%,#d9ecfc 100%)}
+.step.on .stxt{opacity:1;transform:none;pointer-events:auto;transition-duration:var(--t3);transition-delay:100ms}
+.step.on .sv{opacity:1}
+.step.on .sv .tab{transform:var(--tilt)}
+.step.past .sv .tab{transform:translateY(-24px) var(--tilt) scale(.98)}
+
+/* ===== 05 chairside: light vector cards ===== */
+.rt{padding-bottom:var(--section)}
+.vgrid{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.vc{position:relative;border-radius:var(--r-2xl);background:linear-gradient(180deg,#f3f7ff,#fafcff 70%);box-shadow:inset 0 0 0 1px #e3ebfb;overflow:hidden;text-align:center;padding:28px 24px 32px;isolation:isolate}
+.vc::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(29,86,188,.16) 1px,transparent 1.3px);background-size:16px 16px;-webkit-mask-image:linear-gradient(#000 30%,transparent 75%);mask-image:linear-gradient(#000 30%,transparent 75%)}
+.vart{display:block;width:calc(100% + 48px);max-width:400px;height:auto;margin:0 -24px 20px;overflow:visible}
+@media (min-width:600px){.vart{margin-left:auto;margin-right:auto;width:100%}}
+.vc .cd{margin:6px auto 0;max-width:30ch;min-height:66px}
+.vart .fr{fill:rgba(255,255,255,.6);stroke:#e3ebfb}
+.vart .chip{stroke-width:1}
+.vart .w{fill:#fff;stroke:#e3ebfb;filter:url(#vsh)}
+.vart .sk{fill:#e8eef8}.vart .sk2{fill:#d5deee}.vart .ac{fill:var(--blue)}
+.vart use{fill:#eef3fc;stroke:#b9cdf3;stroke-width:1.5}
+.vart use.on{fill:var(--blue);stroke:var(--blue)}
+.vart .key{fill:#f5f8fe;stroke:#dfe6f3}
+.vart text{font-family:Inter,"Inter Fallback",ui-sans-serif,system-ui,sans-serif;font-weight:600;text-anchor:middle;dominant-baseline:central;font-size:11px;fill:#fff}
+.vart .lift,.vart .fc,.vart .ks,.vart .rip{transform-box:fill-box;transform-origin:center;transition:transform var(--t3) var(--ease)}
+.vart .rip{fill:none;stroke:var(--blue);stroke-width:1.5}
+
+/* ===== footer (white) ===== */
+.foot{background:#fff;padding:120px 0 40px;border-top:1px solid var(--line)}
+.fcta{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h go" "s go";column-gap:40px;align-items:start}
+.fcta .fbig{grid-area:h}.fcta .fsub{grid-area:s}.fcta .fgo{grid-area:go}
+.fbig{font-size:72px;line-height:1.06;font-weight:400;letter-spacing:-.036em;text-wrap:balance}
+.fbig .ln{display:block}
+.fsub{margin-top:24px;font-size:17px;line-height:1.6;color:var(--ink-medium)}
+.fsub a{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px;transition:text-decoration-color var(--t1) var(--ease)}
+.fgo{flex:none;display:grid;place-items:center;width:144px;height:144px;margin-top:8px;border-radius:var(--r-md);background:var(--blue);color:#fff;transition:background-color var(--t1) var(--ease)}
+.fgo .i{width:84px;height:84px;stroke-width:1.5;transition:transform var(--t2) var(--ease)}
+.fgo:active{background:var(--blue-active)}
+.fgrid{margin-top:96px;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;column-gap:clamp(48px,7vw,120px);row-gap:40px}
+.fbrand a{display:inline-block;border-radius:var(--r-md)}
+.fbrand img{width:300px;height:56px}
+.fbrand p{margin-top:20px;max-width:30ch;font-size:15px;line-height:24px;color:var(--ink-medium)}
+.fh{font-size:15px;line-height:20px;font-weight:600;color:var(--ink)}
+.fcol ul{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.fcol li{font-size:14px;line-height:22px;color:var(--ink-medium)}
+.fcol a{display:inline-flex;align-items:center;gap:10px;transition:color var(--t1) var(--ease)}
+.fcol .b{width:20px;height:20px;flex:none;fill:currentColor;color:var(--ink);transition:color var(--t1) var(--ease)}
+.fbot{margin-top:80px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;font-size:13px;line-height:20px;color:var(--ink-muted)}
+.fbot ul{display:flex;gap:24px}
+.fbot a{color:var(--ink-medium);transition:color var(--t1) var(--ease)}
+/* ===== S07 one record (from Sequence) ===== */
+/* full-bleed neutral grey bands (records, clinical mode) to break the run of white */
+.s7,.rt{background:#eef0f3;box-shadow:inset 0 1px #e4e7ec,inset 0 -1px #e4e7ec}
+.s7{padding-bottom:var(--section)}
+
+/* ===== S09 team bento (from Sequence) ===== */
+.b9grid{margin-top:56px;display:grid;gap:8px}
+/* overview: on wide screens the cards start as a stacked deck and deal into the grid as you scroll (JS sets translate/rotate/scale) */
+.deal.on .b9grid{position:sticky;top:calc(var(--hdr) + (100vh - var(--hdr) - var(--gh)) / 2);transform-origin:50% 0}
+.deal.on .b9{will-change:translate,rotate}
+.js .deal.on .b9.rv{opacity:1;animation:none}
+@media (max-width:1180px){.deal.on .b9grid{display:grid;grid-template-columns:none}.deal.on .brow{display:grid}}
+.brow{display:grid;gap:8px;grid-template-columns:410fr 311fr 311fr}
+.brow.b{grid-template-columns:311fr 311fr 410fr}
+.b9{display:flex;flex-direction:column;height:336px}
+.b9 .vis{position:relative;flex:1;overflow:hidden}
+.b9 .txt{position:relative;z-index:5;padding:16px 24px 24px;background:var(--card)}
+.b9 .cd{margin-top:2px}
+.rings9{position:absolute;left:calc(50% - 216px);top:110px}
+.rings9 i{position:absolute;border:1.5px solid var(--line);border-radius:50%;transform:translate(-50%,-50%)}
+.srch{position:absolute;left:50%;top:20px;width:364px;height:412px;margin-left:-182px;border-radius:var(--r-lg);background:#fff;box-shadow:var(--shadow-floating);overflow:hidden;transform-origin:50% 0;-webkit-mask-image:linear-gradient(#000 140px,transparent 196px);mask-image:linear-gradient(#000 140px,transparent 196px)}
+.srch img{width:364px;height:412px}
+.typed{position:absolute;left:61px;top:56px;width:240px;height:24px;background:#fff;font-size:11px;line-height:24px;color:var(--ink-muted);white-space:nowrap;text-align:left}
+.typed.has{color:var(--ink)}
+.typed .tx{border-right:1px solid transparent;padding-right:1px}
+.typed.typing .tx{border-right-color:var(--blue)}
+.hit,.dim{position:absolute;left:30px;top:0;width:304px;height:59px;border-radius:var(--r-md);opacity:0;transition:opacity var(--t2) var(--ease),transform var(--t2) var(--ease)}
+.hit{box-shadow:0 0 0 1.5px var(--blue),0 0 0 5px rgba(29,86,188,.12);transform:translateY(90px)}
+.dim{background:rgba(255,255,255,.62)}
+.found .hit,.found .dim{opacity:1}
+.dots9{position:absolute;left:0;top:16px;width:100%;height:200px;-webkit-mask-image:linear-gradient(#000 25%,transparent);mask-image:linear-gradient(#000 25%,transparent)}
+.lang{position:absolute;left:50%;top:60px;width:232px;margin-left:-116px;text-align:left}
+.flab{display:block;margin-bottom:6px;font-size:13px;line-height:18px;font-weight:500;color:var(--ink)}
+.fsel{position:relative;display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;box-shadow:var(--shadow-xs);font-size:13px;color:var(--ink)}
+.fsel .vals{display:grid}
+.fsel .v{grid-area:1/1}
+.v-en{opacity:0}
+.fsel .i{color:var(--ink-muted)}
+.opts{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:2;padding:4px;border-radius:var(--r-lg);background:#fff;box-shadow:var(--shadow-floating),0 0 0 1px rgb(16 24 40/.04);opacity:0}
+.opts li{position:relative;height:32px;padding:0 8px;font-size:13px;line-height:32px;color:var(--ink-soft)}
+.opts .hov{position:absolute;left:4px;right:4px;top:4px;height:32px;border-radius:var(--r-md);background:var(--muted-bg);transform:translateY(32px)}
+.fwrap{position:relative}
+.chk{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;line-height:18px;color:var(--ink)}
+.chk .box{position:relative;display:grid;place-items:center;width:16px;height:16px;border:1px solid var(--line-strong);border-radius:4px;background:#fff;color:#fff}
+.chk .box::before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:var(--blue)}
+.chk .box .i{position:relative;width:12px;height:12px;stroke-width:3}
+.stack{position:absolute;left:50%;border-radius:4px;background:#fff;box-shadow:var(--shadow-floating);overflow:hidden}
+.stack.k1{width:212px;margin-left:-106px;top:28px;height:240px}
+.stack.k2{width:228px;margin-left:-114px;top:36px;height:240px}
+.stack.k3{width:244px;margin-left:-122px;top:44px;border-left:4px solid var(--blue)}
+.stack.k3 img{width:240px;height:auto}
+.signed{position:absolute;left:50%;top:150px;margin-left:56px;z-index:3;box-shadow:var(--shadow-floating)}
+.fade9{-webkit-mask-image:linear-gradient(#000 72%,transparent 100%);mask-image:linear-gradient(#000 72%,transparent 100%)}
+.tdone{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);max-width:300px;margin:0 auto;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-floating),0 0 0 1px rgb(16 24 40/.04)}
+.tdone img{width:100%;height:auto}
+.tdone .track{position:absolute;left:4.61%;width:90.78%;top:56.2%;height:1.85%;border-radius:9999px;background:#e4e4e7;transform-origin:100% 50%;transform:scaleX(0)}
+.tiles{position:absolute;left:50%;top:30px;width:322px;margin-left:-161px;display:flex;flex-direction:column;gap:7px}
+.tiles div{display:flex;gap:7px}
+.tiles span{position:relative;flex:none;height:42px;border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap}
+.tiles .f{background:#fff;box-shadow:var(--shadow-panel);padding:0 12px}
+.tiles .f .i{width:18px;height:18px;color:var(--blue)}
+.tiles .f::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 1.5px var(--blue),0 0 0 5px rgba(29,86,188,.12);opacity:0}
+.tiles .g{border:1px dashed #dfe6f3;background:transparent}
+
+/* ===== 05 dark (platform dark theme) ===== */
+.s5{background:var(--dk-bg);color:var(--dk-ink);overflow:hidden;padding:var(--section) 0}
+.s5 .lead{color:var(--dk-soft)}
+/* compliance: three proofs, drawn in the chairside vector language on the platform dark theme */
+.ccta{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.s5{position:relative;isolation:isolate;padding:56px 0}
+.s5::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgb(29 86 188/.9) 1.2px,transparent 1.7px);background-size:22px 22px;-webkit-mask-image:radial-gradient(70% 60% at 50% 0%,#000,transparent 80%),radial-gradient(40% 50% at 100% 100%,rgb(0 0 0/.7),transparent);mask-image:radial-gradient(70% 60% at 50% 0%,#000,transparent 80%),radial-gradient(40% 50% at 100% 100%,rgb(0 0 0/.7),transparent)}
+.s5 .h2{font-size:36px}
+.s5 .head .h2,.s5 .head .lead{margin-top:16px}
+.s5 .lead{max-width:760px;font-size:16px}
+.s5 .ccta{margin-top:24px}
+.s5 .vgrid{margin-top:32px}
+.s5 .vc{padding-bottom:22px;box-shadow:0 0 0 1px rgb(255 255 255/.06),0 24px 48px -24px rgb(0 0 0/.7)}
+.s5 .vpan{padding:14px 16px;margin-bottom:16px}
+.s5 .vc .cd{min-height:0}
+@media (max-width:1080px){.s5{padding:34px 0}.s5 .h2{font-size:30px}.s5 .ccta{margin-top:20px}.s5 .vgrid{margin-top:24px}.s5 .vpan{padding:10px 12px;margin-bottom:14px}}
+.cnote{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;font-size:13px;line-height:20px;color:var(--dk-muted);text-align:center}
+.cnote b{font-weight:500;color:var(--dk-soft)}
+.cnote .i{flex:none;width:16px;height:16px;color:var(--dk-light-fg)}
+@media (max-width:600px){.cnote{align-items:flex-start;text-align:left}.cnote .i{margin-top:2px}}
+/* compliance vectors: chairside anatomy plus a few real labels */
+.vart .tt,.vart .tb{fill:var(--ink);font-size:10px}
+.vart .tl{fill:#71717a;font-weight:500;font-size:9.5px;text-anchor:start}
+.vart .tg,.vart .tbl,.vart .ta,.vart .tz{font-size:9.5px}
+.vart .tg{fill:#1a804d}.vart .tbl{fill:#174596}.vart .ta{fill:#b45309}.vart .tz{fill:#71717a}
+.vart .st{text-anchor:start}.vart .en{text-anchor:end}
+.vart .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:9.5px;fill:#52525b}
+.vart .sig{fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100}
+.vart .tlp{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:100}
+.vart .rise{transform-box:fill-box;transform-origin:center}
+
+/* hover only where a pointer can hover; touch keeps colors via :active */
+@media (hover:hover) and (pointer:fine){
+.nav ul a:hover{color:var(--ink);background:rgba(9,9,11,.04)}
+.btn-primary:hover{background:var(--blue-hover)}
+.btn-secondary:hover{background:var(--muted-bg)}
+.btn-primary.dk:hover{background:var(--dk-primary-hover)}
+.btn-secondary.dk:hover{background:var(--dk-hover);color:var(--dk-ink)}
+.more:hover{color:var(--blue-active)}
+.latest:hover .i{transform:translateX(2px);color:var(--blue)}
+.latest:hover::after{opacity:1}
+.snav button:hover{color:var(--ink)}
+.fcol a:hover,.fcol a:hover .b{color:var(--blue)}
+.fsub a:hover{text-decoration-color:currentColor}
+.fgo:hover{background:var(--blue-hover)}
+.fgo:hover .i{transform:translate(4px,4px)}
+.nav-menu:hover{background:var(--muted-bg)}
+.fbot a:hover{color:var(--blue)}
+.mnav ul a:hover{color:var(--blue)}
+.b9:hover .fd-room{transform:translateY(-3px)}
+.b9:hover .fd-wait{transform:translateY(3px)}
+.vc:hover .lift{transform:translateY(-4px)}
+.vc:hover .fc.f0{transform:translateY(-5px)}
+.vc:hover .fc.f2{transform:translateY(5px)}
+.vc:hover .ks{transform:translateY(-1.5px)}
+}
+
+/* ===== motion: platform curve (ease-fluido) and 120/220/320 for UI; 500–700 only for content on scroll ===== */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes pop{from{opacity:0;transform:scale(.95)}}
+@keyframes popX{from{opacity:0;transform:translateX(-50%) scale(.95)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes fade{from{opacity:0}}
+@keyframes rimOn{from{opacity:0;transform:scaleX(.2)}}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(48px,-24px)}}
+@keyframes avanzar{50%{transform:translateX(3px)}}
+@keyframes ringOnce{0%,100%{opacity:0}30%,60%{opacity:1}}
+@keyframes unfill{from{transform:scaleX(1)}}
+@keyframes draw{from{stroke-dashoffset:100}}
+@keyframes dotRun{0%{opacity:0;transform:none}15%,85%{opacity:1}100%{opacity:0;transform:translateX(var(--run))}}
+@keyframes ripple{from{opacity:.8;transform:scale(.6)}to{opacity:0;transform:scale(1.8)}}
+@keyframes stackIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes roomIn{from{opacity:0;transform:translateY(-10px) scale(.98)}}
+@keyframes busyPing{0%,100%{opacity:0}35%{opacity:1}}
+@keyframes optsShow{0%{opacity:0;transform:translateY(-4px)}12%,78%{opacity:1;transform:none}92%,100%{opacity:0;transform:none}}
+@keyframes hovMove{0%,30%{transform:none}48%,100%{transform:translateY(32px)}}
+@keyframes vOut{0%,80%{opacity:1}90%,100%{opacity:0}}
+@keyframes vIn{0%,80%{opacity:0}90%,100%{opacity:1}}
+
+
+/* intro 3D (intro/): its track is reserved before the module mounts, so nothing shifts */
+:root{--cx-page:#f7faff}
+.js #intro-root{position:relative;z-index:60;height:220vh;height:calc(100svh + 120vh);margin-bottom:-100vh;margin-bottom:-100svh;pointer-events:none}
+.js #intro-root:empty{background:linear-gradient(160deg,#f7faff,#e3edff) top/100% 100vh no-repeat}
+/* mouth (default): one-time entrance over the first screen, no scroll track; its own background, so mounting doesn't shift or flash */
+.js[data-intro-key=mouth] #intro-root{height:100vh;height:100svh}
+.js[data-intro-key=mouth] #intro-root:empty{background:radial-gradient(120% 80% at 50% 0%,#fff 40%,#f3f6fb 100%) top/100% 100vh no-repeat}
+/* hero slot above "Included": the mouth intro's tooth lands here (other variants leave it empty) */
+.hero-tooth{height:104px;margin:0 auto 4px}.hero-tooth:empty{display:none}
+@media (max-width:767px){.hero-tooth{height:64px;margin-bottom:2px}}
+
+@media (prefers-reduced-motion:no-preference){
+.js .rv:not(.in),.js .rvg:not(.in)>*{opacity:0}
+.rv.in{animation:rise .6s var(--ease) backwards;animation-delay:var(--d,0ms)}
+.rvg.in>*{animation:rise .6s var(--ease) backwards;animation-delay:calc(var(--d,0ms) + var(--i,0) * 70ms)}
+.now,.rvg.now>*{animation-name:fade!important;animation-duration:.25s!important;animation-delay:0s!important}
+/* hero: rises while the intro fades out over it (intro:reveal) */
+.js .hero>*{animation:rise .7s var(--ease) backwards}
+.js .hero>:nth-child(2){animation-delay:60ms}.js .hero>:nth-child(3){animation-delay:120ms}.js .hero>:nth-child(4){animation-delay:180ms}
+/* hero light: switches on once, after the intro hands off; static afterwards */
+.intro-wait .hero>*{animation:none!important}
+.lap-beam,.lap-bloom{animation:breathe 5s ease-in-out infinite alternate}
+.lap.typing .lap-hands img{animation:tap .8s ease-in-out infinite}.lap.typing .lap-hands img+img{animation-duration:.7s;animation-delay:-.3s}
+.s1.live .glow{animation:drift 16s ease-in-out infinite alternate}
+
+.mnav-sheet li{transition:opacity var(--t3) var(--ease),transform var(--t3) var(--ease);transition-delay:calc(60ms + var(--i,0) * 40ms)}
+.mnav:not(.open) .mnav-sheet li{opacity:0;transform:translateY(-6px);transition-delay:0s}
+/* platform avanzar: the forward arrow nudges while hovered */
+@media (hover:hover) and (pointer:fine){
+a:hover>.i-arrow{animation:avanzar 900ms var(--ease) infinite}
+.more:hover .i{transform:translateX(2px)}
+}
+.step.on .chips li{animation:pop .32s var(--ease) backwards;animation-delay:calc(220ms + var(--i) * 50ms)}
+/* one section bento: each card tells its story once, in reading order, and rests on the final state */
+.js .b9:not(.go) .lang .v-en{opacity:1}
+.js .b9:not(.go) .lang .v-es{opacity:0}
+.js .b9:not(.go) .chk .box::before,.js .b9:not(.go) .chk .box .i{opacity:0}
+.b9.go .opts{animation:optsShow 2.4s var(--ease) .4s both}
+.b9.go .opts .hov{animation:hovMove 2.4s var(--ease) .4s both}
+.b9.go .v-en{animation:vOut 2.4s var(--ease) .4s both}
+.b9.go .v-es{animation:vIn 2.4s var(--ease) .4s both}
+.b9.go .chk .box::before,.b9.go .chk .box .i{animation:fade var(--t3) var(--ease) 2.9s backwards}
+.js .b9:not(.go) .signed{opacity:0}
+.b9.in .k1{animation:stackIn .6s var(--ease) .1s backwards}
+.b9.in .k2{animation:stackIn .6s var(--ease) .22s backwards}
+.b9.in .k3{animation:stackIn .6s var(--ease) .34s backwards}
+.b9.go .signed{animation:pop var(--t3) var(--ease) .5s backwards}
+/* every wait, timed: the waiting row arrives first, the operatory settles above it, then Busy keeps a slow live pulse */
+.js .b9:not(.in) .fd>div{opacity:0}
+.b9.in .fd-wait{animation:stackIn .6s var(--ease) .12s backwards}
+.b9.in .fd-room{animation:roomIn .6s var(--ease) .26s backwards}
+.b9.go.live .busy{animation:busyPing 2.4s cubic-bezier(.45,0,.55,1) .6s 3}
+.js .b9:not(.go) .tdone .track{transform:scaleX(1)}
+.b9.go .tdone .track{animation:unfill 1.4s var(--ease) .2s backwards}
+.b9.go .tiles .f::after{animation:ringOnce .9s var(--ease) backwards;animation-delay:calc(var(--i) * 180ms)}
+/* chairside vectors */
+.js .vc:not(.go) :is(.lift,.fc,.ks,.vb){opacity:0}
+.vc.go .lift{animation:stackIn .6s var(--ease) backwards;animation-delay:calc(var(--i,0) * 90ms)}
+.vc.go .fc{animation:stackIn .5s var(--ease) backwards;animation-delay:calc(200ms + var(--i) * 140ms)}
+.vc.go .ks{animation:pop var(--t2) var(--ease) backwards;animation-delay:calc(500ms + var(--k) * 260ms)}
+.vc.go .vb{animation:rise var(--t3) var(--ease) 1.9s backwards}
+.vc.go .rip{animation:ripple 1.2s var(--ease) .7s both}
+.js .vc:not(.go) .rip{opacity:0}
+/* compliance: the signature draws, then the proof chips rise */
+.js .cv:not(.go) .rise{opacity:0}
+.js .cv:not(.go) :is(.sig,.tlp){stroke-dashoffset:100}
+.cv.go .sig{animation:draw 1.2s cubic-bezier(.45,0,.55,1) .45s backwards}
+.cv.go .tlp{animation:draw 1.1s var(--ease) .35s backwards}
+.cv.go .rise{animation:rise .5s var(--ease) backwards;animation-delay:calc(1.2s + var(--i,0) * 100ms)}
+.cv-b.go .rise,.cv-c.go .rise{animation-delay:calc(.4s + var(--i,0) * 200ms)}
+.fgo.in .i{animation:stackIn .6s var(--ease) .3s backwards}
+}
+
+/* ===== responsive ===== */
+@media (max-width:1180px){
+.sv{height:clamp(400px,54vh,460px)}
+.nav ul a{padding:0 8px}
+.b9grid{grid-template-columns:1fr 1fr}
+.brow,.brow.b{display:contents}
+.pin{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:40px}
+.fgrid{grid-template-columns:1fr auto auto;column-gap:clamp(40px,6vw,96px);row-gap:48px}
+.fbrand{grid-column:1/-1}
+}
+@media (max-width:1080px){
+.h1{font-size:52px}.h2{font-size:36px}.h3{font-size:26px}
+.fbig{font-size:56px}
+.fgo{width:112px;height:112px}
+.fgo .i{width:64px;height:64px}
+}
+/* the tall left card: the note grows to fill the space above its caption (sides crop into the ghost panels) */
+@media (min-width:601px) and (max-width:1080px){
+}
+@media (max-width:1191px){
+.nav ul{display:none}
+.nav-menu{display:grid}
+.nav-r{gap:8px}
+}
+@media (max-width:600px){
+:root{--hdr:60px}
+.nav-logo img{width:170px;height:32px}
+.nav-r>.btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hdr,.intro-wait .hdr,[data-intro=active] .hdr{transform:none}}
+/* no pinning on narrow or short screens: each step stacks with its own panel */
+@media (max-width:899px),(max-height:620px){
+.seq{height:auto}
+.pin{position:static;height:auto;padding-top:0;display:flex;flex-direction:column;gap:64px}
+.pin>.head{margin-bottom:-8px}
+.snav{display:none}
+.step{display:flex;flex-direction:column;gap:28px}
+.stxt,.step .sv{opacity:1;transform:none;pointer-events:auto}
+.sv{height:auto;aspect-ratio:4/3;max-height:520px}
+.step .sv{align-self:stretch;width:auto}
+.step .sv .tab{transform:var(--tilt)}
+}
+@media (min-width:600px) and (max-width:899px){
+.vgrid{grid-template-columns:1fr}
+.vc{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:32px;align-items:center;text-align:left;padding:24px 32px 24px 16px}
+.vc .vart{grid-row:1/3;margin:0}
+.vc .ct{align-self:end}
+.vc .cd{align-self:start;margin:6px 0 0;min-height:0}
+}
+@media (max-width:899px){
+.fcta{grid-template-areas:"h h" "s go";align-items:end;row-gap:8px}
+.fgo{width:72px;height:72px;margin-top:0}
+.fgo .i{width:40px;height:40px}
+}
+@media (max-width:600px){
+:root{--section:80px;--gut:16px}
+.h1{font-size:40px}.h2{font-size:30px}
+.lead{font-size:16px}
+.hero{padding-top:20px}
+.hero-cta,.ccta{flex-direction:column;align-items:stretch;width:100%;max-width:320px}
+.ccta{margin-inline:auto}
+
+.b9grid{grid-template-columns:1fr}
+.srch{transform:scale(.85)}
+.rings9{left:calc(50% - 183px)}
+.sv{height:auto;aspect-ratio:auto;max-height:none;padding:32px 0}
+.sv .tab{--tilt:rotateY(-16deg) rotateX(4deg);width:calc(100% - 56px);padding:9px;border-radius:18px}
+.sv .tab::after{top:14px;bottom:14px;width:8px}
+.sv .tab img{border-radius:7px}
+.vgrid{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto}
+.foot{padding-top:88px}
+.fbig{font-size:40px;letter-spacing:-.03em}
+.fbig .ln{display:inline}
+.fsub{font-size:16px}
+.fgrid{grid-template-columns:1fr 1fr;margin-top:72px;gap:40px 24px}
+.fgrid>:nth-child(3){grid-column:1/-1;order:1}
+.fbrand img{width:240px;height:45px}
+.fbot{margin-top:56px;flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+/* the sequence still swaps, as a plain crossfade */
+.stxt,.sv{transition:opacity .3s linear!important}
+.stxt{transform:none}.sv .tab,.step.past .sv .tab{transform:var(--tilt)}
+.mnav-bg{transition:opacity .2s linear!important}
+.mnav-sheet{transform:none;opacity:0;transition:opacity .2s linear!important}
+.mnav.open .mnav-sheet{opacity:1}
+}
+
+/* ===== sections H map · I portal · J wall of love ===== */
+.sx .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ===== H · map: Veritran-style dotted globe, US in blue; region tabs rotate it ===== */
+.gstage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"globe globe" "lead tabs";align-items:center;column-gap:32px;margin-top:8px}
+.gside,.gtabs,.sx-map .head{position:relative;z-index:1}
+/* background word: JS sets font-size so it spans the full section width */
+.gword{grid-area:globe;align-self:center;justify-self:center;width:max-content;margin:0;padding-right:.055em;font-size:14.2vw;line-height:1;font-weight:500;letter-spacing:-.055em;color:#e8ebf1;white-space:nowrap;pointer-events:none;user-select:none}
+.gglobe{grid-area:globe;position:relative;height:clamp(590px,52.5vw,756px);touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.gglobe.drag{cursor:grabbing}
+.gglobe canvas,.gpins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gp{position:absolute;left:0;top:0;width:0;height:0;transition:opacity .3s var(--ease)}
+.gp::before{content:"";position:absolute;left:-7px;top:-7px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;border:3.5px solid #8db4f2;background:#fff;opacity:.85;transform:scale(.9);box-shadow:0 0 0 1px #fff,0 1px 3px rgba(9,9,11,.18);transition:opacity .5s var(--ease),transform .5s var(--ease),border-color .5s var(--ease)}
+.gp.on::before{opacity:1;transform:none;border-color:var(--blue)}
+.gl{position:absolute;left:0;top:0;padding:3px 7px;border-radius:6px;background:rgb(255 255 255/.9);box-shadow:0 0 0 1px var(--line),0 1px 2px rgb(9 9 11/.06);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-muted);white-space:nowrap;transition:opacity .3s var(--ease),color .3s var(--ease)}
+.gl.on{color:var(--ink)}.gl.hq{font-weight:600;color:var(--blue)}
+.glk{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.glk path{fill:none;stroke:#a1a1aa;stroke-width:1}
+.gp.hq::before{left:-10px;top:-10px;width:20px;height:20px;border-width:5.5px;border-color:var(--blue);opacity:1;transform:none;box-shadow:0 2px 8px rgba(29,86,188,.35)}
+.gp.hq::after{content:"";position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,116,245,.28),rgba(47,116,245,.12) 60%,rgba(47,116,245,0));z-index:-1}
+.sx-map.live .gp.hq::after{animation:hqPulse 3s var(--ease) infinite}
+@keyframes hqPulse{0%{opacity:1;transform:scale(.55)}70%,100%{opacity:0;transform:scale(1.35)}}
+.gside{grid-area:lead;max-width:420px}
+.gside .lead{font-size:17px}
+.gstats{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
+.gstats>div{padding-top:12px;border-top:1px solid var(--line)}
+.gstats dt{font-size:12px;line-height:1.5;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.gstats .n{margin-top:6px;font-size:24px;line-height:1.1;font-weight:400;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.gstats .d{margin-top:4px;font-size:13px;line-height:18px;color:var(--ink-muted)}
+.gtabs{grid-area:tabs;display:flex;align-items:center;gap:12px;max-width:100%}
+.gtl{position:relative;display:flex;gap:8px}
+.gtab{flex:none;height:40px;padding:0 18px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;font:500 13px/1 Inter,"Inter Fallback",ui-sans-serif,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
+.gtab[aria-selected=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.garr{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:var(--r-md);background:none;color:var(--blue);cursor:pointer;transition:background-color .15s var(--ease)}
+.garr .i{width:20px;height:20px}
+.garr.pv .i{transform:scaleX(-1)}
+@media (hover:hover) and (pointer:fine){.gtab:not([aria-selected=true]):hover{border-color:var(--line-strong);color:var(--ink)}.garr:hover{background:rgb(29 86 188/.06)}}
+.js .gglobe:not(.in){opacity:0}
+.gglobe.in{animation:globeIn 1.2s var(--ease) backwards}
+@keyframes globeIn{from{opacity:0;transform:scale(.96)}}
+@media (max-width:1180px){
+.gstage{grid-template-columns:minmax(0,1fr);grid-template-areas:"lead" "globe" "tabs";margin-top:0}
+.gside{max-width:640px;margin:20px 0 0}
+.gglobe{height:clamp(505px,65vw,630px)}
+.gtabs{justify-self:center;margin-top:16px}
+.gstats{gap:24px}
+}
+@media (max-width:600px){
+.gglobe{height:auto;aspect-ratio:1;margin:12px calc(-1 * var(--gut)) 0}
+.gtabs{justify-self:stretch;margin:12px calc(-1 * var(--gut)) 0}
+.garr{display:none}
+.gtl{width:100%;overflow-x:auto;padding:4px var(--gut);scrollbar-width:none}
+.gtl::-webkit-scrollbar{display:none}
+.gtl::after{content:"";flex:none;width:calc(var(--gut) - 8px)}
+.gtab{padding:0 14px}
+.gp::before{transform:scale(.65)}.gp.on::before{transform:scale(.85)}.gp.hq::before{transform:scale(.85)}
+.gl{padding:2px 6px;font-size:11px;line-height:14px}
+.gstats{grid-template-columns:1fr;gap:16px;margin-top:40px}
+.gstats>div{display:grid;grid-template-columns:104px 1fr;column-gap:16px;align-items:baseline}
+.gstats dt{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){.js .gglobe:not(.in){opacity:1}.gp.hq::after{animation:none!important}}
+
+/* ===== I · patient portal: three cards, same phone, same crop line ===== */
+.phead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:end}
+.phead>div{grid-column:1/3}
+.phead .h2{margin-top:20px;max-width:14ch}
+.phead .lead{max-width:440px}
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.pcard{position:relative;height:560px;border-radius:var(--r-2xl);overflow:hidden;isolation:isolate;background:#1b2130;color:#fff}
+/* photo + scrim; the phone rises over it on hover, focus or tap */
+.pph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.pcard::before,.pcard::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+.pcard::before{background:linear-gradient(180deg,rgb(10 14 24/0) 38%,rgb(10 14 24/.5) 62%,rgb(10 14 24/.88))}
+.pcard::after{background:rgb(10 14 24/.5);opacity:0;transition:opacity .45s var(--ease)}
+.ptxt{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 76px 28px 28px}
+.pt{font-size:24px;line-height:1.2;font-weight:400;letter-spacing:-.022em;color:#fff;text-wrap:balance}
+.pd{margin-top:8px;font-size:15px;line-height:1.55;color:rgb(255 255 255/.84);text-wrap:pretty}
+.pbtn{position:absolute;inset:0;z-index:4;padding:0;border:0;border-radius:inherit;background:none;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pbtn:focus-visible{outline:0}
+.pcard.kf{outline:2px solid var(--blue);outline-offset:3px}
+.pi{position:absolute;right:24px;bottom:30px;z-index:5;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgb(255 255 255/.16);box-shadow:inset 0 0 0 1px rgb(255 255 255/.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:none;transition:transform var(--t3) var(--ease),background-color var(--t2) var(--ease)}
+.pi .i{width:16px;height:16px}
+.phone{position:absolute;left:50%;top:28px;z-index:2;width:min(64%,232px);translate:-50% 0;padding:7px;border-radius:40px;background:#0d0f14;box-shadow:inset 0 0 0 1.5px #2b2e36,0 32px 64px -24px rgb(0 0 0/.6);-webkit-mask-image:linear-gradient(#000 52%,transparent 80%);mask-image:linear-gradient(#000 52%,transparent 80%);opacity:0;transform:translateY(40px);transition:opacity .4s var(--ease),transform .6s var(--ease)}
+.pcard.on .phone,.pcard.kf .phone{opacity:1;transform:none}
+.pcard.on::after,.pcard.kf::after{opacity:1}
+.pcard.on .pi{transform:rotate(45deg);background:var(--blue)}
+@media (hover:hover) and (pointer:fine){
+.pcard:hover .phone{opacity:1;transform:none}
+.pcard:hover::after{opacity:1}
+.pcard:hover .pph{transform:scale(1.04)}
+.pcard:hover .pi{background:rgb(255 255 255/.26)}
+}
+.scr{position:relative;border-radius:33px;overflow:hidden;background:#fff}
+.scr img{display:block;width:100%;height:auto}
+.sbar{display:flex;align-items:center;justify-content:space-between;height:34px;padding:2px 16px 0 22px;font-style:normal;color:var(--ink)}
+.sbar b{font-size:11px;font-weight:600}
+.sbar.on-blue{background:#1d56bc;color:#fff}
+.sbar svg{width:40px;height:10px;fill:currentColor}
+.island{position:absolute;top:8px;left:50%;width:27%;height:18px;margin-left:-13.5%;border-radius:9999px;background:#0d0f14}
+
+/* ===== J · wall of love: Amigo-style carousel, heading + arrows left, quote cards bleeding off the right edge ===== */
+.sx-wall{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,var(--page),var(--info-subtle) 160px);padding-bottom:var(--section)}
+.wgrid{display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-areas:"head vp" "ctl vp";grid-template-rows:auto 1fr;column-gap:56px}
+.whead{grid-area:head;position:relative;align-self:end}
+.whead .head{align-items:flex-start;text-align:left}
+.whead .h2{max-width:9ch}
+.whead .lead{font-size:16px}
+/* a faint dot grid and glow behind the heading, fading out before the cards */
+.whead::before{content:"";position:absolute;z-index:-1;left:-200px;top:-140px;width:720px;height:560px;pointer-events:none;background:radial-gradient(rgb(29 86 188/.13) 1px,transparent 1.3px) 0 0/18px 18px,radial-gradient(closest-side,rgb(47 116 245/.07),transparent);-webkit-mask-image:radial-gradient(closest-side,#000 25%,transparent);mask-image:radial-gradient(closest-side,#000 25%,transparent)}
+.wctl{grid-area:ctl;display:flex;align-items:flex-start;gap:12px;margin-top:40px}
+.wbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:background-color var(--t1) var(--ease),border-color var(--t1) var(--ease),transform var(--t1) var(--ease)}
+.wbtn:active{transform:scale(.96)}
+.wbtn[data-go="-1"] .i{transform:scaleX(-1)}
+.wbtn.nx{border-color:var(--blue);background:var(--blue);color:#fff}
+.wbtn.wp{width:36px;height:36px;margin:6px 0 0 4px;border-color:transparent;background:none;color:var(--ink-muted)}
+.wbtn.wp .i{width:14px;height:14px}
+.wbtn.wp[hidden]{display:none}
+.wbtn .i-play,.wbtn[aria-pressed="true"] .i-pause{display:none}
+.wbtn[aria-pressed="true"] .i-play{display:block}
+@media (hover:hover) and (pointer:fine){.wbtn:hover{background:var(--muted-bg)}.wbtn.nx:hover{background:var(--blue-hover)}.wbtn.wp:hover{color:var(--ink);background:rgb(9 9 11/.04)}}
+/* the row runs to the viewport's right edge */
+.wvp{grid-area:vp;position:relative;overflow:hidden;margin-left:-12px;padding-left:12px;margin-right:min(-1 * var(--gut),calc((var(--content) - 100vw) / 2));touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.wvp:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+@media (min-width:900px){.wvp{-webkit-mask-image:linear-gradient(90deg,transparent 12px,#000 min(30%,200px));mask-image:linear-gradient(90deg,transparent 12px,#000 min(30%,200px))}}
+.tlist{display:flex;gap:24px;list-style:none;margin:0;padding:8px 0 24px;will-change:transform}
+.tcard{flex:none;display:flex;width:480px}
+.tcard figure{display:flex;flex-direction:column;width:100%;margin:0;padding:32px;border-radius:var(--r-2xl);background:var(--card);box-shadow:0 0 0 1px rgb(29 86 188/.06),0 12px 32px -16px rgb(29 86 188/.22),0 1px 2px rgb(16 24 40/.04)}
+.qm{width:34px;height:26px;flex:none;fill:var(--blue)}
+.tcard blockquote{flex:1;margin:20px 0 0}
+.tcard p{font-size:19px;line-height:1.5;letter-spacing:-.011em;color:var(--ink);text-wrap:pretty}
+.tcard figcaption{display:flex;align-items:center;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line-soft)}
+.av{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#e3edff,#e0f2fe);box-shadow:inset 0 0 0 1px var(--info-line);color:var(--blue-active);font-size:13px;font-weight:600;letter-spacing:.02em}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.who{display:flex;flex-direction:column;flex:1;min-width:0}
+.who b{font-size:15px;line-height:22px;font-weight:500;color:var(--ink)}
+.who span{font-size:13px;line-height:20px;color:var(--ink-muted)}
+.who .loc{display:block}
+.tlogo{flex:none;width:auto;height:24px;align-self:center}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* local preview only: the quotes and faces are samples */
+.sx-wall.dev[data-sample] .whead .head{position:relative}
+.sx-wall.dev[data-sample] .whead .head::after{content:"Sample testimonials · replace before publishing";position:absolute;top:-36px;left:0;padding:4px 10px;border-radius:9999px;background:#fff7e6;box-shadow:inset 0 0 0 1px #f3c67a;color:#8a5a00;font-size:12px;font-weight:500;white-space:nowrap}
+@media (max-width:899px){
+.wgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "vp" "ctl";grid-template-rows:auto}
+.whead .h2{max-width:none}
+.wvp{margin:40px calc(-1 * var(--gut)) 0;padding-inline:var(--gut)}
+.wctl{margin-top:16px}
+.tcard{width:min(480px,85vw - var(--gut))}
+}
+@media (max-width:600px){
+.tcard figure{padding:24px}
+.tcard p{font-size:18px}
+.tlist{gap:16px}
+}
+
+/* ===== responsive ===== */
+@media (max-width:1080px){
+.phead{grid-template-columns:1fr}
+.phead>div{grid-column:auto}
+.pt{font-size:22px}
+}
+@media (max-width:899px){
+/* the three cards stay in one row and snap sideways */
+.pcards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(300px,80%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);margin-inline:calc(-1 * var(--gut));padding:0 var(--gut) 8px;scrollbar-width:none}
+.pcards::-webkit-scrollbar{display:none}
+.pcard{height:520px;scroll-snap-align:start}
+.ptxt{padding:0 68px 24px 22px}
+.phone{width:56%;-webkit-mask-image:linear-gradient(#000 38%,transparent 62%);mask-image:linear-gradient(#000 38%,transparent 62%)}
+.pi{right:20px;bottom:26px}
+}
+@media (max-width:600px){
+.pcards{margin-top:40px}
+.pcard{height:500px}
+}
+
+/* ===== motion: one pass when in view; loops only while visible (.live) ===== */
+@keyframes sxRise{from{opacity:0;transform:translateY(12px)}}
+@keyframes pphIn{from{opacity:0;transform:scale(1.08)}}
+@media (prefers-reduced-motion:no-preference){
+.js .sx .rv:not(.in),.js .sx .rvg:not(.in)>*{opacity:0}
+.sx .rv.in{animation:sxRise .6s var(--ease) backwards;animation-delay:var(--d,0ms)}
+.sx .rvg.in>*{animation:sxRise .6s var(--ease) backwards;animation-delay:calc(var(--d,0ms) + var(--i,0) * 70ms)}
+.js .pcard:not(.in) :is(.ptxt,.pi,.pph){opacity:0}
+.pcard.in .pph{animation:pphIn 1.1s var(--ease) backwards;animation-delay:calc(var(--i,0) * 90ms)}
+.pcard.in .ptxt{animation:sxRise .6s var(--ease) backwards;animation-delay:calc(240ms + var(--i,0) * 90ms)}
+.pcard.in .pi{animation:pop var(--t3) var(--ease) backwards;animation-delay:calc(500ms + var(--i,0) * 90ms)}
+}
+@media (prefers-reduced-motion:reduce){
+.sx *,.sx *::before{animation:none!important;transition:none!important}
+}
+
+.sx-map{padding-bottom:var(--section);overflow-x:clip}
+
+/* Hero title: inline avatar pill (ref/hero-title-gojiberry.png) */
+.hero .h1{letter-spacing:-.045em;line-height:1.02}
+.hpill{display:inline-flex;align-items:center;vertical-align:.04em;position:relative;height:.82em;padding:0 .12em;margin:0 .04em;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line,#e4e4e7),0 6px 18px -8px rgba(29,86,188,.35)}
+.hpill img{width:.62em;height:.62em;border-radius:50%;object-fit:cover;box-shadow:0 0 0 .05em #fff}
+.hpill img+img{margin-left:-.2em}
+.hdot{position:absolute;top:-.1em;right:-.06em;width:.2em;height:.2em;border-radius:50%;background:#1d56bc;box-shadow:0 0 0 .045em #fff}
+.js .hpill img{animation:hpIn .5s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(.55s + var(--i)*60ms)}
+.js .hdot{animation:hpDot .4s cubic-bezier(.23,1,.32,1) .85s both}
+@keyframes hpIn{from{opacity:0;transform:translateX(-.25em) scale(.9)}}
+@keyframes hpDot{from{opacity:0;transform:scale(.6)}}
+@media (prefers-reduced-motion:reduce){.js .hpill img,.js .hdot{animation:none}}
+
+/* ===== K · Amigo details (ref/AMIGO-NOTAS.md): logo on a divider, pale-blue panels ===== */
+/* logo on a divider line: hairlines fade out from a white badge */
+.ldiv{position:relative;z-index:2;display:flex;align-items:center;gap:16px;width:min(var(--content),calc(100% - 2*var(--gut)));height:64px;margin:-32px auto}
+.ldiv.sp{margin-top:calc(var(--section) * .8 - 32px)}
+.ldiv.sp+.sec{padding-top:calc(var(--section) * .8)}
+.ldiv i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#cbd9f1);transform-origin:100% 50%}
+.ldiv i:last-child{background:linear-gradient(90deg,#cbd9f1,transparent);transform-origin:0 50%}
+.ldiv b{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #e3ebfb,0 0 0 8px rgb(255 255 255/.75),0 0 0 9px #edf2fb,0 10px 28px rgb(29 86 188/.14)}
+.ldiv img{width:22px;height:auto}
+.foot{position:relative;border-top:0}
+.ldiv.ft{position:absolute;left:0;right:0;top:-32px;margin:0 auto}
+@media (prefers-reduced-motion:no-preference){
+.ldiv i{transition:transform .9s var(--ease) .15s}
+.ldiv b{transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.js .ldiv:not(.in) i{transform:scaleX(0)}
+.js .ldiv:not(.in) b{opacity:0;transform:scale(.9)}
+}
+/* records and chairside: white page with pale-blue panels instead of neutral grey */
+.s7{background:linear-gradient(180deg,#f4f8ff,#edf4ff);box-shadow:inset 0 1px #e3ebfb,inset 0 -1px #e3ebfb}
+.rt{background:none;box-shadow:none}
+/* overview cards: white card, mini UI on a pale-blue inset panel */
+.b9{border-radius:var(--r-2xl);padding:8px 8px 0;box-shadow:0 0 0 1px #e6edf8,0 1px 2px rgb(16 24 40/.04),0 12px 32px -16px rgb(29 86 188/.18)}
+.b9 .vis{border-radius:10px;background:linear-gradient(180deg,#f1f6ff,#f8fbff);box-shadow:inset 0 0 0 1px rgb(29 86 188/.06)}
+.b9 .vis:not(:has(.dots9))::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(29,86,188,.13) 1px,transparent 1.3px);background-size:16px 16px;-webkit-mask-image:linear-gradient(#000 20%,transparent 70%);mask-image:linear-gradient(#000 20%,transparent 70%)}
+.b9 .txt{padding:16px 16px 22px}
+.rings9 i{border-color:#dde6f6}
+/* app-window chrome: three dots over a hairline, as on the chairside cards */
+.win{border-top:24px solid transparent;background:radial-gradient(circle at 4px 4px,#d5deee 2.6px,transparent 3px) 12px 8px/8px 8px no-repeat border-box,radial-gradient(circle at 4px 4px,#d5deee 2.6px,transparent 3px) 22px 8px/8px 8px no-repeat border-box,radial-gradient(circle at 4px 4px,#d5deee 2.6px,transparent 3px) 32px 8px/8px 8px no-repeat border-box,linear-gradient(#edf1f7,#edf1f7) 0 23px/100% 1px no-repeat border-box,#fff}
+.srch.win{-webkit-mask-image:linear-gradient(#000 164px,transparent 220px);mask-image:linear-gradient(#000 164px,transparent 220px)}
+.lang.win{top:36px;width:264px;margin-left:-132px;padding:14px 16px 16px;border-radius:var(--r-lg);box-shadow:var(--shadow-floating),0 0 0 1px rgb(16 24 40/.04)}
+.stack{box-shadow:0 1px 2px rgb(16 24 40/.05),0 8px 22px -6px rgb(29 86 188/.16)}
+/* chairside cards: same anatomy */
+.vc{background:#fff;padding:8px 8px 28px;box-shadow:0 0 0 1px #e6edf8,0 1px 2px rgb(16 24 40/.04),0 12px 32px -16px rgb(29 86 188/.18)}
+.vc::before{content:none}
+.vpan{position:relative;isolation:isolate;overflow:hidden;margin-bottom:20px;padding:20px 16px;border-radius:10px;background:linear-gradient(180deg,#eef5ff,#f7faff);box-shadow:inset 0 0 0 1px rgb(29 86 188/.06)}
+.vpan::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(29,86,188,.15) 1px,transparent 1.3px);background-size:16px 16px;-webkit-mask-image:linear-gradient(#000 30%,transparent 80%);mask-image:linear-gradient(#000 30%,transparent 80%)}
+.vpan .vart{width:100%;margin:0 auto}
+.vpan .fr{fill:#fff;fill-opacity:.5;stroke:none}
+.vc .ct,.vc .cd{padding-inline:16px}
+.vc .cd{max-width:calc(30ch + 32px)}
+@media (min-width:600px) and (max-width:899px){
+.vc{padding:8px 32px 8px 8px}
+.vc .vpan{grid-row:1/3;margin:0}
+.vc .ct,.vc .cd{padding-inline:0}
+}
+/* compliance: black illustration cards; dot grid on a back canvas, two blue snakes on front canvases that trace the card edges (DECISIONES 2026-12-16 r15) */
+.s5dots{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;-webkit-mask-image:radial-gradient(120% 100% at 50% 20%,#000 50%,transparent 100%);mask-image:radial-gradient(120% 100% at 50% 20%,#000 50%,transparent 100%)}
+.s5snk{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}.s5glw{filter:blur(7px)}
+.s5:has(.s5dots.on)::before{content:none}
+.s5 .head{position:relative}.s5 .head::before{content:"";position:absolute;inset:-12px -24px;z-index:-1;background:var(--dk-bg);border-radius:48px;filter:blur(20px)}
+.s5 .vc{background:#000;box-shadow:0 0 0 1px #ffffff14,0 24px 48px -24px rgb(0 0 0/.7)}
+.s5 .vc .ct{color:#fff}.s5 .vc .cd{color:var(--dk-muted)}
+.s5 .vpan{background:#000;box-shadow:inset 0 0 0 1px #ffffff12}
+.s5 .vpan::before{content:none}
+.s5 .vpan .fr{fill:#0a0a0a;fill-opacity:1;stroke:#ffffff14}
+.s5 .vart .w{fill:#0b0b0c;stroke:#ffffff24;filter:none}
+.s5 .vart .sk{fill:#26262a}.s5 .vart .sk2{fill:#3a3a40}
+.s5 .vart .key{fill:#111113;stroke:#ffffff1f}
+.s5 .vart :is(.sig,.tlp){stroke:#d4d4d8}.s5 .vart .rip{stroke:#a1a1aa}.s5 .vart path[stroke="#1d56bc"]{stroke:#a1a1aa}.s5 .cv-a .vart .tbl{fill:#a1a1aa}
+.s5 .vc{transition:box-shadow 1.2s var(--ease)}
+.s5 .vc.lit{box-shadow:0 0 0 1px rgb(127 176 255/.45),0 0 40px -6px rgb(47 116 245/.55),0 24px 48px -24px rgb(0 0 0/.7);transition-duration:.35s}
+.s5 .vart :is(.tt,.tb){fill:#eef1f6}.s5 .vart :is(.tl,.tz){fill:#8b93a1}.s5 .vart .mono{fill:#aab3c2}
+.s5 .vart .tg{fill:#4cc38a}.s5 .vart .tbl{fill:#8fb3ee}.s5 .vart .ta{fill:#f0a24a}
+.s5 .vart path[stroke^="#e"],.s5 .vart path[stroke="#dfe6f3"]{stroke:#ffffff14}
+.s5 .vart rect[fill="#f7faff"]{fill:#0f141c;stroke:#ffffff14}
+.s5 .vart [fill="#f0fcf5"]{fill:rgb(26 128 77/.16);stroke:#2f9e66}
+.s5 .vart rect[fill="#f0f5ff"]{fill:rgb(47 116 245/.16);stroke:#4a7fd8}
+.s5 .vart rect[fill="#fffbeb"]{fill:rgb(180 83 9/.16);stroke:#c9741f}
+.s5 .vart rect[fill="#f4f4f5"]{fill:#1a1f28;stroke:#5b6270}
+.s5 .vart circle[fill="#fff"]{fill:#0c0f14}
+.s5 .vart [stroke="#1a804d"]{stroke:#3fb27a}
+.s5 .vart rect[fill="#1a804d"]{fill:#2f9e66}
+/* custom cursor (mouse only, motion allowed): blue dot + lagging ring; data-cur shows a label */
+html.has-cur,html.has-cur *{cursor:none!important}
+html.has-cur :is(input,textarea,select,[contenteditable]){cursor:auto!important}
+html.has-cur :is(p,h1,h2,h3,li):not(:is(a,button,label,summary,[role=button],[data-cur],[data-cx-skip]) *){cursor:text!important}
+.mcur{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;opacity:0;transition:opacity var(--t2) var(--ease)}
+.mcur.on{opacity:1}
+.mcur>i{position:absolute;left:0;top:0;will-change:transform}
+.mcur-d{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--blue);transition:opacity var(--t1) var(--ease),background-color var(--t2) var(--ease)}
+.mcur-r{width:36px;height:36px;margin:-18px 0 0 -18px}
+.mcur-r s,.mcur-r em{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%}
+.mcur-r s{box-shadow:inset 0 0 0 1.5px rgb(29 86 188/.45);transition:transform var(--t3) var(--ease),background-color var(--t2) var(--ease),box-shadow var(--t2) var(--ease)}
+.mcur-r em{font:500 12px/1 Inter,"Inter Fallback",ui-sans-serif,system-ui,sans-serif;font-style:normal;color:#fff;opacity:0;transform:scale(.6);transition:opacity var(--t2) var(--ease),transform var(--t3) var(--ease)}
+.mcur.hov .mcur-r s{transform:scale(1.5);background:rgb(29 86 188/.1);box-shadow:inset 0 0 0 1.5px rgb(29 86 188/.6),0 0 0 1px rgb(255 255 255/.5)}
+.mcur.hov .mcur-d{opacity:0}
+.mcur.lab .mcur-r s{transform:scale(2.3);background:var(--blue);box-shadow:none}
+.mcur.lab .mcur-r em{opacity:1;transform:none}
+.mcur.lab .mcur-d{opacity:0}
+.mcur.dk .mcur-d{background:#fff}
+.mcur.dk .mcur-r s{box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.55)}
+.mcur.dk.hov .mcur-r s{background:rgb(255 255 255/.12);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.7)}
+.mcur.dn .mcur-r s{transform:scale(.8)}
+.mcur.dn.lab .mcur-r s{transform:scale(2.1)}
+.mcur.off{opacity:0}
+/* features: wide gradient panel, text top-left inside it, flat tablet large on the right cropped by the panel's right and bottom edges (ref/figma-tablet.png; DECISIONES 2026-12-16) */
+.sv{display:block;perspective:none;background:radial-gradient(55% 60% at 80% 12%,rgb(255 255 255/.8),transparent 70%),radial-gradient(50% 70% at 100% 100%,rgb(111 156 245/.28),transparent 70%),var(--sg)}
+.g1{--sg:linear-gradient(120deg,#f4f8ff 0%,#eef4ff 28%,#dbe7ff 60%,#c7dafc 100%)}
+.g2{--sg:linear-gradient(120deg,#f3f9ff 0%,#eaf4ff 28%,#d5e7fd 60%,#c0dbfa 100%)}
+.g3{--sg:linear-gradient(120deg,#f5f7ff 0%,#edf1ff 28%,#d9e2ff 60%,#c6d3fb 100%)}
+.sv .tab{--tilt:translate(0);position:absolute;left:7%;top:11%;width:118%;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.75),inset 0 2px 0 rgb(255 255 255/.9),0 32px 64px -32px rgb(29 86 188/.4)}
+.sv .tab::after{content:none}
+@media (min-width:900px) and (min-height:621px){
+.sv{grid-area:2/1/4/3;height:auto;align-self:stretch;margin-bottom:clamp(16px,4vh,40px)}
+.snav,.stxt{position:relative;z-index:1;margin-left:40px}
+.snav{margin-top:36px;margin-right:-40px}
+.stxt .lead{font-size:16px}
+.sv .tab{left:calc(40% - 8px);top:11%;width:72%}
+}
+@media (min-width:900px) and (max-width:1180px) and (min-height:621px){.snav,.stxt{margin-left:32px}.sv .tab{left:46%;top:13%;width:68%;padding:12px;border-radius:24px}}
+@media (max-width:899px),(max-height:620px){.sv{aspect-ratio:4/3;height:auto;max-height:560px;padding:0}}
+/* records: inputs on arcs -> one record -> outputs, after ref/figma-records.png (DECISIONES 2026-12-16) */
+.rc{overflow-x:clip}
+.rc .h2{max-width:none}
+.rc .head .lead{max-width:600px}
+.rc-link{display:inline-flex;align-items:center;gap:2px;margin-top:18px;font-size:15px;font-weight:500;color:var(--blue)}
+.rc-link .i{transition:transform var(--t2) var(--ease)}
+@media (hover:hover) and (pointer:fine){.rc-link:hover .i{transform:translateX(3px)}}
+.rc-fit{position:relative;margin-top:88px}
+.rc-st{position:relative;width:1040px;height:650px;margin-left:calc(50% - 520px);transform-origin:50% 0}
+.rc-arcs,.rc-ln{position:absolute;left:0;overflow:visible;pointer-events:none}
+.rc-arcs{top:-110px}.rc-ln{top:436px}
+.rc-arcs path{stroke:#d3dff5;stroke-dasharray:100 101}
+.rc-hl{position:absolute;left:-480px;right:-480px;height:1px;background:linear-gradient(90deg,transparent,#d3dff5 25%,#d3dff5 75%,transparent)}
+.rc-in,.rc-out{list-style:none}
+.rc-in li{position:absolute;left:var(--x);top:var(--y);display:flex;flex-direction:column;align-items:center;gap:10px;translate:-50% -28px}
+.rc-in .t{width:56px;height:56px;display:grid;place-items:center;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #e3ebfb,0 1px 2px rgb(16 24 40/.04),0 8px 20px -10px rgb(29 86 188/.28)}
+.rc-in .g{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:var(--blue);color:#fff}
+.rc-in .g .i{width:18px;height:18px}
+.rc-in .l{height:30px;padding:0 12px;border-radius:8px;background:#e6eefb;font-size:13px;line-height:30px;font-weight:500;color:var(--ink-soft);white-space:nowrap}
+.rc-box{position:absolute;left:330px;top:338px;width:380px;height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 16px;text-align:center;border:2px dotted #9fb6e3;border-radius:10px;background:rgb(255 255 255/.75)}
+.rc-box b{font-size:15px;line-height:20px;font-weight:500}
+.rc-box span{font-size:13px;line-height:18px;color:var(--ink-muted)}
+.rc-ln path{stroke:#8fa9dc;stroke-width:2;stroke-linecap:round;stroke-dasharray:0 6}
+.rc-dot{position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;background:#2f74f5;box-shadow:0 0 0 3px rgb(47 116 245/.18),0 0 10px rgb(47 116 245/.7);opacity:0;offset-rotate:0deg}
+.rc-out{position:absolute;left:0;top:552px;width:100%}
+.rc-out li{position:absolute;left:var(--x);width:160px;margin-left:-80px;text-align:center;font-size:14px;line-height:20px;font-weight:500}
+.rc-out .t{width:58px;height:58px;margin:0 auto 14px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(180deg,#6f9cf5,#1d56bc);color:#fff;box-shadow:inset 0 1px rgb(255 255 255/.35),0 10px 20px -10px rgb(29 86 188/.55)}
+.rc-out .t .i{width:26px;height:26px;stroke-width:1.75}
+.rc-bd{display:none;position:absolute;left:-2px;top:-2px;overflow:visible;pointer-events:none}
+.rc-bd > rect{stroke:#9fb6e3;stroke-width:2;stroke-linecap:round;stroke-dasharray:0 5.6}
+#rcbm rect,#rclm path{stroke-dasharray:100 101}
+.rc-pk{position:absolute;left:0;top:0;width:6px;height:6px;margin:-3px;border-radius:50%;background:#2f74f5;box-shadow:0 0 0 3px rgb(47 116 245/.18),0 0 10px rgb(47 116 245/.7);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+.js .rc:not(.go) :is(.rc-in li,.rc-box,.rc-out li,.rc-hl,.rc-ln){opacity:0}
+.js .rc:not(.go) .rc-arcs path{stroke-dashoffset:100}
+/* desktop: the diagram pins and the build follows the scroll, both ways (DECISIONES 2026-12-16 r15) */
+.rc.scrub .rc-fit{position:sticky}
+.rc-sp{height:180vh}
+.rc.scrub .rc-box{isolation:isolate;border-color:transparent;background:none}
+.rc.scrub .rc-box::before{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:10px;background:rgb(255 255 255/.75);opacity:var(--f,1)}
+.rc.scrub .rc-bd{display:block}
+.rc.scrub.done.live .rc-dot{animation:rcRun 2.4s var(--ease-io) infinite;animation-delay:calc(var(--i) * 600ms)}
+/* phone: each stage reveals as it enters */
+.rc.ph .rc-arcs path{transition:stroke-dashoffset 1s var(--ease) calc(var(--i) * 50ms)}
+.rc.ph :is(.rc-in li,.rc-box,.rc-out li){transition:opacity .45s var(--ease),scale .55s cubic-bezier(.34,1.56,.64,1),translate .5s var(--ease);transition-delay:calc(var(--k,0) * 90ms)}
+.rc.ph .rc-in li{scale:.6}.rc.ph .rc-box{scale:.94}.rc.ph .rc-out li{translate:0 16px}
+.rc.ph .rc-out::before,.rc.ph .rc-out::after{opacity:0;transition:opacity .6s var(--ease)}
+.js .rc.ph .rc-arcs.on path{stroke-dashoffset:0}
+.js .rc.ph :is(.rc-in.on li,.rc-box.on,.rc-out.on li){opacity:1;scale:1;translate:0 0}
+.rc.ph .rc-out.on::before,.rc.ph .rc-out.on::after{opacity:1}
+}
+@keyframes rcRun{0%{offset-distance:0;opacity:0}12%,82%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@media (max-width:767px){
+.rc-fit{margin-top:48px}
+.rc-st{display:grid;grid-template-columns:100%;width:auto;height:auto;margin-left:0;transform:none!important}
+.rc-hl,.rc-ln,.rc-dot{display:none}
+.rc-arcs{grid-area:1/1;position:relative;top:0;align-self:end;justify-self:center;width:230%;height:auto}
+.rc-in{grid-area:1/1;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:20px 8px;padding-bottom:32px}
+.rc-in li{position:static;translate:none}
+.rc-in li:nth-child(4){order:-1;grid-column:1/-1}
+.rc-in .t{width:52px;height:52px}
+.rc-box{grid-area:2/1;position:relative;left:auto;top:auto;width:auto;height:auto;padding:18px 16px}
+.rc-out{grid-area:3/1;position:relative;top:auto;display:grid;grid-template-columns:1fr 1fr;gap:28px 8px;margin-top:40px}
+.rc-out li{position:relative;left:auto;width:auto;margin:0}
+.rc-out::before{content:"";position:absolute;left:25%;right:25%;top:-18px;height:16px;border:2px dotted #8fa9dc;border-bottom:0;border-radius:8px 8px 0 0}
+.rc-out::after{content:"";position:absolute;left:50%;top:-40px;height:22px;border-left:2px dotted #8fa9dc}
+}
+</style>
+</head>
+<body>
+<div id="intro-root"></div>
+<script type="module">
+const root = document.getElementById('intro-root');
+const fail = (e) => { document.documentElement.classList.remove('intro-wait'); root.remove(); console.warn(e); };
+// the hero rises while the intro fades over it
+root.addEventListener('intro:reveal', () => document.documentElement.classList.remove('intro-wait'), { once: true });
+window.__introPending = true;
+import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mountIntro(root, { heroSlot: document.querySelector('.hero-tooth') }); } catch (e) { fail(e); } }, fail);
+</script>
+<script>addEventListener('load', () => { const r = document.getElementById('intro-root'); if (r && !r.firstElementChild && !window.__introPending) { r.remove(); document.documentElement.classList.remove('intro-wait'); } });</script>
+<script type="module">
+// hero laptop, top-down: --g screen on + glow, --h hands in; reversible, eased (DECISIONES 2026-12-16 r15)
+{
+const lap = document.getElementById('lap'), pin = lap.firstElementChild, mq = matchMedia('(prefers-reduced-motion: reduce)');
+const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+let p = 0, ps = -1, raf = 0, seen = true;
+const draw = (v) => { const h = sm(.5, .9, v); pin.style.setProperty('--g', sm(.04, .45, v).toFixed(3)); pin.style.setProperty('--h', h.toFixed(3)); lap.classList.toggle('typing', h > .99 && seen && !mq.matches); };
+const step = () => { raf = 0; const n = ps < 0 || mq.matches ? p : ps + (p - ps) * .16; if (Math.abs(n - p) < .0005) ps = p; else { ps = n; raf = requestAnimationFrame(step); } draw(ps); };
+const tick = () => { p = mq.matches ? 1 : Math.min(1, Math.max(0, -lap.getBoundingClientRect().top / (lap.offsetHeight - innerHeight))); if (!raf) raf = requestAnimationFrame(step); };
+addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); mq.addEventListener('change', tick);
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; tick(); }).observe(lap);
+tick();
+}
+</script>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="qmark" viewBox="0 0 34 26"><path d="M0 26V15.6C0 7.4 4.4 1.9 12.3 0l1.6 3.6C9.6 5.2 7.6 8.2 7.4 12.2H14V26zm20 0V15.6C20 7.4 24.4 1.9 32.3 0l1.6 3.6C29.6 5.2 27.6 8.2 27.4 12.2H34V26z"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="sparkles" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+<symbol id="tablet" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="phone-d" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="lang" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+<symbol id="sign" viewBox="0 0 24 24"><path d="m21 17-2.16-1.87a.5.5 0 0 0-.84.37v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.55-3.99-3.97-8.5-4a1 1 0 0 0 0 5c4.15 0 4.75-11.3 5.71-13.5a2.5 2.5 0 1 1 3.31 3.28"/><path d="M3 21h18"/></symbol>
+<symbol id="filecheck" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+<symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
+<symbol id="tooth" viewBox="0 0 24 24"><path d="M7 3C4.5 3 3 5 3 7.5c0 3 1.5 4.5 2 7 .5 3 1 6.5 3 6.5s2-4 4-4 2 4 4 4 2.5-3.5 3-6.5c.5-2.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></symbol>
+<symbol id="pulse" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.38 3.62a1 1 0 0 1 3 3L7.37 18.64a2 2 0 0 1-.86.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.85z"/></symbol>
+<symbol id="lines" viewBox="0 0 24 24"><path d="M15 18H3"/><path d="M17 6H3"/><path d="M21 12H3"/></symbol>
+<symbol id="clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="chevd" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="arrowdr" viewBox="0 0 24 24"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></symbol>
+<symbol id="fb" viewBox="0 0 24 24"><path d="M9.1 23.7v-8H6.63V12h2.47v-1.58c0-4.08 1.85-5.98 5.86-5.98.76 0 2.07.15 2.6.3v3.32c-.28-.03-.77-.04-1.38-.04-1.97 0-2.73.74-2.73 2.68V12h3.92l-.67 3.67h-3.25v8.25C19.4 23.24 24 18.18 24 12.04c0-6.63-5.37-12-12-12s-12 5.37-12 12c0 5.63 3.87 10.35 9.1 11.66Z"/></symbol>
+<symbol id="xlogo" viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3Z"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></symbol>
+<symbol id="li" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+<filter id="vsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1d56bc" flood-opacity=".10"/></filter>
+<symbol id="notebook" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol>
+</svg>
+
+<header class="s1" id="top" data-live>
+<div class="glow" aria-hidden="true"></div>
+<i class="hdr-sen" aria-hidden="true"></i>
+<div class="hdr">
+<nav class="nav col" aria-label="Main">
+<a class="nav-logo" href="#top" aria-label="Confidentally home"><img src="img/logo.png" alt="Confidentally" width="212" height="40"></a>
+<div class="nav-r">
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#records">Records</a></li>
+<li><a href="#portal">Patient portal</a></li>
+<li><a href="#clinical-mode">Clinical Mode</a></li>
+<li><a href="#compliance">Compliance</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<a class="btn btn-secondary" href="https://juliangerardi.github.io/red-dental-studio/#/login">Log in</a>
+<a class="btn btn-primary" href="mailto:info@confidentally.com?subject=Demo%20request">Book a demo</a>
+<button class="nav-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg class="i" aria-hidden="true"><use href="#menu"/></svg></button>
+</div>
+</nav>
+</div>
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
+<div class="mnav-bg" data-close></div>
+<div class="mnav-sheet">
+<div class="mnav-top"><img src="img/logo.png" alt="Confidentally" width="170" height="32"><button class="nav-menu" style="display:grid" type="button" aria-label="Close menu" data-close><svg class="i" aria-hidden="true"><use href="#x"/></svg></button></div>
+<ul><li style="--i:0"><a href="#overview">Overview</a></li><li style="--i:1"><a href="#features">Features</a></li><li style="--i:2"><a href="#records">Records</a></li><li style="--i:3"><a href="#portal">Patient portal</a></li><li style="--i:4"><a href="#clinical-mode">Clinical Mode</a></li><li style="--i:5"><a href="#compliance">Compliance</a></li><li style="--i:6"><a href="#contact">Contact</a></li></ul>
+<a class="btn btn-primary xl" href="mailto:info@confidentally.com?subject=Demo%20request">Book a demo<svg class="i i-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="btn btn-secondary xl" href="https://juliangerardi.github.io/red-dental-studio/#/login">Log in</a>
+</div>
+</div>
+<div class="lap" id="lap"><div class="lap-pin">
+<div class="hero col">
+<div class="hero-tooth" aria-hidden="true"></div>
+<a class="latest" href="#portal"><span class="pill pill-info">Included</span>Personalized patient portal<svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+<h1 class="h1"><span class="ln">Every visit documented.</span> <span class="ln accent">Every decision <span class="hpill" aria-hidden="true"><img src="img/dentists/d1.jpg" alt="" width="64" height="64" style="--i:0"><img src="img/dentists/d2.jpg" alt="" width="64" height="64" style="--i:1"><img src="img/dentists/d5.jpg" alt="" width="64" height="64" style="--i:2"><b class="hdot"></b></span> defended.</span></h1>
+<p class="lead">Cloud-based clinical records for dental practices. Chart in real time or after the visit, get consents signed on screen, and close every visit with a signed note. HIPAA compliant.</p>
+<div class="hero-cta">
+<a class="btn btn-primary xl" href="mailto:info@confidentally.com?subject=Demo%20request">Book a demo<svg class="i i-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="btn btn-secondary xl" href="tel:+19543106351"><svg class="i" aria-hidden="true"><use href="#phone"/></svg>Call +1 (954) 310-6351</a>
+</div>
+</div>
+<div class="lap-room" aria-hidden="true"><div class="lap-f">
+<img src="img/hero/laptop-off.webp" alt="" width="1492" height="640" decoding="async"><img class="on" src="img/hero/laptop-on.webp" alt="" width="1492" height="640" decoding="async">
+<div class="lap-lit"><i class="lap-beam"></i><i class="lap-bloom"></i><i class="lap-scr"></i></div>
+<div class="lap-hands"><img src="img/hero/hands-top.webp" alt="" width="1492" height="640" decoding="async"><img src="img/hero/hands-top.webp" alt="" width="1492" height="640" decoding="async"></div>
+<i class="lap-refl"></i>
+</div></div>
+</div></div>
+<div class="lf"><p>Built with dental teams across the United States</p><ul><li>English and Spanish</li><li>Signed notes</li><li>Consents on screen</li><li>Patient portal</li><li>HIPAA compliant</li></ul></div>
+</header>
+
+<main id="main">
+<section class="uni" id="overview" aria-labelledby="s2h">
+<div class="wrap">
+<div class="head left rvg">
+<span class="eyebrow">Designed for dental teams</span>
+<h2 class="h2" id="s2h">Paperwork is a liability.</h2>
+<p class="lead">Poor documentation leads to liability and litigation. Confidentally keeps the whole visit in one record, from the front desk to the signed note.</p>
+</div>
+<div class="deal"><div class="b9grid">
+<div class="brow">
+<article class="b9 w rv" data-type>
+<div class="vis">
+<div class="rings9" aria-hidden="true"><i style="width:248px;height:248px;opacity:.35"></i><i style="width:206px;height:206px;opacity:.5"></i><i style="width:165px;height:165px;opacity:.65"></i><i style="width:124px;height:124px;opacity:.8"></i><i style="width:83px;height:83px"></i><i style="width:41px;height:41px"></i></div>
+<div class="srch win"><img src="img/recent-patients.png" alt="Recent patients list with a search field and Active or Inactive status" loading="lazy"><span class="typed" aria-hidden="true"><span class="tx">Search recent patients</span></span><i class="dim" style="transform:translateY(157px)" aria-hidden="true"></i><i class="dim" style="transform:translateY(224px)" aria-hidden="true"></i><i class="dim" style="transform:translateY(291px)" aria-hidden="true"></i><i class="hit" aria-hidden="true"></i></div>
+</div>
+<div class="txt"><h3 class="ct">Find any patient fast</h3><p class="cd">Search patients and open their complete record.</p></div>
+</article>
+<article class="b9 rv" style="--d:80ms">
+<div class="vis"><svg class="dots9" aria-hidden="true"></svg>
+<div class="lang win" aria-hidden="true">
+<div class="fwrap"><span class="flab">Language</span><span class="fsel"><span class="vals"><span class="v v-en">English</span><span class="v v-es">Spanish</span></span><svg class="i"><use href="#chevd"/></svg></span>
+<ul class="opts"><i class="hov"></i><li>English</li><li>Spanish</li><li>Portuguese</li></ul></div>
+<span class="chk"><span class="box"><svg class="i"><use href="#check"/></svg></span>Interpreter required</span>
+</div></div>
+<div class="txt"><h3 class="ct">English, Spanish or both</h3><p class="cd">Built for mixed-language practices.</p></div>
+</article>
+<article class="b9 rv" style="--d:160ms">
+<div class="vis">
+<div class="stack k1"></div><div class="stack k2"></div>
+<div class="stack k3"><img src="img/consent-doc.jpg" alt="Informed consent document for a resin-based composite procedure" loading="lazy"></div>
+<span class="pill pill-ok signed" aria-hidden="true"><svg class="i"><use href="#check"/></svg>Signed</span>
+</div>
+<div class="txt"><h3 class="ct">Consents, signed on screen</h3><p class="cd">Linked to CDT codes. No paper.</p></div>
+</article>
+</div>
+<div class="brow b">
+<article class="b9 rv" data-live>
+<div class="vis"><div class="fd"><div class="fd-room"><img src="img/bento-room-card.png" width="788" height="170" alt="Operatory card marked Busy with the patient now in the chair and the next one" loading="lazy"><i class="busy" aria-hidden="true"></i></div><div class="fd-wait"><img src="img/bento-waiting-card.png" width="788" height="148" alt="Waiting room row with CC and TR pills and Waiting 41 min" loading="lazy"></div></div></div>
+<div class="txt"><h3 class="ct">Every wait, timed</h3><p class="cd">From check-in to the waiting room to the chair.</p></div>
+</article>
+<article class="b9 rv" style="--d:80ms">
+<div class="vis"><div class="tdone win"><img src="img/treatment-done.jpg" alt="Treatment card for Root Canal Treatment marked Completed, with overall completion at 100% and a total of $1,850.00" loading="lazy"><i class="track" aria-hidden="true"></i></div></div>
+<div class="txt"><h3 class="ct">Treatment plans</h3><p class="cd">Track progress on every case and share it with the patient.</p></div>
+</article>
+<article class="b9 w rv" style="--d:160ms">
+<div class="vis">
+<div class="tiles" aria-hidden="true">
+<div><span class="f" style="width:42px;padding:0;--i:0"><svg class="i"><use href="#cloud"/></svg></span><span class="g" style="width:90px"></span><span class="f" style="width:127px;--i:1"><svg class="i"><use href="#monitor"/></svg>Desktop</span><span class="g" style="width:42px"></span></div>
+<div><span class="g" style="width:42px"></span><span class="f" style="width:126px;--i:2"><svg class="i"><use href="#tablet"/></svg>iPad</span><span class="f" style="width:42px;padding:0;--i:3"><svg class="i"><use href="#tooth"/></svg></span><span class="g" style="width:42px"></span><span class="f" style="width:42px;padding:0;--i:4"><svg class="i"><use href="#globe"/></svg></span></div>
+<div><span class="f" style="width:120px;--i:5"><svg class="i"><use href="#phone-d"/></svg>Android</span><span class="f" style="width:42px;padding:0;--i:6"><svg class="i"><use href="#shield"/></svg></span><span class="g" style="width:98px"></span><span class="g" style="width:41px"></span></div>
+</div>
+</div>
+<div class="txt"><h3 class="ct">Works where you work</h3><p class="cd">Use Confidentally from your desktop, your iPad or Android device.</p></div>
+</article>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="ldiv sp" aria-hidden="true"><i></i><b><img src="intro/logo-mark.png" alt="" width="102" height="119" loading="lazy" decoding="async"></b><i></i></div>
+<section class="sec wrap" id="features" aria-labelledby="s3h">
+<div class="seq" data-seq>
+<div class="pin">
+<div class="head rvg">
+<span class="eyebrow">Meet Confidentally</span>
+<h2 class="h2" id="s3h">Confidentally is made for thorough, defensible records.</h2>
+</div>
+<ol class="snav" aria-label="Feature steps">
+<li><button type="button"><span class="bar"><i></i></span><span class="n">01</span>Chairside</button></li>
+<li><button type="button"><span class="bar"><i></i></span><span class="n">02</span>Dashboard</button></li>
+<li><button type="button"><span class="bar"><i></i></span><span class="n">03</span>Whole practice</button></li>
+</ol>
+<article class="step on">
+<div class="stxt">
+<h3 class="h3">Chart chairside, tooth by tooth.</h3>
+<p class="lead">Clinical Mode is a full-screen workspace with only the patient in the chair. Mark conditions and procedures on a 32-tooth odontogram by tap, keep each finding Active, In treatment or Discarded, and go from vitals to radiographs in one place.</p>
+<ul class="chips stg"><li>Dental assessment</li><li>Periodontal exam</li><li>Findings panel</li><li>Real time or post-visit</li></ul>
+</div>
+<div class="sv g1"><div class="tab"><img src="img/seq2-chart.jpg" width="1992" height="1278" alt="Clinical Mode dental chart with all 32 teeth and the chart view toggles" loading="lazy"></div></div>
+</article>
+<article class="step">
+<div class="stxt">
+<h3 class="h3">Your whole day, at a glance.</h3>
+<p class="lead">The dashboard opens on today: appointments, the waiting room and open encounters, with who is still to check in and which patient is in each room.</p>
+<ul class="chips stg"><li>Appointments</li><li>Waiting room</li><li>Open encounters</li></ul>
+</div>
+<div class="sv g2"><div class="tab"><img src="img/hero-dashboard.jpg" width="2304" height="1440" alt="Confidentally dashboard with the To check in, Waiting room and Rooms panels for the day" loading="lazy"></div></div>
+</article>
+<article class="step">
+<div class="stxt">
+<h3 class="h3">Built for the whole practice.</h3>
+<p class="lead">See a week of every operatory at a glance and set roles and permissions per location.</p>
+<ul class="chips stg"><li>Scheduling</li><li>Roles and permissions</li><li>Locations</li></ul>
+</div>
+<div class="sv g3"><div class="tab"><img src="img/seq2-scheduling.jpg" width="1804" height="1060" style="object-fit:contain" alt="Scheduling week of Feb 22 to 28, 2026 with appointments by hour" loading="lazy"></div></div>
+</article>
+</div>
+</div>
+</section>
+
+
+<section class="sec s7 rc" id="records" aria-labelledby="s7h" data-live>
+<div class="wrap">
+<div class="head rvg">
+<span class="eyebrow">System of record</span>
+<h2 class="h2" id="s7h">One record for<br> every visit.</h2>
+<p class="lead">Odontogram, exams, consents and treatment plans write to the same patient record, from the first visit to the signed note.</p>
+<a class="rc-link" href="mailto:info@confidentally.com?subject=Demo%20request">Book a demo<svg class="i" aria-hidden="true"><use href="#chev"/></svg></a>
+</div>
+<div class="rc-fit"><div class="rc-st">
+<svg class="rc-arcs" width="1040" height="448" viewBox="0 -110 1040 448" fill="none" aria-hidden="true"><path d="M480 338A40 40 0 0 1 560 338" pathLength="100" style="--i:0"/><path d="M440 338A80 80 0 0 1 600 338" pathLength="100" style="--i:1"/><path d="M400 338A120 120 0 0 1 640 338" pathLength="100" style="--i:2"/><path d="M360 338A160 160 0 0 1 680 338" pathLength="100" style="--i:3"/><path d="M320 338A200 200 0 0 1 720 338" pathLength="100" style="--i:4"/><path d="M280 338A240 240 0 0 1 760 338" pathLength="100" style="--i:5"/><path d="M240 338A280 280 0 0 1 800 338" pathLength="100" style="--i:6"/><path d="M200 338A320 320 0 0 1 840 338" pathLength="100" style="--i:7"/><path d="M160 338A360 360 0 0 1 880 338" pathLength="100" style="--i:8"/><path d="M120 338A400 400 0 0 1 920 338" pathLength="100" style="--i:9"/><path d="M80 338A440 440 0 0 1 960 338" pathLength="100" style="--i:10"/></svg>
+<i class="rc-hl" style="top:153px"></i><i class="rc-hl" style="top:338px"></i>
+<ul class="rc-in" aria-label="Modules that feed the patient record">
+<li style="--x:242px;--y:50px;--i:5"><span class="t"><span class="g"><svg class="i" aria-hidden="true"><use href="#heart"/></svg></span></span><span class="l">Medical history</span></li>
+<li style="--x:347px;--y:171px;--i:1"><span class="t"><span class="g"><svg class="i" aria-hidden="true"><use href="#pulse"/></svg></span></span><span class="l">Periodontal exams</span></li>
+<li style="--x:174px;--y:239px;--i:3"><span class="t"><span class="g"><svg class="i" aria-hidden="true"><use href="#notebook"/></svg></span></span><span class="l">Clinical narratives</span></li>
+<li style="--x:520px;--y:98px;--i:0"><span class="t"><span class="g"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg></span></span><span class="l">Odontogram</span></li>
+<li style="--x:693px;--y:171px;--i:2"><span class="t"><span class="g"><svg class="i" aria-hidden="true"><use href="#sign"/></svg></span></span><span class="l">Consent forms</span></li>
+<li style="--x:866px;--y:239px;--i:4"><span class="t"><span class="g"><svg class="i" aria-hidden="true"><use href="#clip"/></svg></span></span><span class="l">Treatment plans</span></li>
+<li style="--x:798px;--y:50px;--i:6"><span class="t"><span class="g"><svg class="i" aria-hidden="true"><use href="#cal"/></svg></span></span><span class="l">Scheduling</span></li>
+</ul>
+<div class="rc-box"><svg class="rc-bd" width="380" height="100" viewBox="0 0 380 100" fill="none" aria-hidden="true"><mask id="rcbm"><rect x="1" y="1" width="378" height="98" rx="9" pathLength="100" stroke="#fff" stroke-width="6"/></mask><rect x="1" y="1" width="378" height="98" rx="9" mask="url(#rcbm)"/></svg><b>Patient record</b><span>Single source of truth for every visit.</span></div>
+<svg class="rc-ln" width="1040" height="106" viewBox="0 436 1040 106" fill="none" aria-hidden="true"><mask id="rclm" maskUnits="userSpaceOnUse" x="0" y="430" width="1040" height="120"><g stroke="#fff" stroke-width="6" pathLength="100"><path pathLength="100" d="M512 438V470a10 10 0 0 1-10 10H242a10 10 0 0 0-10 10V540"/><path pathLength="100" d="M512 438V470a10 10 0 0 1-10 10H434a10 10 0 0 0-10 10V540"/><path pathLength="100" d="M528 438V470a10 10 0 0 0 10 10H606a10 10 0 0 1 10 10V540"/><path pathLength="100" d="M528 438V470a10 10 0 0 0 10 10H798a10 10 0 0 1 10 10V540"/></g></mask><g mask="url(#rclm)"><path d="M512 438V470a10 10 0 0 1-10 10H242a10 10 0 0 0-10 10V540M424 480V540"/><path d="M528 438V470a10 10 0 0 0 10 10H798a10 10 0 0 1 10 10V540M616 480V540"/></g></svg>
+<i class="rc-dot" style="offset-path:path('M512 438V470a10 10 0 0 1-10 10H242a10 10 0 0 0-10 10V540');--i:0"></i><i class="rc-dot" style="offset-path:path('M512 438V470a10 10 0 0 1-10 10H434a10 10 0 0 0-10 10V540');--i:1"></i><i class="rc-dot" style="offset-path:path('M528 438V470a10 10 0 0 0 10 10H606a10 10 0 0 1 10 10V540');--i:2"></i><i class="rc-dot" style="offset-path:path('M528 438V470a10 10 0 0 0 10 10H798a10 10 0 0 1 10 10V540');--i:3"></i>
+<ul class="rc-out" aria-label="What the record powers"><li style="--x:232px;--i:0"><span class="t"><svg class="i" aria-hidden="true"><use href="#user"/></svg></span>Patient portal</li><li style="--x:424px;--i:1"><span class="t"><svg class="i" aria-hidden="true"><use href="#file"/></svg></span>Documents</li><li style="--x:616px;--i:2"><span class="t"><svg class="i" aria-hidden="true"><use href="#filecheck"/></svg></span>Signed notes</li><li style="--x:808px;--i:3"><span class="t"><svg class="i" aria-hidden="true"><use href="#db"/></svg></span>Data backup</li></ul>
+</div></div>
+</div>
+</section>
+
+<!-- I · Patient portal. Real screens of the portal demo (img/portal/MANIFEST.md), 390x844 @3x; the three phones share one size and one crop line -->
+<section class="sec sx sx-portal" id="portal" aria-labelledby="sxph">
+<div class="wrap">
+<div class="phead rvg">
+<div>
+<span class="eyebrow">Patient portal</span>
+<h2 class="h2" id="sxph">Patients get their own portal.</h2>
+</div>
+</div>
+<div class="pcards" role="region" aria-label="Patient portal screens">
+<article class="pcard" data-sx data-cur="View" style="--i:0">
+<img class="pph" src="img/portal/person-1.jpg" alt="" width="895" height="1120" loading="lazy" decoding="async">
+<div class="phone" aria-hidden="true"><div class="scr"><i class="sbar on-blue"><b>9:41</b><svg viewBox="0 0 64 12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 5h2v6H9zM13 3h2v8h-2z"/><path d="M28 4.5a8 8 0 0 1 10 0M30.2 7a4.6 4.6 0 0 1 5.6 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="33" cy="9.6" r="1.2"/><rect x="44.5" y="2.5" width="16" height="8" rx="2.4" fill="none" stroke="currentColor" opacity=".45"/><rect x="46" y="4" width="11" height="5" rx="1.2"/><path d="M62 5v3" stroke="currentColor" stroke-linecap="round" opacity=".45"/></svg></i><i class="island"></i><img src="img/portal/portal-home-card.jpg" alt="" width="840" height="1818" loading="lazy" decoding="async"></div></div>
+<div class="ptxt">
+<h3 class="pt">Everything in one place</h3>
+<p class="pd">Patients see what needs their attention and confirm or cancel proposed appointments.</p>
+</div>
+<button type="button" class="pbtn" aria-pressed="false" aria-label="Show the portal screen: Everything in one place"><span class="pi"><svg class="i" aria-hidden="true"><use href="#plus"/></svg></span></button>
+<p class="sr">Screenshot: the portal's Home screen with the patient card and Needs your attention (6): two proposed appointments with Confirm and Cancel, and a document awaiting signature.</p>
+</article>
+<article class="pcard" data-sx data-cur="View" style="--i:1">
+<img class="pph" src="img/portal/person-2.jpg" alt="" width="895" height="1120" loading="lazy" decoding="async">
+<div class="phone" aria-hidden="true"><div class="scr"><i class="sbar on-blue"><b>9:41</b><svg viewBox="0 0 64 12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 5h2v6H9zM13 3h2v8h-2z"/><path d="M28 4.5a8 8 0 0 1 10 0M30.2 7a4.6 4.6 0 0 1 5.6 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="33" cy="9.6" r="1.2"/><rect x="44.5" y="2.5" width="16" height="8" rx="2.4" fill="none" stroke="currentColor" opacity=".45"/><rect x="46" y="4" width="11" height="5" rx="1.2"/><path d="M62 5v3" stroke="currentColor" stroke-linecap="round" opacity=".45"/></svg></i><i class="island"></i><img src="img/portal/portal-documents-card.jpg" alt="" width="840" height="1818" loading="lazy" decoding="async"></div></div>
+<div class="ptxt">
+<h3 class="pt">Sign from their phone</h3>
+<p class="pd">Patients read each document and sign it, drawn or typed, with e&#8209;sign consent. Or reject it.</p>
+</div>
+<button type="button" class="pbtn" aria-pressed="false" aria-label="Show the portal screen: Sign from their phone"><span class="pi"><svg class="i" aria-hidden="true"><use href="#plus"/></svg></span></button>
+<p class="sr">Screenshot: the portal's Documents screen with To sign (2), Signed (3) and Expired and rejected (2).</p>
+</article>
+<article class="pcard" data-sx data-cur="View" style="--i:2">
+<img class="pph" src="img/portal/person-3.jpg" alt="" width="895" height="1120" loading="lazy" decoding="async">
+<div class="phone" aria-hidden="true"><div class="scr"><i class="sbar"><b>9:41</b><svg viewBox="0 0 64 12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 5h2v6H9zM13 3h2v8h-2z"/><path d="M28 4.5a8 8 0 0 1 10 0M30.2 7a4.6 4.6 0 0 1 5.6 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="33" cy="9.6" r="1.2"/><rect x="44.5" y="2.5" width="16" height="8" rx="2.4" fill="none" stroke="currentColor" opacity=".45"/><rect x="46" y="4" width="11" height="5" rx="1.2"/><path d="M62 5v3" stroke="currentColor" stroke-linecap="round" opacity=".45"/></svg></i><i class="island"></i><img src="img/portal/portal-treatment-options-card.jpg" alt="" width="840" height="1818" loading="lazy" decoding="async"></div></div>
+<div class="ptxt">
+<h3 class="pt">Review and accept treatment plans</h3>
+<p class="pd">Each option shows their portion and the number of visits. They pick one from home.</p>
+</div>
+<button type="button" class="pbtn" aria-pressed="false" aria-label="Show the portal screen: Review and accept treatment plans"><span class="pi"><svg class="i" aria-hidden="true"><use href="#plus"/></svg></span></button>
+<p class="sr">Screenshot: two options for an implant restoration, Implant and crown on #19 (Recommended, your portion $2,250, 3 visits) and a three-unit bridge ($1,650, 2 visits), with an Accept button.</p>
+</article>
+</div>
+</div>
+</section>
+
+
+<section class="sec rt" id="clinical-mode" aria-labelledby="s5h">
+<div class="wrap">
+<div class="head rvg">
+<span class="eyebrow">Chairside</span>
+<h2 class="h2" id="s5h">Real time, or after the visit.</h2>
+<p class="lead">Chart in the chair as the visit happens, or finish the record at the end of the day. Every part of Clinical Mode is designed to keep your attention on the patient, not the paperwork.</p>
+</div>
+<div class="vgrid rvg">
+<article class="vc">
+<div class="vpan"><svg class="vart" viewBox="0 0 320 220" aria-hidden="true">
+<rect class="fr lift" x="8" y="58" width="70" height="120" rx="12"/><rect class="fr lift" x="242" y="58" width="70" height="120" rx="12"/>
+<g class="lift" style="--i:1"><rect class="w" x="50" y="24" width="220" height="168" rx="12"/><circle class="sk2" cx="64" cy="38" r="2.5"/><circle class="sk2" cx="72" cy="38" r="2.5"/><circle class="sk2" cx="80" cy="38" r="2.5"/><rect class="sk" x="120" y="35" width="80" height="6" rx="3"/><path d="M50 50h220" stroke="#eef2f9"/>
+<rect class="ac" x="66" y="62" width="56" height="8" rx="4"/><rect class="sk" x="66" y="76" width="96" height="5" rx="2.5"/>
+<g data-teeth></g><rect class="rip" x="113" y="93" width="22" height="22" rx="6"/><rect x="113" y="93" width="22" height="22" rx="6" fill="none" stroke="#1d56bc" stroke-opacity=".45"/>
+<rect class="ac" x="66" y="152" width="70" height="24" rx="6"/><path d="M76 164h8M80 160v8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><rect x="90" y="162" width="36" height="4" rx="2" fill="#fff" fill-opacity=".85"/><rect class="sk" x="144" y="152" width="58" height="24" rx="6"/></g>
+<g class="lift" style="--i:2"><circle class="w" cx="262" cy="182" r="18"/><use class="on" href="#tooth" x="253" y="173" width="18" height="18"/></g>
+</svg></div>
+<h3 class="ct">Built for the chair</h3><p class="cd">A full-screen workspace on desktop or iPad, with only the patient in the chair in view.</p>
+</article>
+<article class="vc">
+<div class="vpan"><svg class="vart" viewBox="0 0 320 220" aria-hidden="true">
+<rect class="fr lift" x="8" y="44" width="72" height="136" rx="12"/><rect class="fr lift" x="240" y="44" width="72" height="136" rx="12"/>
+<rect class="fr lift" x="62" y="16" width="196" height="192" rx="12"/>
+<g class="fc f0" style="--i:0"><rect class="w" x="80" y="36" width="160" height="46" rx="9"/><rect class="sk2" x="92" y="49" width="58" height="6" rx="3"/><rect class="sk" x="92" y="63" width="80" height="5" rx="2.5"/><rect class="chip" x="190" y="48" width="38" height="16" rx="8" fill="#f0fcf5" stroke="#1a804d"/><circle cx="199" cy="56" r="2.5" fill="#1a804d"/><rect x="205" y="54" width="16" height="4" rx="2" fill="#1a804d" fill-opacity=".55"/></g>
+<g class="fc" style="--i:1"><rect class="w" x="80" y="90" width="160" height="46" rx="9"/><rect class="sk2" x="92" y="103" width="64" height="6" rx="3"/><rect class="sk" x="92" y="117" width="70" height="5" rx="2.5"/><rect class="chip" x="180" y="102" width="48" height="16" rx="8" fill="#f0f5ff" stroke="#174596"/><circle cx="189" cy="110" r="2.5" fill="#174596"/><rect x="195" y="108" width="26" height="4" rx="2" fill="#174596" fill-opacity=".55"/></g>
+<g class="fc f2" style="--i:2"><rect class="w" x="80" y="144" width="160" height="46" rx="9"/><rect class="sk2" x="92" y="157" width="50" height="6" rx="3"/><rect class="sk" x="92" y="171" width="86" height="5" rx="2.5"/><rect class="chip" x="186" y="156" width="42" height="16" rx="8" fill="#f4f4f5" stroke="#a1a1aa"/><circle cx="195" cy="164" r="2.5" fill="#71717a"/><rect x="201" y="162" width="20" height="4" rx="2" fill="#71717a" fill-opacity=".55"/></g>
+<g class="lift" style="--i:3"><circle cx="254" cy="30" r="14" fill="#1d56bc" filter="url(#vsh)"/><path d="m248 30 4 4 8-8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg></div>
+<h3 class="ct">Findings in one panel</h3><p class="cd">Every finding from every exam, marked Active, In treatment or Discarded.</p>
+</article>
+<article class="vc">
+<div class="vpan"><svg class="vart" viewBox="0 0 320 220" aria-hidden="true">
+<rect class="fr lift" x="8" y="44" width="304" height="140" rx="12"/>
+<g class="lift" style="--i:1"><rect class="w" x="40" y="20" width="240" height="180" rx="12"/><circle class="sk2" cx="54" cy="32" r="2.5"/><circle class="sk2" cx="62" cy="32" r="2.5"/><circle class="sk2" cx="70" cy="32" r="2.5"/>
+<path d="M58 94h204" stroke="#dfe6f3" stroke-dasharray="3 3"/><g data-keys data-sel="3,14,15,19,30"></g><rect class="rip" x="108" y="44" width="26" height="22" rx="6"/>
+<g class="vb"><rect class="ac" x="58" y="158" width="80" height="26" rx="6"/><path d="M68 171h8M72 167v8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><rect x="82" y="169" width="42" height="4" rx="2" fill="#fff" fill-opacity=".85"/><rect class="sk" x="146" y="158" width="56" height="26" rx="6"/></g></g>
+</svg></div>
+<h3 class="ct">Tap a tooth, any tooth</h3><p class="cd">32 teeth in Universal numbering. Tap one, or select several and chart them together.</p>
+</article>
+</div>
+</div>
+</section>
+
+<!-- J · Wall of love.
+     SAMPLE testimonials — replace with real ones before publishing.
+     The dentists, quotes and photos (img/dentists/d1..d9.jpg, AI-generated people who do not exist) are placeholders.
+     Each quote only mentions features that exist (contenido/CONTENT.md). If a photo is missing, the initials show instead. -->
+<section class="sec sx sx-wall" id="wall-of-love" aria-labelledby="sxwh" data-sample>
+<div class="wrap wgrid">
+<div class="whead">
+<div class="head left rvg">
+<span class="eyebrow">Wall of love</span>
+<h2 class="h2" id="sxwh">Loved by dental teams.</h2>
+<p class="lead">What dentists say after moving their charts, consents and signatures to Confidentally.</p>
+</div>
+</div>
+<div class="wctl rv"><button type="button" class="wbtn" data-go="-1" aria-label="Previous testimonial" aria-controls="sxwall"><svg class="i" aria-hidden="true"><use href="#chev"/></svg></button><button type="button" class="wbtn nx" data-go="1" aria-label="Next testimonial" aria-controls="sxwall"><svg class="i" aria-hidden="true"><use href="#chev"/></svg></button><button type="button" class="wbtn wp" aria-pressed="false" aria-label="Pause testimonials" aria-controls="sxwall"><svg class="i i-pause" aria-hidden="true"><use href="#pause"/></svg><svg class="i i-play" aria-hidden="true"><use href="#play"/></svg></button></div>
+<div class="wvp rv" data-cur="Drag" id="sxwall" role="region" aria-roledescription="carousel" aria-label="Testimonials">
+<ul class="tlist">
+<li class="tcard"><figure><svg class="qm" aria-hidden="true"><use href="#qmark"/></svg>
+<blockquote><p>Half of my patients prefer Spanish. The language and Interpreter required fields sit right on the chart, so the front desk knows before the patient sits down.</p></blockquote>
+<figcaption><span class="av" aria-hidden="true">VR<img src="img/dentists/d1.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="who"><b>Dr. Valeria Ríos</b><span>DDS, Family Dentistry<span class="loc">Miami, FL</span></span></span><img class="tlogo" src="intro/logo-mark.png" alt="" width="102" height="119" loading="lazy" decoding="async"></figcaption></figure></li>
+<li class="tcard"><figure><svg class="qm" aria-hidden="true"><use href="#qmark"/></svg>
+<blockquote><p>After thirty years of paper charts I was skeptical. Now every note closes with my signature and the date, and I can pull any visit in seconds. That is what I want if a case is ever questioned.</p></blockquote>
+<figcaption><span class="av" aria-hidden="true">ME<img src="img/dentists/d2.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="who"><b>Dr. Marcus Ellison</b><span>DMD, Practice Owner<span class="loc">Atlanta, GA</span></span></span><img class="tlogo" src="intro/logo-mark.png" alt="" width="102" height="119" loading="lazy" decoding="async"></figcaption></figure></li>
+<li class="tcard"><figure><svg class="qm" aria-hidden="true"><use href="#qmark"/></svg>
+<blockquote><p>Parents sign the consent on the iPad in the operatory, before we start. No clipboards and no chasing signatures at the end of the day.</p></blockquote>
+<figcaption><span class="av" aria-hidden="true">SL<img src="img/dentists/d3.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="who"><b>Dr. Sarah Lindqvist</b><span>DDS, Pediatric Dentistry<span class="loc">Austin, TX</span></span></span><img class="tlogo" src="intro/logo-mark.png" alt="" width="102" height="119" loading="lazy" decoding="async"></figcaption></figure></li>
+<li class="tcard"><figure><svg class="qm" aria-hidden="true"><use href="#qmark"/></svg>
+<blockquote><p>I chart in Clinical Mode while I work: tap the tooth, add the finding, move on. By the time the patient leaves, the note is done.</p></blockquote>
+<figcaption><span class="av" aria-hidden="true">KT<img src="img/dentists/d4.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="who"><b>Dr. Kevin Tran</b><span>DDS, Associate Dentist<span class="loc">San Jose, CA</span></span></span><img class="tlogo" src="intro/logo-mark.png" alt="" width="102" height="119" loading="lazy" decoding="async"></figcaption></figure></li>
+<li class="tcard"><figure><svg class="qm" aria-hidden="true"><use href="#qmark"/></svg>
+<blockquote><p>We run two operatories, and the dashboard shows who is checked in, who is waiting and for how long. My assistant stopped walking to the front desk to ask.</p></blockquote>
+<figcaption><span class="av" aria-hidden="true">MG<img src="img/dentists/d5.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="who"><b>Dr. Mariana Gutiérrez</b><span>DDS, Clinic Owner<span class="loc">San Antonio, TX</span></span></span><img class="tlogo" src="intro/logo-mark.png" alt="" width="102" height="119" loading="lazy" decoding="async"></figcaption></figure></li>
+<li class="tcard"><figure><svg class="qm" aria-hidden="true"><use href="#qmark"/></svg>
+<blockquote><p>Our consent templates are linked to the CDT codes we use, so the right form comes up with the procedure. Perio consents finally match what we actually did.</p></blockquote>
+<figcaption><span class="av" aria-hidden="true">RH<img src="img/dentists/d6.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="who"><b>Dr. Robert Haines</b><span>DDS, Periodontics<span class="loc">Fort Lauderdale, FL</span></span></span><img class="tlogo" src="intro/logo-mark.png" alt="" width="102" height="119" loading="lazy" decoding="async"></figcaption></figure></li>
+<li class="tcard"><figure><svg class="qm" aria-hidden="true"><use href="#qmark"/></svg>
+<blockquote><p>Patients compare their treatment plan options in the portal and accept one from their phone. The conversation starts before they come back.</p></blockquote>
+<figcaption><span class="av" aria-hidden="true">CD<img src="img/dentists/d7.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="who"><b>Dr. Camila Duarte</b><span>DMD, General Dentistry<span class="loc">Orlando, FL</span></span></span><img class="tlogo" src="intro/logo-mark.png" alt="" width="102" height="119" loading="lazy" decoding="async"></figcaption></figure></li>
+<li class="tcard"><figure><svg class="qm" aria-hidden="true"><use href="#qmark"/></svg>
+<blockquote><p>It runs in the browser on our desktops and iPads. No server in the closet and no installation weekend.</p></blockquote>
+<figcaption><span class="av" aria-hidden="true">PR<img src="img/dentists/d8.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="who"><b>Dr. Priya Raman</b><span>DDS, Endodontics<span class="loc">Houston, TX</span></span></span><img class="tlogo" src="intro/logo-mark.png" alt="" width="102" height="119" loading="lazy" decoding="async"></figcaption></figure></li>
+<li class="tcard"><figure><svg class="qm" aria-hidden="true"><use href="#qmark"/></svg>
+<blockquote><p>Finding a patient is instant. I type a few letters of the name and I am in the chart, with allergies and medications right there.</p></blockquote>
+<figcaption><span class="av" aria-hidden="true">AM<img src="img/dentists/d9.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="who"><b>Dr. Andrés Molina</b><span>DDS, Clinic Director<span class="loc">Los Angeles, CA</span></span></span><img class="tlogo" src="intro/logo-mark.png" alt="" width="102" height="119" loading="lazy" decoding="async"></figcaption></figure></li>
+</ul>
+<p class="vh" aria-live="polite" aria-atomic="true"></p>
+</div>
+</div>
+</section>
+
+<section class="s5" aria-labelledby="apih" data-cur-dark>
+<canvas class="s5dots" aria-hidden="true"></canvas>
+<canvas class="s5snk s5glw" aria-hidden="true"></canvas><canvas class="s5snk" aria-hidden="true"></canvas>
+<div class="wrap">
+<div id="compliance">
+<div class="head rvg">
+<span class="eyebrow dark">Compliance</span>
+<h2 class="h2" id="apih">Compliant by default&nbsp;– not by effort.</h2>
+<p class="lead">Notes are signed with a date and a hash, consents keep their history, and every procedure phase is recorded. Complete, compliant charting becomes the fastest way to work.</p>
+</div>
+<div class="vgrid rvg">
+<article class="vc cv cv-a">
+<div class="vpan"><svg class="vart" viewBox="0 0 320 220" aria-hidden="true">
+<rect class="fr lift" x="8" y="58" width="70" height="120" rx="12"/><rect class="fr lift" x="242" y="58" width="70" height="120" rx="12"/>
+<g class="lift" style="--i:1"><rect class="w" x="50" y="18" width="220" height="186" rx="12"/><circle class="sk2" cx="64" cy="32" r="2.5"/><circle class="sk2" cx="72" cy="32" r="2.5"/><circle class="sk2" cx="80" cy="32" r="2.5"/><text class="tt" x="160" y="32">Clinical note</text><path d="M50 44h220" stroke="#eef2f9"/>
+<rect class="sk2" x="66" y="56" width="56" height="6" rx="3"/><rect class="sk" x="66" y="68" width="150" height="5" rx="2.5"/><rect class="sk" x="66" y="78" width="112" height="5" rx="2.5"/>
+<rect x="66" y="92" width="188" height="56" rx="8" fill="#f7faff" stroke="#e3ebfb"/><text class="tl" x="76" y="103">Provider signature</text>
+<path class="sig" pathLength="100" transform="translate(-44 -74)" d="M134 216c6-14 12-30 20-30 7 0 2 22-4 26-5 3 2-16 12-18 8-2 6 14 12 12s8-16 15-14c6 2 1 14 8 13 6-1 10-12 17-10 6 2 3 10 10 9 8-1 18-8 30-6"/><path d="M80 144h150" stroke="#dfe6f3"/>
+<g class="rise" style="--i:0"><rect x="66" y="158" width="118" height="20" rx="10" fill="#f0fcf5" stroke="#1a804d"/><path d="m74 168 2.5 2.5 5-5" fill="none" stroke="#1a804d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text class="tg st" x="86" y="168">Signed · 10/22/2026</text></g>
+<g class="rise" style="--i:1"><rect class="key" x="190" y="158" width="64" height="20" rx="6"/><text class="mono" x="222" y="168">#9f3c…a1e2</text></g>
+<g class="rise" style="--i:2"><path d="M68 192h6M71 189v6" stroke="#1d56bc" stroke-width="1.5" stroke-linecap="round"/><text class="tbl st" x="80" y="192">Addendum</text></g></g>
+<g class="lift" style="--i:3"><circle cx="266" cy="28" r="14" fill="#1d56bc" filter="url(#vsh)"/><path d="m260 28 4 4 8-8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg></div>
+<h3 class="ct">Signed clinical notes</h3><p class="cd">Every clinical note closes with the provider’s signature, a date and a hash. Addenda can be added afterwards.</p>
+</article>
+<article class="vc cv cv-b">
+<div class="vpan"><svg class="vart" viewBox="0 0 320 220" aria-hidden="true">
+<rect class="fr lift" x="8" y="44" width="304" height="140" rx="12"/>
+<g class="lift" style="--i:1"><rect class="w" x="40" y="18" width="240" height="186" rx="12"/><circle class="sk2" cx="54" cy="32" r="2.5"/><circle class="sk2" cx="62" cy="32" r="2.5"/><circle class="sk2" cx="70" cy="32" r="2.5"/><text class="tt" x="160" y="32">Consent history</text><rect x="230" y="25" width="38" height="14" rx="7" fill="#f0f5ff" stroke="#174596"/><text class="tbl" x="249" y="32">D3330</text><path d="M40 44h240" stroke="#eef2f9"/>
+<path d="M64 68v100" stroke="#e3ebfb" stroke-width="2"/><path class="tlp" pathLength="100" d="M64 68v100"/>
+<g class="rise" style="--i:0"><rect class="rip" x="58" y="62" width="12" height="12" rx="6"/><circle cx="64" cy="68" r="5" fill="#1d56bc"/><rect class="sk2" x="80" y="58" width="84" height="6" rx="3"/><text class="tl" x="80" y="76">10/21/2026</text><rect x="214" y="58" width="52" height="20" rx="10" fill="#f0fcf5" stroke="#1a804d"/><text class="tg" x="240" y="68">Signed</text></g>
+<g class="rise" style="--i:1"><circle cx="64" cy="118" r="4.5" fill="#fff" stroke="#b45309" stroke-width="1.5"/><rect class="sk2" x="80" y="108" width="84" height="6" rx="3"/><text class="tl" x="80" y="126">10/20/2026</text><rect x="164" y="108" width="102" height="20" rx="10" fill="#fffbeb" stroke="#b45309"/><text class="ta" x="215" y="118">Pending signature</text></g>
+<g class="rise" style="--i:2"><circle cx="64" cy="168" r="4.5" fill="#fff" stroke="#a1a1aa" stroke-width="1.5"/><rect class="sk" x="80" y="158" width="70" height="6" rx="3"/><text class="tl" x="80" y="176">03/14/2026</text><rect x="218" y="158" width="48" height="20" rx="10" fill="#f4f4f5" stroke="#a1a1aa"/><text class="tz" x="242" y="168">Expired</text></g></g>
+</svg></div>
+<h3 class="ct">Consent history</h3><p class="cd">Consent templates are linked to CDT codes, and every case keeps the history of each consent.</p>
+</article>
+<article class="vc cv cv-c">
+<div class="vpan"><svg class="vart" viewBox="0 0 320 220" aria-hidden="true">
+<rect class="fr lift" x="8" y="58" width="70" height="120" rx="12"/><rect class="fr lift" x="242" y="58" width="70" height="120" rx="12"/>
+<g class="lift" style="--i:1"><rect class="w" x="50" y="18" width="220" height="186" rx="12"/><circle class="sk2" cx="64" cy="32" r="2.5"/><circle class="sk2" cx="72" cy="32" r="2.5"/><circle class="sk2" cx="80" cy="32" r="2.5"/><text class="tt" x="166" y="32">Implant and crown on #19</text><path d="M50 44h220" stroke="#eef2f9"/>
+<rect x="66" y="56" width="98" height="18" rx="9" fill="#f0f5ff" stroke="#174596"/><text class="tbl" x="115" y="65">Next: phase 2 of 4</text>
+<rect x="66" y="84" width="44" height="6" rx="3" fill="#1a804d"/><rect class="ac" x="114" y="84" width="44" height="6" rx="3"/><rect class="sk" x="162" y="84" width="44" height="6" rx="3"/><rect class="sk" x="210" y="84" width="44" height="6" rx="3"/>
+<g class="rise" style="--i:0"><circle cx="73" cy="110" r="7" fill="#f0fcf5" stroke="#1a804d"/><path d="m70 110 2.5 2.5 5-5" fill="none" stroke="#1a804d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text class="tb st" x="88" y="110">Phase 1</text><text class="tl en" x="254" y="110">10/20/2026</text></g>
+<g class="rise" style="--i:1"><rect class="rip" x="66" y="129" width="14" height="14" rx="7"/><circle cx="73" cy="136" r="7" fill="#fff" stroke="#1d56bc"/><circle cx="73" cy="136" r="2.5" fill="#1d56bc"/><text class="tb st" x="88" y="136">Phase 2</text><rect class="sk" x="198" y="133" width="56" height="6" rx="3"/></g>
+<g class="rise" style="--i:2"><rect class="ac" x="66" y="158" width="108" height="26" rx="6"/><text x="120" y="171" style="font-size:10px">Complete phase 2</text><rect class="sk" x="182" y="158" width="72" height="26" rx="6"/></g></g>
+</svg></div>
+<h3 class="ct">Every procedure phase</h3><p class="cd">Every procedure in a visit is recorded phase by phase, then closed into the clinical note.</p>
+</article>
+</div>
+<p class="cnote rv"><svg class="i" aria-hidden="true"><use href="#shield"/></svg><span><b>HIPAA compliant, in the cloud.</b> Cloud-based records with data backup and no expensive on&#8209;site installation.</span></p>
+</div>
+</div>
+</section>
+<!-- H · Where we are. Dotted globe (world-atlas 50m) on canvas; the tabs rotate it to each region -->
+<section class="sec sx sx-map" id="reach" aria-labelledby="sxmh">
+<div class="wrap">
+<div class="head left rvg">
+<span class="eyebrow">Where we are</span>
+<h2 class="h2" id="sxmh">Built in Florida, for practices across the US.</h2>
+</div>
+<div class="gstage" id="wmap">
+<p class="gword" aria-hidden="true">Join us</p>
+<div class="gglobe" id="gpanel" role="tabpanel" aria-labelledby="gt0" data-sx data-cur="Drag"><canvas aria-hidden="true"></canvas><div class="gpins" aria-hidden="true"></div></div>
+<div class="gside rv"><p class="lead">Confidentally runs in the browser, so any practice in the United States can chart from day one, in English, Spanish or both.</p></div>
+<div class="gtabs">
+<button class="garr pv" type="button" data-step="-1" aria-label="Previous region"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+<div class="gtl" role="tablist" aria-label="US regions">
+<button class="gtab" type="button" role="tab" id="gt0" aria-controls="gpanel" aria-selected="true">Southeast</button>
+<button class="gtab" type="button" role="tab" id="gt1" aria-controls="gpanel" aria-selected="false" tabindex="-1">Texas</button>
+<button class="gtab" type="button" role="tab" id="gt2" aria-controls="gpanel" aria-selected="false" tabindex="-1">West Coast</button>
+</div>
+<button class="garr" type="button" data-step="1" aria-label="Next region"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+</div>
+</div>
+<dl class="gstats rvg">
+<div><dt>Headquarters</dt><dd class="n">FL</dd><dd class="d">550 South Andrews Ave, Fort Lauderdale</dd></div>
+<div><dt>Languages</dt><dd class="n">EN · ES</dd><dd class="d">Supports English, Spanish and mixed-language practices</dd></div>
+<div><dt>Founded</dt><dd class="n">2016</dd><dd class="d">By executives with 30+ years in dental, legal and business</dd></div>
+</dl>
+</div>
+</section>
+
+</main>
+
+<footer class="foot" id="contact">
+<div class="ldiv ft" aria-hidden="true"><i></i><b><img src="intro/logo-mark.png" alt="" width="102" height="119" loading="lazy" decoding="async"></b><i></i></div>
+<div class="col">
+<div class="fcta">
+<h2 class="fbig rv"><span class="ln"><span class="accent">Start</span> charting records</span> <span class="ln">you can <span class="accent">defend.</span></span></h2>
+<p class="fsub rv" style="--d:60ms"><a href="mailto:info@confidentally.com?subject=Demo%20request">Book a demo</a> or call <a href="tel:+19543106351">+1 (954) 310-6351</a>.</p>
+<a class="fgo rv" style="--d:120ms" href="mailto:info@confidentally.com?subject=Demo%20request" aria-label="Book a demo"><svg class="i" aria-hidden="true"><use href="#arrowdr"/></svg></a>
+</div>
+<div class="fgrid rvg">
+<div class="fbrand"><a href="#top" aria-label="Confidentally home"><img src="img/logo.png" alt="Confidentally" width="300" height="56"></a><p>Cloud-based clinical records for dental practices.</p></div>
+<nav class="fcol" aria-labelledby="f1"><p class="fh" id="f1">Product</p><ul><li><a href="#overview">Overview</a></li><li><a href="#features">Features</a></li><li><a href="#records">Records</a></li><li><a href="#portal">Patient portal</a></li><li><a href="#clinical-mode">Clinical Mode</a></li><li><a href="#compliance">Compliance</a></li><li><a href="https://juliangerardi.github.io/red-dental-studio/#/login">Log in</a></li></ul></nav>
+<div class="fcol"><p class="fh">Contact</p><ul><li>550 South Andrews Ave, Suite #340<br>Fort Lauderdale, FL 33301</li><li><a href="tel:+19543106351">+1 (954) 310-6351</a></li><li><a href="mailto:info@confidentally.com">info@confidentally.com</a></li></ul></div>
+<nav class="fcol" aria-labelledby="f3"><p class="fh" id="f3">Social</p><ul>
+<li><a href="http://facebook.com/confidentally"><svg class="b" aria-hidden="true"><use href="#fb"/></svg>Facebook</a></li>
+<li><a href="https://www.twitter.com/@confidentallyS"><svg class="b" aria-hidden="true"><use href="#xlogo"/></svg>X (Twitter)</a></li>
+<li><a href="https://www.instagram.com/confidentallysoftware/"><svg class="b" aria-hidden="true"><use href="#ig"/></svg>Instagram</a></li>
+<li><a href="https://www.linkedin.com/company/confidentally"><svg class="b" aria-hidden="true"><use href="#li"/></svg>LinkedIn</a></li>
+</ul></nav>
+</div>
+<div class="fbot"><p>© 2026 Confidentally. All rights reserved. Screenshots show demo data; all names are fictional.</p><ul><li><a href="https://juliangerardi.github.io/red-dental-studio/#/login">Log in</a></li><li><a href="mailto:info@confidentally.com">info@confidentally.com</a></li></ul></div>
+</div>
+</footer>
+
+<script>
+(() => {
+  const d = document;
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  let reduce = mq.matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  // stagger index for groups
+  d.querySelectorAll('.rvg, .stg, .arcs g, .mods').forEach(p => [...p.children].forEach((c, i) => c.style.setProperty('--i', i)));
+
+  // chairside vectors: tooth row and keypad (Universal numbering: upper 1–16, lower 32–17)
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, at, parent) => { const e = d.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return parent.appendChild(e); };
+  d.querySelectorAll('[data-teeth]').forEach(g => { for (let i = 0; i < 16; i++) mk('use', { href: '#tooth', x: 68 + i % 8 * 24, y: 98 + (i >> 3) * 24, width: 16, height: 16, class: i === 2 ? 'on' : '' }, g); });
+  d.querySelectorAll('[data-keys]').forEach(g => {
+    const sel = g.dataset.sel.split(',').map(Number);
+    [[1, 1], [9, 1], [32, -1], [24, -1]].forEach(([a, dir], r) => {
+      for (let c = 0; c < 8; c++) {
+        const n = a + dir * c, x = 58 + c * 26, y = [46, 68, 100, 122][r], k = sel.indexOf(n);
+        mk('rect', { class: 'key', x, y, width: 22, height: 18, rx: 4 }, g);
+        if (k < 0) { mk('rect', { class: 'sk', x: x + 7, y: y + 7, width: 8, height: 4, rx: 2 }, g); continue; }
+        const s = mk('g', { class: 'ks', style: `--k:${k}` }, g);
+        mk('rect', { class: 'ac', x, y, width: 22, height: 18, rx: 4 }, s);
+        mk('text', { x: x + 11, y: y + 9.5 }, s).textContent = n;
+      }
+    });
+  });
+
+  // reveal once
+  const once = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); once.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  d.querySelectorAll('.rv, .rvg, .b9').forEach(el => once.observe(el));
+
+  // stories start when most of the block is in view
+  const story = (sel, threshold, fn) => {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(e.target); io.unobserve(e.target); } }), { threshold });
+    d.querySelectorAll(sel).forEach(el => io.observe(el));
+  };
+  const go = el => el.classList.add('go');
+  story('.vc', .4, go);
+  // bento: stories start in reading order, one after another, after each card has risen
+  let slot = 0;
+  const queue = el => {
+    if (deal.classList.contains('on') && !el.dataset.settled) return void (el.dataset.wait = 1);
+    const now = performance.now(), at = reduce ? now : Math.max(now + 600, slot + 450);
+    slot = at;
+    setTimeout(() => { go(el); if (el.matches('[data-type]')) search(el); }, at - now);
+  };
+  story('.b9', .5, queue);
+
+  // overview deal: stacked deck at the grid centre -> each card flies to its slot (FLIP, transform only), pinned while dealing
+  const deal = d.querySelector('.deal'), dgrid = deal.firstElementChild, cards = [...dgrid.querySelectorAll('.b9')];
+  const ROT = [-7, 5, -3, 8, -5, 3];
+  let dealAt = [];
+  const dealFit = () => {
+    cards.forEach(c => { c.style.translate = c.style.rotate = c.style.scale = ''; c.style.zIndex = ''; });
+    deal.classList.remove('on'); deal.style.height = '';
+    dgrid.style.scale = ''; deal.classList.toggle('on', !reduce && innerWidth >= 1000); // 2-row desktop layout from 1000px, scaled to fit the screen
+    const gh = dgrid.offsetHeight, hdr = parseFloat(getComputedStyle(d.documentElement).getPropertyValue('--hdr')), s = Math.min(1, (innerHeight - hdr - 24) / gh);
+    if (!deal.classList.contains('on') || s < .8) { deal.classList.remove('on'); dealAt = []; cards.forEach(c => { c.dataset.settled = 1; c.dataset.wait && (delete c.dataset.wait, queue(c)); }); return; }
+    if (s < 1) dgrid.style.scale = s;
+    const g = dgrid.getBoundingClientRect();
+    dealAt = cards.map(c => { const r = c.getBoundingClientRect(); return [(g.left + g.width / 2 - (r.left + r.width / 2)) / s, (g.top + g.height / 2 - (r.top + r.height / 2)) / s]; });
+    dgrid.style.setProperty('--gh', gh * s + 'px'); deal.style.height = gh + innerHeight + 'px';
+    cards.forEach((c, i) => c.style.zIndex = 10 - i);
+    dealRun();
+  };
+  const dealRun = () => {
+    if (!dealAt.length) return;
+    const r = deal.getBoundingClientRect(), top = parseFloat(getComputedStyle(dgrid).top);
+    const p = clamp(((top - r.top) / (r.height - dgrid.offsetHeight) - .1) / .8, 0, 1); // pin starts with the grid centred; deck holds for the first 10%
+    cards.forEach((c, i) => {
+      const k = clamp(p * 1.25 - i * .09, 0, .7) / .7, e = 1 - Math.pow(1 - k, 3), q = 1 - e, [x, y] = dealAt[i];
+      c.style.translate = q ? `${(x * q).toFixed(1)}px ${(y * q + i * 3 * q).toFixed(1)}px` : '';
+      c.style.rotate = q ? (ROT[i] * q).toFixed(2) + 'deg' : '';
+      c.style.scale = q ? (1 - .1 * q).toFixed(3) : '';
+      if (k === 1 && !c.dataset.settled) { c.dataset.settled = 1; c.dataset.wait && (delete c.dataset.wait, queue(c)); }
+    });
+  };
+
+  // loops only run while visible
+  const live = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting && !reduce)));
+  d.querySelectorAll('[data-live]').forEach(el => live.observe(el));
+
+  // "Find any patient fast": type once, narrow the list, rest on the result
+  function search(card) {
+    const box = card.querySelector('.typed'), tx = box.querySelector('.tx'), word = 'Abril';
+    const done = () => { tx.textContent = word; box.classList.add('has'); box.classList.remove('typing'); card.classList.add('found'); };
+    if (reduce) return done();
+    let n = 0;
+    const step = () => { if (reduce) return done(); n++; tx.textContent = word.slice(0, n); box.classList.add('has', 'typing'); n < word.length ? setTimeout(step, 120) : setTimeout(done, 200); };
+    setTimeout(step, 500);
+  }
+
+  // static dot field for the language card
+  const svg = d.querySelector('.dots9');
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let y = 4; y < 200; y += 9) for (let x = 4; x < 420; x += 9) mk('circle', { cx: x, cy: y, r: 1.6, fill: '#1d56bc', 'fill-opacity': (.03 + rnd() * .2).toFixed(2) }, svg);
+
+  // features: the section pins and scroll steps through 3 items (no pin on narrow or short screens)
+  const seq = d.querySelector('[data-seq]'), pin = seq.querySelector('.pin'), steps = [...seq.querySelectorAll('.step')];
+  const btns = [...seq.querySelectorAll('.snav button')], bars = btns.map(b => b.querySelector('.bar i'));
+  let cur = -1;
+  const pinned = () => getComputedStyle(pin).position === 'sticky';
+  const runSeq = () => {
+    if (!pinned()) { if (cur !== -2) { cur = -2; steps.forEach(s => { s.classList.add('on'); s.classList.remove('past'); }); } return; }
+    const r = seq.getBoundingClientRect(), p = clamp((parseFloat(getComputedStyle(pin).top) - r.top) / (r.height - pin.offsetHeight), 0, 1), x = p * 3;
+    // hysteresis: a step only changes once the scroll is clearly past the boundary
+    let k = Math.min(2, Math.floor(x));
+    if (cur >= 0 && k !== cur && Math.abs(x - (k > cur ? k : cur)) < .04) k = cur;
+    bars.forEach((b, i) => { b.style.transform = `scaleX(${clamp(p * 3 - i, 0, 1)})`; });
+    if (k === cur) return;
+    cur = k;
+    steps.forEach((s, i) => { s.classList.toggle('on', i === k); s.classList.toggle('past', i < k); });
+    btns.forEach((b, i) => i === k ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+  };
+  btns.forEach((b, i) => b.addEventListener('click', () => {
+    const top = seq.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(pin).top), h = seq.offsetHeight - pin.offsetHeight;
+    scrollTo({ top: top + h * (i + .5) / 3, behavior: reduce ? 'auto' : 'smooth' });
+  }));
+
+  // anchor jumps: the destination is already there, with a short fade instead of the full rise
+  const settle = id => {
+    const t = id && d.getElementById(id); if (!t) return;
+    const top = t.getBoundingClientRect().top, lim = top + innerHeight * 1.2;
+    d.querySelectorAll('.rv:not(.in), .rvg:not(.in), .b9:not(.in), [data-sx]:not(.in)').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom > top - 40 && r.top < lim) { el.classList.add('in', 'now'); once.unobserve(el); }
+    });
+  };
+  const jump = id => settle(id);
+  d.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash.length > 1) jump(a.hash.slice(1)); });
+  if (location.hash) jump(location.hash.slice(1));
+
+  // menu sheet (below 1000)
+  const mnav = d.getElementById('mnav'), mbtn = d.querySelector('.nav .nav-menu');
+  const menu = open => {
+    mnav.classList.toggle('open', open); mbtn.setAttribute('aria-expanded', open);
+    d.body.style.overflow = open ? 'hidden' : '';
+    (open ? mnav.querySelector('[data-close].nav-menu') : mbtn).focus({ preventScroll: true });
+  };
+  mbtn.addEventListener('click', () => menu(true));
+  // sticky header: glass once the hero top passes under it
+  const hdr = d.querySelector('.hdr');
+  const sen = d.querySelector('.hdr-sen'), solid = () => hdr.classList.toggle('solid', sen.getBoundingClientRect().top < 0);
+  // keep Tab inside the open menu sheet
+  mnav.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const f = [...mnav.querySelectorAll('a, button')], a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && d.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && d.activeElement === z) { e.preventDefault(); a.focus(); }
+  });
+  mnav.addEventListener('click', e => { if (e.target.closest('[data-close], a')) menu(false); });
+  d.addEventListener('keydown', e => { if (e.key === 'Escape' && mnav.classList.contains('open')) menu(false); });
+
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; runSeq(); solid(); dealRun(); }); } }, { passive: true });
+  addEventListener('resize', () => { cur = -1; runSeq(); dealFit(); });
+  runSeq(); solid(); dealFit();
+
+  // reduced motion switched on with the page open: stop loops, show final states
+  mq.addEventListener('change', e => {
+    reduce = e.matches; dealFit(); if (!reduce) return;
+    d.querySelectorAll('.live').forEach(el => el.classList.remove('live'));
+    d.querySelectorAll('.b9[data-type].go:not(.found)').forEach(search);
+  });
+})();
+</script>
+<script>
+// H map · I portal · J wall of love: reveal once, testimonial carousel, dotted globe with region tabs
+(() => {
+  const d = document;
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  let reduce = mq.matches;
+  d.querySelectorAll('.sx .rvg').forEach(p => [...p.children].forEach((c, i) => c.style.setProperty('--i', i)));
+  const once = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); once.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  d.querySelectorAll('.sx .rv, .sx .rvg, .sx [data-sx]').forEach(el => once.observe(el));
+  const live = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting && !reduce)));
+
+  // portal: the row only takes focus when it actually scrolls sideways
+  const pcards = d.querySelector('.pcards');
+  pcards && pcards.querySelectorAll('.pbtn').forEach(b => {
+    const card = b.closest('.pcard');
+    b.addEventListener('click', () => b.setAttribute('aria-pressed', card.classList.toggle('on')));
+    b.addEventListener('focus', () => card.classList.toggle('kf', b.matches(':focus-visible')));
+    b.addEventListener('blur', () => card.classList.remove('kf'));
+  });
+  const pfocus = () => pcards && (pcards.scrollWidth > pcards.clientWidth + 1 ? pcards.tabIndex = 0 : pcards.removeAttribute('tabindex'));
+
+  // wall: continuous marquee over three copies of the set; arrows glide one card, drag moves the row, hover/keyboard focus pauses
+  const vp = d.getElementById('sxwall'), list = vp?.querySelector('.tlist'), sec = vp?.closest('.sx-wall');
+  const ctl = d.querySelector('.wctl'), pbtn = ctl?.querySelector('.wp'), say = vp?.querySelector('.vh');
+  let wallMotion = () => {};
+  if (vp && list && sec) {
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) sec.classList.add('dev');
+    const real = [...list.children], N = real.length, SPEED = .05;
+    const copy = () => real.map(c => { const x = c.cloneNode(true); x.setAttribute('aria-hidden', 'true'); x.inert = true; return x; });
+    list.prepend(...copy()); list.append(...copy());
+    real.forEach((c, k) => { c.setAttribute('aria-roledescription', 'slide'); c.setAttribute('aria-label', `${k + 1} of ${N}`); });
+    let S = 0, pos = 0, dx = 0, raf = 0, last = 0, tw = null, hover = false, focus = false, seen = false, user = false, held = false;
+    const measure = () => { const s0 = S; S = list.children[1].offsetLeft - list.children[0].offsetLeft; pos = s0 ? pos / s0 * S : N * S; };
+    // keep pos inside the middle copy; the copies make the jump invisible
+    const norm = () => { const L = N * S; if (pos < L || pos >= 2 * L) { const o = ((pos - L) % L + L) % L + L - pos; pos += o; if (tw) { tw.a += o; tw.b += o; } } };
+    const place = () => { list.style.transform = `translate3d(${(-pos + dx).toFixed(2)}px,0,0)`; };
+    const paused = () => reduce || user || hover || focus || !seen || d.hidden || held;
+    const frame = now => {
+      const dt = Math.min(250, now - (last || now)); last = now;
+      if (tw) { const k = Math.min(1, (now - tw.t) / tw.ms); pos = tw.a + (tw.b - tw.a) * (1 - Math.pow(1 - k, 3)); if (k === 1) tw = null; }
+      else if (!paused()) pos += SPEED * dt;
+      norm(); place();
+      raf = tw || !paused() ? requestAnimationFrame(frame) : 0; if (!raf) last = 0;
+    };
+    const arm = () => { if (!raf && (tw || !paused())) raf = requestAnimationFrame(frame); };
+    const glide = (to, ms = 450) => { if (reduce) { pos = to; tw = null; norm(); place(); return; } tw = { a: pos, b: to, t: performance.now(), ms }; arm(); };
+    const step = n => {
+      const at = (tw ? tw.b : pos) / S, k = n > 0 ? Math.floor(at + .02) + n : Math.ceil(at - .02) + n;
+      glide(k * S);
+      if (say) { const c = real[((k % N) + N) % N]; say.textContent = `Testimonial ${((k % N) + N) % N + 1} of ${N}: ${c.querySelector('.who b').textContent}`; }
+    };
+    ctl.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => step(+b.dataset.go)));
+    pbtn?.addEventListener('click', () => {
+      user = pbtn.getAttribute('aria-pressed') !== 'true';
+      pbtn.setAttribute('aria-pressed', user); pbtn.setAttribute('aria-label', user ? 'Play testimonials' : 'Pause testimonials'); arm();
+    });
+    // pause while the cards are pointed at, on keyboard focus inside, off screen, or in a background tab
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) { vp.addEventListener('pointerenter', () => { hover = true; }); vp.addEventListener('pointerleave', () => { hover = false; arm(); }); }
+    sec.addEventListener('focusin', e => { focus = vp.contains(e.target) || e.target.matches(':focus-visible'); arm(); });
+    sec.addEventListener('focusout', e => { if (!sec.contains(e.relatedTarget)) { focus = false; arm(); } });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; arm(); }).observe(vp);
+    d.addEventListener('visibilitychange', arm);
+    // drag or swipe: the row follows the finger, a flick carries on a little
+    let x0 = null, y0 = 0, pid = null, vx = 0, tm = 0;
+    vp.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      x0 = e.clientX; y0 = e.clientY; pid = e.pointerId; dx = 0; vx = 0; tm = e.timeStamp; held = true; tw = null;
+    });
+    vp.addEventListener('pointermove', e => {
+      if (x0 === null || e.pointerId !== pid) return;
+      const mx = e.clientX - x0;
+      if (!dx && Math.abs(mx) < 6) return;
+      if (!dx && Math.abs(e.clientY - y0) > Math.abs(mx)) { x0 = null; held = false; arm(); return; }
+      if (!vp.hasPointerCapture(pid)) vp.setPointerCapture(pid);
+      vx = (mx - dx) / Math.max(8, e.timeStamp - tm); tm = e.timeStamp; dx = mx; place();
+    });
+    const end = e => {
+      if (x0 === null) return;
+      x0 = null; held = false; pos -= dx; dx = 0; norm(); place();
+      if (e.timeStamp - tm < 80 && Math.abs(vx) > .2) glide(pos - vx * 220, 600); else arm();
+    };
+    vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
+    vp.addEventListener('click', e => { if (Math.abs(dx) > 6) e.preventDefault(); }, true);
+    wallMotion = () => { if (pbtn) pbtn.hidden = reduce; arm(); };
+    measure(); place(); wallMotion(); live.observe(sec);
+    d.fonts?.ready.then(() => { measure(); place(); });
+    addEventListener('resize', () => { measure(); place(); pfocus(); }, { passive: true });
+  }
+  pfocus();
+
+  // H map: dotted globe, 1.2° grid from world-atlas 50m, rows N→S, RLE (a sea, b land, c–f US edge→interior + base36 run)
+  const wmap = d.getElementById('wmap');
+  if (wmap) {
+    const DATA = '/////adb1/abb2a1b3/abbba9b1/acb2a1b1a1b7a4b2aab1/abb1a1b4a1b8a5b2adb1/abb1a1b1a3b1a1b1a1b8a6b1afb1/abb1a5b1a4b1a1b8agb2a6b3/afb1a2b4a5b7ahb1a6b5a6b1a1b1/adb2a3b1a1b1a8b8apb5/aeb8a2b2a5b8ajb1a3b1a2bca3b1/b1aeb1a1b3a4b5a4b9akb1a3b1a2bj/a5c4a9b4a2b1a2b5a3b9adb3aab4a1bl/a5c1d3c3b7a1b3a1b1a1b1a2b1a1b3a5b7adb6a3b1a3b2a1b1a1bv/b1a4c2d4c1b8a3b1a2b5a1b1a1b2a5b5afb8a1b1a1b7a1bx/b3a4c1d1e2d1c1bja3b4a3b6agb6a1b2a1b8a1bzb1/a1b2a1c4d1e2d2c1bia5b2a5b5a6b3a9b3a1b3a2bzbe/a7c1d1e3d1c1bja1b2a3b3a5b3a8b2a9b4a1bzbl/a6c2d6c1bja7b1a1b1a5b3ajb4a1bzbp/a5c2d3c5bja5b4a9b2ajb5a1bzbja1b1a1b4/a6c2d2c1a1c1a1c2bja7b3aab1akb5a1bzbka3b3/a8c3a6c1bia7b4awb5a3bzbha2b1a3b1/aac1a9c1bha7b6avb1a1b2a4bzbga8b1/aac1aac1bja6b7apb2a4b1a1b2a2bzbia8b3/a8c1adc1bla4b8apb3a4b1a5bzbka9b2/a7c1agbna2baaob1a1b2a4b1a1b1a1b1a1bzbla9b3/apboa1bcanb1a2b2a2bzbya6b2/aqboa2bcanb2a1b3a1bzbzb1a7b1/asbzb1asb3a1bzbzb2a1b1/atbwa1b1aybzbzb6a1b1/aub1a1cfbha2b3arb1a1bzbzb8a1b1/avc1a1c1dec5b9c1b2a5b2asbzbzba/axc1d2ecd6c1b8c2b2aza1bla2b6a3bzbe/axc1d2eid2c1b5c4a2b1aza1b8a2b8a3b1a1b6a2bzbfa3b1/ayc1d1e2fce6d2c1b3c2d1c1aza7b5a2b1a2b8a6b5a2bzbga4b2/ayc1d2e2fge3d1c1b2c2d2c1aza3b7a5b2a3b5a9b4a3bzbda5b3/azc1d1e2fie2d2c3d1c3aza4b7a7b2a2b5a2b3a3b5a2bzbe/azc1d2e2fie3d5c1aza7b6a5b1a3b1a2b2a2bfa2bzb8a1b4a8b1/aza1c2d1e2fje5d1c2aza7b6a1b1a9b1a2b2a2bea3bzb7a5b1a8b1/aza3c1d1e3fke3d1c1azaab5a9b2a3b2a2bfa3bzb8a5b1a7b1/aza4c1d2e5fhe3d1c2azabb1a5b6a7b1a4b1a1b1a2bzbma3b2a5b3/aza5c2d2e9fbe3d2c1azadb1a3b8a9b1a5b1a1bzbma5b2a2b5/aza7c2d4e8f1ead1c2azaebcaibzbna7b1a1b2/aza9c4d6edd2c1azafbeahbzbpa6b1/azaab3c6d3e2dac1azagbha4b3a7bzbqa7b1/azabb1a1b6c3d4c3d1c6azagbka1bzbzb3/azacb1a1b6c1b1c2d1c2a2c2a4c2azagbzb7a2bzbh/azacb2a1b9c2aac2azafbxa1bba2bzbg/azaeb1a2b8c1abc2azafbza1baa3b2a1bzbc/azagb1a1b9acc1azaebzb2a2bba4bzbc/azagb2a2b7afb1azacbzb3a2baa3b1a8bzb4a2b1/azaib1a2b7azarbzb5a2bfa8bzb2a2b1/azamb6adb3azacbzb6a2bga7bha1bh/azanb6a6b2a7b2azabbzb7a2bfa9b1a1bba4bba2b1/ajc1aza3b7a5b2adb1aza7bzb7a3bdacbaa6baa3b1/azapb7a2b3abb1a1b3aza6bzb8a3bcadb9a7b9a3b1a8b1/azasbaazambzb9a3baaeb8a9baabb1/azaub3a1b4azanbzb9a3b8ahb6aab2a1b9a9b2/azazb8azaibzbba3b6ajb4afb9a9b1/azaza3b5azajbzbca1b4amb4afb9a9b3/azaza5b4aab1aza8bzbea8b1agb5afb1a1b6/azaza7b2a8b1a2b1aza8bzbda5b2akb3ajb5abb1a1b1/azaza7b2a6b9a1b1a1b1aza3bzbialb2agb1a4b2adb1/azaza9b1a2b2a1bdaza4bzbialb1a2b1aeb1a4b1agb1/azazabb1a2bgaza3bzbhaob2aeb1aib1a1b2/azazafbfaza5bzbfapb2aeb2acb1a6b1/azazafblaza1b7a5bzb1aza8b2aab4/azazafbmazafbwaza5b2a2b2a9b3/azazafbnazafbvaza7b2a1b2a8b4/azazafbnazafbtazaab2a2b1a4b1a1b5a8b1/azazadbpazafbsazaab1a1b3a5b7a2b4a2b1/azazadboa1b2azadbrazadb3a5b7acb1/azazadbpa1b4azaabrazaeb3a5b5a2b2a7b1a1b2a1b3/azazadbyaza7boazahb3a4b5a2b1a1b1a5b2a1b2a1b5/azazacbzb1aza6bnazaib2adb2a9b9a6b1/azazacbzb3aza5bnazagb1a1b1aeb1acb7a4b1/azazadbzb2aza4bmazakb3apb7/azazadbzb2aza4bmazanb4a9b1a9b5a1b2a9b1/azazadbzb1aza5blazatb1a6b1acb2a3b1a3b1a6b1/azazadbzaza6blazazajb2/azazaebwaza7bmazaza5b1a2b1a4b1/azazaebwaza6bna6b1azavb5a4b1/azazaebuaza7bma6b2azatb5a5b2/azazaebuaza6bna5b3azapb8a5b3/azazafbsaza5bna4b4azapbaa3b3aib1/azazagbqaza5bla5b4azanbea1b4apb1/azazahboaza6bja6b4azambj/azazagboaza6bha8b3azalbm/azazafbnaza8bga7b4azahbqacb1/azazafbmaza8bga6b4azagbs/azazaebjazabbga6b3azafbt/azazadbiazacbfa7b2azagbt/azazacbhazacbeazaqbt/azazabbgazadbdazapbt/azazaabgazadbcazapbt/azaza9bfazaebaazaqbs/azaza8beazaebaazapbs/azaza7beazaeb8azaqbaa2bf/azaza6bdazafb7azaqb6a7b2a1b9/azaza4bdazafb2azatb3abb1a1b9/azaza3bbazazazasb8afb1/azaza2bbazazazaqb7agb1/azazbbazazazapb5aib2/azayb7azazazazadb3/azaxb7azazazazabb1/azavb6azazazaqb2afb1/azavb5azazazaob1afb1/azatb5azazazaza1b2/azarb5azazazawb3/azaqb4azazazaub2/azapb4/azamb5/azalb4/azakb3/azajb3/azaib1a1b1/azahb3aeb1////////aza8b2/aza5b1azalb1/azaza6b2adb4a1b2a4b4/azb1azb7a4bk/awb1a1b1avb9a2bo/awb1apb1a1baa2bp/asb4adb2a1bia1bq/arb3acbzba/acb2a4baaabzb7/a9b6a2b8aabzb4/a6bga9bzb2/a4b1a1bda7bzb1/a4bda4b1a2bx/a5baa4b1a3br/a4bba3bq/a3baa1b1a1bn/a2bv/bs/bm/bg/b9/b3';
+    const rad = Math.PI / 180, P = [];
+    DATA.split('/').forEach((row, r) => {
+      const lat = 89.4 - r * 1.2, n = Math.max(1, Math.round(360 * Math.cos(lat * rad) / 1.2));
+      let i = 0;
+      for (const [, t, len] of row.matchAll(/([a-f])([0-9a-z])/g)) {
+        const k = parseInt(len, 36), c = t.charCodeAt(0) - 98;
+        if (c >= 0) for (let j = i; j < i + k; j++) P.push(Math.cos(lat * rad), Math.sin(lat * rad), (-180 + (j + .5) * 360 / n) * rad, c);
+        i += k;
+      }
+    });
+    // pins: wall-of-love cities; region index, label, HQ flag. Labels: DECISIONES 2026-12-16
+    const PINS = [[26.12, -80.14, 0, 'Fort Lauderdale, FL · HQ', 1], [25.76, -80.19, 0, 'Miami, FL'], [28.54, -81.38, 0, 'Orlando, FL'], [33.75, -84.39, 0, 'Atlanta, GA'], [29.76, -95.37, 1, 'Houston, TX'], [30.27, -97.74, 1, 'Austin, TX'], [29.42, -98.49, 1, 'San Antonio, TX'], [34.05, -118.24, 2, 'Los Angeles, CA'], [37.34, -121.89, 2, 'San Jose, CA']];
+    const VIEW = [[32, -85], [33, -98], [37, -113]], ALL = [37, -97];
+    const COL = ['rgba(150,160,178,', 'rgba(141,180,242,', 'rgba(94,145,230,', 'rgba(64,124,222,', 'rgba(47,111,214,'];
+    const box = wmap.querySelector('.gglobe'), cv = box.querySelector('canvas'), g = cv.getContext('2d');
+    const tabs = [...wmap.querySelectorAll('[role=tab]')], tl = wmap.querySelector('[role=tablist]');
+    const layer = box.querySelector('.gpins'), lk = d.createElementNS('http://www.w3.org/2000/svg', 'svg'), lkp = d.createElementNS(lk.namespaceURI, 'path');
+    lk.setAttribute('class', 'glk'); lk.append(lkp); layer.append(lk);
+    const pins = PINS.map(([la, lo, r, name, hq]) => {
+      const el = d.createElement('i'), lb = d.createElement('span'); el.className = 'gp' + (hq ? ' hq' : ''); lb.className = 'gl' + (hq ? ' hq' : ''); lb.textContent = name;
+      layer.prepend(el); layer.append(lb); return { cl: Math.cos(la * rad), sl: Math.sin(la * rad), lo: lo * rad, r, hq, el, lb, w: 0, h: 0 };
+    });
+    // labels: HQ, then the selected region, then the rest (phone: the selected region only); pins closer than 10px share one stacked label; scored against crossings and labels nearer another pin
+    const DIRS = [[1, 0], [-1, 0], [1, -1], [1, 1], [-1, 1], [-1, -1], [0, -1], [0, 1]];
+    const near = (r, x, y) => Math.hypot(x - Math.max(r[0], Math.min(x, r[0] + r[2])), y - Math.max(r[1], Math.min(y, r[1] + r[3])));
+    const segX = (a, b) => { const o = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])); return o(a[0], a[1], b[0]) * o(a[0], a[1], b[1]) < 0 && o(b[0], b[1], a[0]) * o(b[0], b[1], a[1]) < 0; };
+    const place = pts => {
+      const taken = pts.map(p => [p.x - 7, p.y - 7, 14, 14]), hit = (a, b) => a[0] < b[0] + b[2] + 4 && b[0] < a[0] + a[2] + 4 && a[1] < b[1] + b[3] + 3 && b[1] < a[1] + a[3] + 3;
+      const cross = (x1, y1, x2, y2, t) => { for (let i = 1; i < 8; i++) { const u = x1 + (x2 - x1) * i / 8, w = y1 + (y2 - y1) * i / 8; if (u > t[0] && u < t[0] + t[2] && w > t[1] && w < t[1] + t[3]) return true; } return false; };
+      const lines = [], groups = [], phone = W < 600;
+      pts.sort((a, b) => (b.p.hq || 0) - (a.p.hq || 0) || (b.p.r === cur) - (a.p.r === cur)).forEach(q => {
+        if (phone && q.p.r !== cur) return void (q.p.lb.style.opacity = 0);
+        if (!q.p.w) { q.p.w = q.p.lb.offsetWidth; q.p.h = q.p.lb.offsetHeight; }
+        const gr = groups.find(g => Math.hypot(g[0].x - q.x, g[0].y - q.y) < 10); gr ? gr.push(q) : groups.push([q]);
+      });
+      let path = '';
+      groups.forEach(gr => {
+        const { x, y } = gr[0], w = Math.max(...gr.map(q => q.p.w)), h = gr.reduce((s, q) => s + q.p.h + 2, -2);
+        let best = null, bs = 1e9;
+        for (const dist of phone ? [12, 30] : [12, 30, 52]) DIRS.forEach(([dx, dy], k) => {
+          const bx = dx > 0 ? x + dist : dx < 0 ? x - dist - w : x - w / 2, by = dy > 0 ? y + dist * .6 : dy < 0 ? y - dist * .6 - h : y - h / 2, r = [bx, by, w, h];
+          if (bx < 0 || by < 0 || bx + w > W || by + h > H || taken.some(t => hit(r, t))) return;
+          const ex = Math.max(bx, Math.min(x, bx + w)), ey = Math.max(by, Math.min(y, by + h)), own = near(r, x, y), L = [[x, y], [ex, ey]];
+          let sc = dist + k * 2;
+          if (dist > 12 && taken.slice(pts.length).some(t => cross(x, y, ex, ey, t))) sc += 500;
+          if (dist > 12 && lines.some(m => segX(L, m))) sc += 400;
+          if (pts.some(o => !gr.includes(o) && near(r, o.x, o.y) < own + 10)) sc += 300;
+          if (sc < bs) { bs = sc; best = [r, dist, L]; }
+        });
+        if (!best) return gr.forEach(q => q.p.lb.style.opacity = 0);
+        const [r, dist, L] = best; taken.push(r);
+        let ty = r[1];
+        gr.forEach(q => { q.p.lb.style.transform = `translate3d(${r[0].toFixed(1)}px,${ty.toFixed(1)}px,0)`; q.p.lb.style.opacity = q.p.el.style.opacity; ty += q.p.h + 2; });
+        if (dist > 12) { lines.push(L); path += `M${x.toFixed(1)} ${y.toFixed(1)}L${L[1][0].toFixed(1)} ${L[1][1].toFixed(1)}`; }
+      });
+      lkp.setAttribute('d', path);
+    };
+    let W = 0, H = 0, R = 0, cy = 0, v = VIEW[0], from = v, to = v, t0 = 0, dur = 0, raf = 0, cur = 0, seen = false, inview = false, hold = false, timer = 0;
+    const draw = () => {
+      if (!W) return;
+      const dpr = Math.min(devicePixelRatio || 1, 2), cx = W / 2, sa = Math.sin(v[0] * rad), ca = Math.cos(v[0] * rad), l0 = v[1] * rad;
+      const pr = (cl, sl, lo) => { const dl = lo - l0, cd = Math.cos(dl); return [cx + cl * Math.sin(dl) * R, cy - (ca * sl - sa * cl * cd) * R, sa * sl + ca * cl * cd]; };
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      const gr = g.createRadialGradient(cx - R * .3, cy - R * .35, R * .1, cx, cy, R);
+      gr.addColorStop(0, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(240,243,248,.5)');
+      g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
+      g.lineCap = 'round'; g.lineWidth = 1.2; g.setLineDash([.5, 5]); g.strokeStyle = 'rgba(9,9,11,.22)';
+      g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
+      // dots, front hemisphere only, clipped to the disc; size shrinks with z so foreshortened rows near the horizon never touch
+      g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip();
+      const B = COL.map(() => []), s = R * .006;
+      for (let i = 0; i < P.length; i += 4) {
+        const [x, y, z] = pr(P[i], P[i + 1], P[i + 2]);
+        if (z < .1) continue;
+        (B[P[i + 3]][Math.min(4, z * 5 | 0)] ||= []).push(x, y, s * Math.min(1, 1.6 * z));
+      }
+      B.forEach((bk, c) => bk.forEach((p, q) => {
+        if (!p) return;
+        g.fillStyle = COL[c] + (c ? .45 + q * .14 : .1 + q * .07) + ')'; g.beginPath();
+        for (let j = 0; j < p.length; j += 3) { g.moveTo(p[j] + p[j + 2], p[j + 1]); g.arc(p[j], p[j + 1], p[j + 2], 0, 7); }
+        g.fill();
+      }));
+      g.restore();
+      const vis = [];
+      for (const p of pins) {
+        const [x, y, z] = pr(p.cl, p.sl, p.lo); p.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; p.el.style.opacity = Math.max(0, Math.min(1, (z - .1) * 5)).toFixed(2);
+        if (z > .3) vis.push({ p, x, y }); else p.lb.style.opacity = 0;
+      }
+      place(vis);
+    };
+    const tick = now => {
+      const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2;
+      v = [from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e]; draw();
+      raf = k < 1 ? requestAnimationFrame(tick) : 0;
+    };
+    const go = (view, ms) => {
+      cancelAnimationFrame(raf); raf = 0;
+      if (reduce || !inview) { v = reduce ? ALL : view; return draw(); }
+      from = v; to = view; t0 = performance.now(); dur = ms; raf = requestAnimationFrame(tick);
+    };
+    const auto = () => { clearTimeout(timer); if (!reduce && inview && !hold) timer = setTimeout(() => select(cur + 1), 6500); };
+    const select = (i, focus) => {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === cur); t.tabIndex = j === cur ? 0 : -1; });
+      box.setAttribute('aria-labelledby', tabs[cur].id);
+      pins.forEach(p => { p.el.classList.toggle('on', p.r === cur); p.lb.classList.toggle('on', p.r === cur); });
+      const t = tabs[cur];
+      if (tl.scrollWidth > tl.clientWidth) tl.scrollTo({ left: t.offsetLeft - (tl.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+      if (focus) t.focus();
+      go(VIEW[cur], 1600); auto();
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => select(i)));
+    wmap.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => select(cur + +b.dataset.step)));
+    tl.addEventListener('keydown', e => {
+      const k = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (k !== undefined) { e.preventDefault(); select(k, true); }
+    });
+    const pause = on => { hold = on; on ? clearTimeout(timer) : auto(); };
+    wmap.addEventListener('pointerenter', e => e.pointerType === 'mouse' && pause(true));
+    wmap.addEventListener('pointerleave', e => e.pointerType === 'mouse' && pause(wmap.contains(d.activeElement)));
+    wmap.addEventListener('focusin', () => pause(true));
+    wmap.addEventListener('focusout', e => !wmap.contains(e.relatedTarget) && pause(wmap.matches(':hover')));
+    // drag to spin (mouse: both axes; touch: horizontal only, the page still scrolls); a flick glides out, the tour resumes after a pause
+    let drag = null, spin = 0, idle = 0;
+    const turn = (dx, dy) => { v = [Math.min(60, Math.max(5, v[0] + dy * 57.3 / R)), v[1] - dx * 57.3 / R]; draw(); };
+    box.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      cancelAnimationFrame(raf); raf = 0; cancelAnimationFrame(spin); clearTimeout(idle); pause(true);
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, vx: 0, vy: 0, touch: e.pointerType !== 'mouse' };
+      box.setPointerCapture(e.pointerId); box.classList.add('drag');
+    });
+    box.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x, dy = drag.touch ? 0 : e.clientY - drag.y, dt = Math.max(8, e.timeStamp - drag.t);
+      drag.vx = dx / dt; drag.vy = dy / dt; drag.x = e.clientX; drag.y = e.clientY; drag.t = e.timeStamp; turn(dx, dy);
+    });
+    const release = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      let { vx, vy } = drag, t = performance.now();
+      if (e.type === 'pointercancel' || reduce || e.timeStamp - drag.t > 80) vx = vy = 0;
+      drag = null; box.classList.remove('drag');
+      const glide = now => { const dt = now - t, f = Math.pow(.94, dt / 16); t = now; vx *= f; vy *= f; turn(vx * dt, vy * dt); spin = Math.abs(vx) + Math.abs(vy) > .02 ? requestAnimationFrame(glide) : 0; };
+      if (vx || vy) spin = requestAnimationFrame(glide);
+      idle = setTimeout(() => pause(false), 4000);
+    };
+    box.addEventListener('pointerup', release); box.addEventListener('pointercancel', release);
+    new ResizeObserver(() => {
+      W = box.clientWidth; H = box.clientHeight; R = Math.min(H, W) * .495; cy = H / 2; pins.forEach(p => p.w = 0);
+      const dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      if (!raf) draw();
+    }).observe(box);
+    new IntersectionObserver(([e]) => {
+      inview = e.isIntersecting;
+      if (!inview) { cancelAnimationFrame(raf); if (raf) { v = to; raf = 0; } clearTimeout(timer); return; }
+      if (!seen && !reduce) { seen = true; v = [VIEW[cur][0] - 6, VIEW[cur][1] + 45]; go(VIEW[cur], 2200); } else go(VIEW[cur], 0);
+      auto();
+    }, { threshold: .3 }).observe(box);
+    mq.addEventListener('change', () => { reduce = mq.matches; go(VIEW[cur], 0); auto(); });
+    pins.forEach(p => { p.el.classList.toggle('on', p.r === 0); p.lb.classList.toggle('on', p.r === 0); });
+    d.fonts?.ready.then(() => { pins.forEach(p => p.w = 0); draw(); });
+    live.observe(wmap.closest('section'));
+    const word = wmap.querySelector('.gword'), sec = wmap.closest('section');
+    const fitWord = () => { word.style.fontSize = '100px'; word.style.fontSize = 100 * sec.clientWidth / word.offsetWidth + 'px'; };
+    new ResizeObserver(fitWord).observe(sec); d.fonts?.ready.then(fitWord);
+  }
+
+  mq.addEventListener('change', e => {
+    reduce = e.matches;
+    wallMotion();
+    if (reduce) sec?.classList.remove('live');
+  });
+})();
+</script>
+<script>
+// records: scale the 1040 stage to the column; desktop pins it and scrubs the build with the scroll, phone reveals stage by stage (DECISIONES 2026-12-16 r15)
+(() => {
+  const sec = document.querySelector('.rc'), st = sec?.querySelector('.rc-st'), fit = st?.parentElement; if (!st) return;
+  const mq = matchMedia('(prefers-reduced-motion: reduce)'), $ = q => [...st.querySelectorAll(q)];
+  const arcs = $('.rc-arcs path'), hl = $('.rc-hl'), tiles = $('.rc-in li').sort((a, b) => a.style.getPropertyValue('--i') - b.style.getPropertyValue('--i'));
+  const box = st.querySelector('.rc-box'), bm = st.querySelector('#rcbm rect'), txt = [...box.children].filter(e => e.tagName !== 'svg'), lm = $('#rclm path'), ln = st.querySelector('.rc-ln'), outs = $('.rc-out li');
+  const pk = tiles.map(t => { const i = document.createElement('i'); i.className = 'rc-pk'; st.insertBefore(i, st.querySelector('.rc-in')); return [i, parseFloat(t.style.getPropertyValue('--x')), parseFloat(t.style.getPropertyValue('--y'))]; });
+  const sp = document.createElement('div'); sp.className = 'rc-sp'; sp.hidden = true; fit.after(sp);
+  const cl = v => Math.max(0, Math.min(1, v)), win = (p, a, d) => cl((p - a) / d), ease = t => 1 - Math.pow(1 - t, 3), back = t => 1 + 2.7 * Math.pow(t - 1, 3) + 1.7 * Math.pow(t - 1, 2);
+  let mode = '', k = 1, raf = 0, io;
+  // stages on p 0→1: arcs ring by ring · tiles one by one (a dot runs inward) · box border then fill · lines · outputs
+  const scrub = p => {
+    arcs.forEach((a, i) => a.style.strokeDashoffset = 100 * (1 - ease(win(p, i * .012, .08))));
+    hl.forEach(h => { const t = ease(win(p, .03, .14)); h.style.opacity = t; h.style.transform = `scaleX(${.3 + .7 * t})`; });
+    tiles.forEach((t, i) => {
+      const a = .2 + i * .045, l = win(p, a, .06), [d, x, y] = pk[i], m = win(p, a + .03, .09);
+      t.style.opacity = cl(l * 2); t.style.scale = .6 + .4 * back(l);
+      d.style.opacity = m > 0 && m < 1 ? Math.sin(Math.PI * m) : 0; d.style.transform = `translate(${x + (520 - x) * ease(m)}px,${y + (338 - y) * ease(m)}px)`;
+    });
+    box.style.opacity = p > .58 ? 1 : 0; bm.style.strokeDashoffset = 100 * (1 - ease(win(p, .58, .08)));
+    box.style.setProperty('--f', ease(win(p, .64, .06))); txt.forEach((e, i) => e.style.opacity = ease(win(p, .66 + i * .02, .05)));
+    ln.style.opacity = p > .74 ? 1 : 0; lm.forEach(m => m.style.strokeDashoffset = 100 * (1 - ease(win(p, .74, .1))));
+    outs.forEach((o, i) => { const l = ease(win(p, .85 + i * .03, .05)); o.style.opacity = l; o.style.translate = `0 ${16 * (1 - l)}px`; });
+    sec.classList.toggle('done', p >= .99);
+  };
+  const frame = () => {
+    raf = 0; const vh = innerHeight, hdr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 72, fh = 650 * k;
+    const top = hdr + 110 * k + (vh - hdr - 760 * k) / 2, N = sp.getBoundingClientRect().top - fh, s0 = vh * .7, s1 = top - sp.offsetHeight;
+    fit.style.top = top + 'px'; scrub(cl((s0 - N) / (s0 - s1)));
+  };
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const els = [...arcs, ...hl, ...tiles, box, ...txt, bm, ln, ...lm, ...outs, ...pk.map(d => d[0]), fit], orig = els.map(e => e.getAttribute('style') || '');
+  const clear = () => els.forEach((e, i) => e.setAttribute('style', orig[i]));
+  const set = () => {
+    const ph = innerWidth < 768, m = mq.matches ? 'still' : ph ? 'ph' : 'scrub';
+    k = ph ? 1 : Math.min(1, fit.clientWidth / 1040, (innerHeight - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 72) - 32) / 760); st.style.transform = k < 1 ? `scale(${k})` : ''; fit.style.height = ph ? '' : 650 * k + 'px';
+    if (m === mode) return m === 'scrub' && onScroll(); mode = m;
+    removeEventListener('scroll', onScroll); io?.disconnect(); clear(); sec.classList.remove('scrub', 'ph', 'done'); sp.hidden = m !== 'scrub'; fit.style.height = ph ? '' : 650 * k + 'px';
+    if (m === 'scrub') { sec.classList.add('scrub'); addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+    if (m === 'ph') {
+      sec.classList.add('ph'); [3, 0, 1, 2, 4, 5, 6].forEach((c, j) => $('.rc-in li')[c].style.setProperty('--k', j)); outs.forEach((o, i) => o.style.setProperty('--k', i));
+      io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('on'), io.unobserve(e.target))), { rootMargin: '0px 0px -15% 0px' });
+      st.querySelectorAll('.rc-arcs,.rc-in,.rc-box,.rc-out').forEach(e => { e.classList.remove('on'); io.observe(e); });
+    }
+  };
+  new ResizeObserver(set).observe(fit); addEventListener('resize', set); mq.addEventListener('change', set);
+})();
+</script>
+<script>
+// compliance: two blue snakes (gradient of the Clinical Mode voice trail) walk the dot grid and trace the card edges (DECISIONES 2026-12-16 r15)
+(() => {
+  const bg = document.querySelector('.s5dots'), sec = bg?.parentElement; if (!bg) return;
+  const [gl, fg] = sec.querySelectorAll('.s5snk'), cvs = [bg, gl, fg], [g, gg, fgc] = cvs.map(c => c.getContext('2d'));
+  const mq = matchMedia('(prefers-reduced-motion: reduce)'), GAP = 22, SPEED = 260, FADE = 1000;
+  const cards = [...sec.querySelectorAll('.vc')], X = c => GAP / 2 + c * GAP, snap = v => X(Math.round((v - GAP / 2) / GAP));
+  let W = 0, H = 0, cols = 0, rows = 0, raf = 0, seen = false, last = 0, t0 = 0, lit = new Float64Array(0), R = [], snakes = [];
+  // rounded orthogonal loop → points every 1px (corners: card radius on the card, 8px elsewhere)
+  const dense = pts => {
+    const out = [], n = pts.length, P = i => pts[(i + n) % n];
+    const cut = pts.map((v, i) => { const a = P(i - 1), b = P(i + 1); return Math.min(v[2] ?? 8, Math.hypot(v[0] - a[0], v[1] - a[1]) / 2, Math.hypot(b[0] - v[0], b[1] - v[1]) / 2); });
+    for (let i = 0; i < n; i++) {
+      const v = pts[i], a = P(i - 1), b = P(i + 1), r = cut[i], u = [Math.sign(v[0] - a[0]), Math.sign(v[1] - a[1])], w = [Math.sign(b[0] - v[0]), Math.sign(b[1] - v[1])];
+      const s = [v[0] - u[0] * r, v[1] - u[1] * r], c = [s[0] + w[0] * r, s[1] + w[1] * r], a0 = Math.atan2(s[1] - c[1], s[0] - c[0]), cw = u[0] * w[1] - u[1] * w[0];
+      const k = Math.max(1, Math.round(r * 1.57));
+      for (let j = 0; j <= k; j++) { const t = a0 + cw * (Math.PI / 2) * j / k; out.push([c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)]); }
+      const e = [b[0] - w[0] * cut[(i + 1) % n], b[1] - w[1] * cut[(i + 1) % n]], end = out[out.length - 1], L = Math.hypot(e[0] - end[0], e[1] - end[1]);
+      for (let j = 1; j < L; j++) out.push([end[0] + (e[0] - end[0]) * j / L, end[1] + (e[1] - end[1]) * j / L]);
+    }
+    return out;
+  };
+  const route = () => {
+    R = cards.map(c => { let l = 0, t = 0, e = c; while (e && e !== sec) { l += e.offsetLeft; t += e.offsetTop; e = e.offsetParent; } return { l, t, r: l + c.offsetWidth, b: t + c.offsetHeight }; });
+    const rad = parseFloat(getComputedStyle(cards[0]).borderTopLeftRadius) || 16, [a, m, z] = R, T = snap(a.t - GAP * .7);
+    const L = Math.max(X(0), snap(a.l - GAP)), Rr = Math.min(X(cols - 1), snap(z.r + GAP)), d = Math.min(44, (a.r - a.l) / 5);
+    const loops = m.t > a.b + 1
+      ? [[[L, m.b], [L, T], [a.l + d, T], [a.l + d, a.t], [a.r, a.t, rad], [a.r, m.b, rad]], // stacked: card 1 top, right edges of 1–2, bottom of 2
+         [[Rr, m.t], [Rr, z.b], [z.l, z.b, rad], [z.l, m.t, rad]]]                         // bottom and left edges of 3, left edge and top of 2
+      : [[[L, a.b], [L, T], [a.l + d, T], [a.l + d, a.t], [m.r, m.t, rad], [m.r, m.b, rad]], // tops of 1–2, right edge and bottoms of 2–1
+         [[Rr, z.b], [Rr, T], [z.r - d, T], [z.r - d, z.t], [z.l, z.t, rad], [z.l, z.b, rad]]]; // top, left edge and bottom of 3
+    snakes = loops.map((l, i) => ({ p: dense(l), off: i * .5, s: -1 }));
+  };
+  const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+  const C0 = [199, 217, 251], C1 = [47, 116, 245], C2 = [29, 86, 188]; // #c7d9fb tail → #2f74f5 glow → #1d56bc head (ModoVoz Trazo)
+  const paint = (c, pts, glow) => {
+    const n = pts.length - 1; c.lineCap = 'butt'; c.lineJoin = 'round'; c.lineWidth = glow ? 8 : 2.5;
+    for (let i = 1; i <= n; i++) {
+      const t = i / n, col = t < .5 ? mix(C0, C1, t * 2) : mix(C1, C2, (t - .5) * 2), al = Math.min(1, t / .55) * Math.min(1, (1 - t) / .06 + .35);
+      c.strokeStyle = `rgba(${col},${(glow ? al * .8 : al).toFixed(3)})`; c.beginPath(); c.moveTo(...pts[i - 1]); c.lineTo(...pts[i]); c.stroke();
+    }
+    if (!glow) { const h = pts[n], r = c.createRadialGradient(h[0], h[1], 0, h[0], h[1], 7); r.addColorStop(0, 'rgba(234,242,255,.95)'); r.addColorStop(.4, 'rgba(143,179,238,.6)'); r.addColorStop(1, 'rgba(47,116,245,0)'); c.fillStyle = r; c.beginPath(); c.arc(h[0], h[1], 7, 0, 7); c.fill(); }
+  };
+  const draw = now => {
+    const dpr = Math.min(devicePixelRatio || 1, 2), B = [[], [], [], [], []], run = !!now && snakes.length, on = new Set();
+    [g, gg, fgc].forEach(c => { c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); });
+    if (run) snakes.forEach(sn => {
+      const N = sn.p.length, SL = Math.min(240, N >> 2), s = Math.floor(((now - t0) / 1000 * SPEED + sn.off * N)) % N;
+      for (let j = sn.s < 0 ? s : sn.s; j !== s; j = (j + 1) % N) { // dots the head passed since the last frame
+        const [x, y] = sn.p[j], c = Math.round((x - GAP / 2) / GAP), r = Math.round((y - GAP / 2) / GAP);
+        if (c >= 0 && r >= 0 && c < cols && r < rows && Math.hypot(X(c) - x, X(r) - y) < 5) lit[r * cols + c] = now;
+      }
+      sn.s = s;
+      const pts = []; for (let j = s - SL; j <= s; j += 2) pts.push(sn.p[(j + N) % N]);
+      paint(gg, pts, 1); paint(fgc, pts, 0);
+      const [hx, hy] = sn.p[s]; R.forEach((r, i) => { if (hx > r.l - 3 && hx < r.r + 3 && hy > r.t - 3 && hy < r.b + 3) on.add(i); });
+    });
+    cards.forEach((c, i) => c.classList.toggle('lit', on.has(i)));
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const a = now - lit[r * cols + c], w = run && a >= 0 && a < FADE ? Math.pow(1 - a / FADE, 2) : 0;
+      B[Math.min(4, Math.ceil(w * 4))].push(X(c), X(r), 1.2 + .8 * w);
+    }
+    B.forEach((b, i) => {
+      const k = i / 4; g.fillStyle = `rgba(${mix(C2, C0, k)},${i ? .9 + k * .1 : .5})`; g.beginPath();
+      for (let j = 0; j < b.length; j += 3) { g.moveTo(b[j] + b[j + 2], b[j + 1]); g.arc(b[j], b[j + 1], b[j + 2], 0, 7); }
+      g.fill();
+    });
+    bg.classList.add('on');
+  };
+  const loop = now => { if (now - last > 30) { last = now; draw(now); } raf = requestAnimationFrame(loop); };
+  const sync = () => {
+    cancelAnimationFrame(raf); raf = 0; snakes.forEach(sn => sn.s = -1);
+    if (seen && !mq.matches) { t0 = performance.now(); lit.fill(-1e9); raf = requestAnimationFrame(loop); } else draw(0);
+  };
+  new ResizeObserver(() => {
+    const dpr = Math.min(devicePixelRatio || 1, 2); W = sec.clientWidth; H = sec.clientHeight;
+    cvs.forEach(c => { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); });
+    cols = Math.ceil((W - GAP / 2) / GAP); rows = Math.ceil((H - GAP / 2) / GAP); lit = new Float64Array(cols * rows).fill(-1e9); route(); sync();
+  }).observe(sec);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(sec);
+  mq.addEventListener('change', sync);
+})();
+</script>
+<script>
+// K · logo dividers: the line draws from the badge once in view
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.ldiv').forEach(el => io.observe(el));
+})();
+
+</script>
+<script>
+// custom cursor: see DECISIONES 2026-12-16; mouse + motion only, rAF + transforms
+(() => {
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const d = document, c = d.createElement('div');
+  c.className = 'mcur'; c.setAttribute('aria-hidden', 'true');
+  c.innerHTML = '<i class="mcur-d"></i><i class="mcur-r"><s></s><em></em></i>';
+  d.body.append(c);
+  const root = d.documentElement, hide = () => { c.classList.remove('on'); root.classList.remove('has-cur'); };
+  const dot = c.firstChild, ring = c.lastChild, lab = ring.lastChild;
+  let x = 0, y = 0, rx = 0, ry = 0, raf = 0, seen = false;
+  const tick = () => {
+    rx += (x - rx) * .2; ry += (y - ry) * .2;
+    ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+    raf = Math.abs(x - rx) + Math.abs(y - ry) > .2 ? requestAnimationFrame(tick) : 0;
+  };
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return hide();
+    x = e.clientX; y = e.clientY;
+    dot.style.transform = `translate3d(${x}px,${y}px,0)`;
+    if (!seen) { seen = true; rx = x; ry = y; }
+    c.classList.add('on'); root.classList.add('has-cur');
+    if (!raf) raf = requestAnimationFrame(tick);
+  }, { passive: true });
+  addEventListener('pointerover', e => {
+    const t = e.target instanceof Element ? e.target : d.body;
+    const l = t.closest('[data-cur]')?.dataset.cur || (t.closest('[data-cx-skip]') ? 'Play' : '');
+    if (l && lab.textContent !== l) lab.textContent = l;
+    c.classList.toggle('lab', !!l);
+    c.classList.toggle('hov', !l && !!t.closest('a,button,[role=button],label,summary,select'));
+    c.classList.toggle('dk', !!t.closest('[data-cur-dark],[data-cur-light]')?.hasAttribute('data-cur-dark'));
+    c.classList.toggle('off', !!t.closest('input,textarea,[contenteditable]'));
+  }, { passive: true });
+  root.addEventListener('mouseleave', hide);
+  addEventListener('pointerdown', () => c.classList.add('dn'), { passive: true });
+  addEventListener('pointerup', () => c.classList.remove('dn'), { passive: true });
+  addEventListener('blur', hide);
+})();
+</script>
+</body>
+</html>

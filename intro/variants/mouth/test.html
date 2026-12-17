@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intro 3D · variante boca · test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="intro.css">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fafbfe;color:#09090b;overflow-x:hidden}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:1px solid #e4e4e7;background:#fff}
+.s1{background:linear-gradient(180deg,#f7faff 0%,#fafbfe 55%)}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:72px 24px 0}
+.latest{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 6px;background:#fff;border-radius:999px;box-shadow:inset 0 0 0 1px #e4e4e7;font-size:13px;font-weight:500;color:#3f3f46;text-decoration:none}
+.latest b{padding:2px 8px;border-radius:999px;background:#f0f5ff;color:#174596;font-size:11px;font-weight:600}
+.hero h1{font-size:68px;line-height:1.02;margin:24px 0 0;font-weight:400;letter-spacing:-.045em}.hero h1 span{display:block;color:#1d56bc}
+.shot{max-width:1152px;margin:56px auto 0;aspect-ratio:1152/700;border-radius:16px;background:linear-gradient(#fff,#eef3fb);box-shadow:0 20px 60px rgba(9,9,11,.12)}
+.rest{height:120vh}
+@media (max-width:767px){.hero{padding-top:48px}.hero h1{font-size:40px}}
+</style></head>
+<body>
+<div id="intro"></div>
+<div class="s1">
+<nav class="nav"><b>Confidentally</b><a href="#">Log in</a></nav>
+<div class="hero" id="hero">
+<div id="slot"></div>
+<a class="latest" href="#"><b>Included</b>Personalized patient portal</a>
+<h1>Every visit documented.<span>Every decision defended.</span></h1>
+<div class="shot"></div>
+</div>
+</div>
+<div class="rest"></div>
+<script type="module">
+import { mountIntro } from './intro.js';
+const q = new URLSearchParams(location.search);
+window.__cleanup = mountIntro(document.getElementById('intro'), { animar: q.has('animar'), heroSlot: document.getElementById('slot') });
+</script>
+</body></html>

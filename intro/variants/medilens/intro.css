@@ -1,0 +1,105 @@
+/* Intro "medilens": fondo blanco, el render de yeso y vidrio azul al centro, nodos con la letra de cada superficie y reglas que llegan al diente (ver intro.js). */
+.mx-intro{--mx-ease:cubic-bezier(.22,1,.36,1);--mx-blue:#1d56bc;--mx-ink:#18181b;--mx-soft:#52525b;--mx-mute:#a1a1aa;
+  position:relative;z-index:60;height:220vh;margin-bottom:-100vh;pointer-events:none;-webkit-font-smoothing:antialiased;
+  font-family:Inter,"Inter Fallback",system-ui,sans-serif;color:var(--mx-ink)}
+.mx-intro [hidden]{display:none!important}
+.mx-intro__stage{position:sticky;top:0;height:100vh;overflow:hidden;pointer-events:auto;
+  background:radial-gradient(120% 80% at 50% 0%,#fff 40%,#f3f5f9 100%)}
+.mx-intro__stage.is-gone{visibility:hidden;pointer-events:none}
+.mx-intro__stage.is-leaving{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 450ms var(--mx-ease),visibility 0s linear 450ms}
+.mx-intro__stage:not(.is-leaving){transition:opacity 300ms var(--mx-ease)}
+/* Diente: base con alfa (yeso + casquete de vidrio), una capa de vidrio por parte (máscara), la capa final F y un reflejo que pasa. */
+.mx-intro__escena{position:absolute;left:0;top:0;pointer-events:none;perspective:1400px;opacity:0;transition:opacity 700ms var(--mx-ease)}
+.mx-intro.is-vivo .mx-intro__escena{opacity:1}
+.mx-intro__diente{position:absolute;inset:0;will-change:transform}
+.mx-intro__base,.mx-capa,.mx-intro__brillo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mx-capa{background:var(--vidrio) center/100% 100%;opacity:0;-webkit-mask:var(--m) center/100% 100%;mask:var(--m) center/100% 100%}
+.mx-intro__brillo{overflow:hidden;mix-blend-mode:screen;opacity:.5;-webkit-mask:var(--silueta) center/100% 100%;mask:var(--silueta) center/100% 100%}
+.mx-intro__brillo i{position:absolute;top:-10%;bottom:-10%;left:0;width:40%;transform:translate3d(-120%,0,0) skewX(-14deg);
+  background:linear-gradient(90deg,transparent,rgba(214,228,255,.55) 45%,rgba(255,255,255,.7) 50%,rgba(214,228,255,.55) 55%,transparent)}
+.mx-intro__ui{position:absolute;inset:0;pointer-events:none}
+
+.mx-intro__logo{position:absolute;left:50%;top:30px;height:clamp(28px,2.5vw,36px);width:auto;transform:translateX(-50%);display:block}
+/* Título grande como el de medilens: Inter 400, apretado, la segunda mitad en azul. */
+.mx-intro__titulo{position:absolute;left:0;right:0;top:clamp(84px,11vh,104px);margin:0;text-align:center;font-weight:400;
+  font-size:clamp(44px,5.6vw,84px);line-height:1;letter-spacing:-.045em;color:var(--mx-ink);
+  opacity:calc(1 - var(--fin,0));transform:translate3d(0,calc(var(--fin,0) * -16px),0)}
+.mx-intro__titulo span{color:var(--mx-blue)}
+
+/* Nodos con la letra de la superficie (O, M, B, D, L, R), como los círculos C/G/T de medilens. */
+.mx-intro__partes{position:absolute;inset:0;opacity:calc(1 - var(--fin,0))}
+.mx-intro:not(.is-anclado) .mx-intro__partes{visibility:hidden}
+.mx-nodo{position:absolute;left:0;top:0;width:56px;height:56px;margin:0;padding:0;border:0;border-radius:50%;background:#fff;cursor:pointer;pointer-events:auto;
+  font:400 22px/1 Inter,"Inter Fallback",system-ui,sans-serif;color:color-mix(in srgb,var(--mx-blue) calc(var(--lit,0) * 100%),var(--mx-soft));
+  box-shadow:0 0 0 1px rgba(24,24,27,.08),0 0 0 calc(var(--lit,0) * 1.5px) var(--mx-blue),0 6px 16px -6px rgba(24,40,72,.18);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color 160ms var(--mx-ease),color 160ms var(--mx-ease)}
+.mx-nodo.is-on{background:var(--mx-blue);color:#fff}
+.mx-intro button:focus-visible{outline:2px solid var(--mx-blue);outline-offset:3px}
+/* Regla horizontal: sólida en el nodo y se desvanece antes del diente; marcada, azul entero. */
+.mx-regla{position:absolute;left:0;top:0;width:100px;height:3px;transform-origin:0 0;
+  background:linear-gradient(var(--dir,90deg),color-mix(in srgb,var(--mx-blue) calc(35% + var(--lit,0) * 65%),#d4d8e0),rgba(29,86,188,calc(var(--lit,0) * .35)))}
+.mx-regla[data-lado=der]{--dir:270deg}
+/* Etiqueta: píldora blanca sobre la regla, junto al nodo. */
+.mx-etiqueta{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:999px;background:#fff;white-space:nowrap;
+  font-size:13px;line-height:1;box-shadow:0 0 0 1px rgba(24,24,27,.06),0 8px 20px -8px rgba(29,86,188,.28);opacity:0;
+  transition:opacity 120ms var(--mx-ease),translate 120ms var(--mx-ease);translate:var(--dx,-6px) 0}
+.mx-etiqueta[data-lado=der]{--dx:6px}
+.mx-etiqueta b{font-weight:600;color:var(--mx-ink)}
+.mx-etiqueta span{color:var(--mx-mute)}
+.mx-etiqueta.is-on{opacity:1;translate:0 0;transition-duration:200ms}
+/* Guía de la etiqueta al ancla: se dibuja cada vez que cambia la parte. */
+.mx-intro__guias{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0}
+.mx-intro__guias.is-on{opacity:1}
+.mx-intro__guias path{fill:none;stroke:var(--mx-blue);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1}
+.mx-intro__guias.is-draw path{stroke-dashoffset:0;transition:stroke-dashoffset 380ms var(--mx-ease)}
+.mx-intro__guias circle{fill:var(--mx-blue);stroke:#fff;stroke-width:2.5;opacity:0}
+.mx-intro__guias.is-draw circle{opacity:1;transition:opacity 160ms var(--mx-ease) 300ms}
+
+/* Pie: chip "Tooth 30" a la izquierda, contador de la superficie a la derecha. */
+.mx-intro__pie{position:absolute;bottom:32px;display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.45;color:var(--mx-soft);opacity:calc(1 - var(--fin,0))}
+.mx-intro__pie--izq{left:40px}
+.mx-intro__pie--der{right:40px;align-items:baseline;gap:6px}
+.mx-chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:6px;background:#eef3fc;color:var(--mx-blue);font-size:11px;font-weight:600;letter-spacing:.02em}
+.mx-intro__cuenta{font-size:32px;line-height:1;letter-spacing:-.03em;color:var(--mx-ink);font-variant-numeric:tabular-nums}
+.mx-intro__de{font-size:13px;color:var(--mx-mute);font-variant-numeric:tabular-nums}
+.mx-intro__parte{margin-left:10px;min-width:118px;color:var(--mx-soft)}
+
+.mx-intro__cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:44px;padding:4px 18px 4px 4px;pointer-events:auto;
+  border:0;border-radius:999px;background:rgba(255,255,255,.8);color:var(--mx-soft);font:500 13px/1 Inter,"Inter Fallback",system-ui,sans-serif;cursor:pointer;
+  box-shadow:0 0 0 1px rgba(24,24,27,.06),0 1px 2px rgba(24,40,72,.06);transition:background-color 150ms ease}
+.mx-intro__flecha{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--mx-blue);color:#fff}
+.mx-intro__flecha svg{display:block}
+@media (hover:hover) and (pointer:fine){.mx-intro__cue:hover{background:#fff}.mx-nodo:not(.is-on):hover{background:#f5f8fe}}
+
+
+@media (prefers-reduced-motion:no-preference){
+  .mx-intro.is-ready .mx-intro__logo{animation:mx-sube-x .8s var(--mx-ease) .1s backwards}
+  .mx-intro.is-ready .mx-intro__titulo{animation:mx-sube .9s var(--mx-ease) .2s backwards}
+  .mx-intro.is-ready .mx-intro__pie,.mx-intro.is-ready .mx-intro__cue{animation:mx-aparece .8s var(--mx-ease) .7s backwards}
+  .mx-intro.is-anclado .mx-nodo{animation:mx-aparece .5s var(--mx-ease) backwards;animation-delay:calc(800ms + var(--i) * 70ms)}
+  .mx-intro.is-ready .mx-intro__flecha svg{animation:mx-bob 1.6s ease-in-out 1.6s infinite alternate}
+  .mx-intro.is-vivo .mx-intro__brillo i{animation:mx-reflejo 7s var(--mx-ease) 1.2s infinite}
+  .mx-intro.is-paused .mx-intro__flecha svg,.mx-intro.is-paused .mx-intro__brillo i{animation-play-state:paused}
+}
+@keyframes mx-sube{from{opacity:0;transform:translateY(14px)}}
+@keyframes mx-sube-x{from{opacity:0;transform:translate(-50%,10px)}}
+@keyframes mx-aparece{from{opacity:0}}
+@keyframes mx-bob{to{transform:translateY(3px)}}
+@keyframes mx-reflejo{0%{transform:translate3d(-120%,0,0) skewX(-14deg)}45%,100%{transform:translate3d(320%,0,0) skewX(-14deg)}}
+
+/* Teléfono: los nodos en fila sobre "Scroll to website", la etiqueta debajo del diente; sin reglas ni pie. */
+@media (max-width:767px){
+  .mx-intro__logo{top:24px}
+  .mx-intro__titulo{top:76px;font-size:38px;line-height:1.05;padding:0 24px}
+  .mx-intro__titulo span{display:block}
+  .mx-regla,.mx-intro__pie{display:none}
+  .mx-nodo{width:40px;height:40px;font-size:16px}
+  .mx-intro__cue{bottom:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mx-intro__stage,.mx-intro__stage:not(.is-leaving),.mx-intro__escena{transition:none}
+  .mx-intro__stage.is-leaving{transition:opacity 150ms linear,visibility 0s linear 150ms}
+  .mx-intro__brillo{display:none}
+  .mx-etiqueta,.mx-etiqueta.is-on{transition:none;translate:0 0}
+  .mx-intro__guias.is-draw path,.mx-intro__guias.is-draw circle{transition:none}
+}

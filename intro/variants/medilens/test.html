@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intro 3D · medilens · test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="intro.css">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fafafa;color:#09090b}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:1px solid #e4e4e7;background:#fff}
+.hero{text-align:center;padding:72px 24px}
+.hero h1{font-size:56px;line-height:1.1;margin:24px 0 0;font-weight:700;letter-spacing:-.02em}.hero h1 span{color:#1d56bc}
+.shot{max-width:1152px;margin:56px auto 0;aspect-ratio:1152/700;border-radius:16px;background:linear-gradient(#fff,#eef3fb);box-shadow:0 20px 60px rgba(9,9,11,.12)}
+.rest{height:120vh}
+</style></head>
+<body>
+<div id="intro"></div>
+<nav class="nav" id="nav"><b>Confidentally</b><a href="#">Log in</a></nav>
+<div class="hero" id="hero"><h1>Every visit documented.<br><span>Every decision defended.</span></h1><div class="shot"></div></div>
+<div class="rest"></div>
+<script type="module">
+import { mountIntro } from './intro.js';
+
+
+window.__cleanup = mountIntro(document.getElementById('intro'));
+</script>
+</body></html>

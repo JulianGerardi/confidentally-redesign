@@ -1,0 +1,90 @@
+/* Intro 3D, SMILIX variant: sky-to-white gradient, light headline, glossy molar at the bottom with a thin orbit and two nodes. */
+.cx-intro{--cx-ease:cubic-bezier(.23,1,.32,1);--cx-blue:#1d56bc;--cx-ink:#0f1f38;--cx-soft:#46566e;
+  position:relative;z-index:60;height:220vh;margin-bottom:-100vh;pointer-events:none;-webkit-font-smoothing:antialiased;
+  font-family:Inter,"Inter Fallback",system-ui,sans-serif}
+.cx-intro [hidden]{display:none!important}
+.cx-intro__stage{position:sticky;top:0;height:100vh;overflow:hidden;pointer-events:auto;will-change:opacity;
+  background:linear-gradient(180deg,#9ccffa 0%,#b3dafc 40%,#c9e4fd 66%,#e6f2ff 88%,#f7faff 100%)}
+.cx-intro__stage.is-gone{visibility:hidden;pointer-events:none}
+.cx-intro__stage.is-leaving{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 450ms var(--cx-ease),visibility 0s linear 450ms}
+.cx-intro__stage:not(.is-leaving){transition:opacity 300ms var(--cx-ease)}
+
+.cx-smx__bg{position:absolute;inset:0;pointer-events:none}
+/* soft white bloom behind the tooth, like the studio backdrop in the reference */
+.cx-smx__glow{position:absolute;left:50%;top:50%;width:min(110vh,120vw);height:min(110vh,120vw);border-radius:50%;will-change:transform;
+  transform:translate3d(-50%,20vh,0) translateY(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.6),rgba(255,255,255,.2) 45%,rgba(255,255,255,0))}
+.cx-smx__canvas{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:opacity}
+.cx-intro__ui{position:absolute;inset:0;will-change:transform,opacity;pointer-events:none}
+.cx-intro__ui>*{pointer-events:auto}
+
+.cx-smx__logo{position:absolute;left:50%;top:32px;height:clamp(30px,3.1vw,44px);width:auto;transform:translateX(-50%);display:block}
+.cx-smx__copy{position:absolute;left:50%;top:clamp(104px,16.5vh,168px);width:min(860px,calc(100% - 48px));transform:translateX(-50%);text-align:center}
+.cx-smx__title{margin:0;font-size:clamp(38px,4.7vw,70px);line-height:1.04;font-weight:400;letter-spacing:-.035em;color:var(--cx-ink);text-wrap:balance}
+.cx-smx__sub{margin:20px auto 0;max-width:480px;font-size:15px;line-height:1.55;color:var(--cx-soft);text-wrap:pretty}
+
+/* orbit nodes: a ring marker on the line with a tiny two-line label beside it */
+.cx-smx__nodos{position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none}
+.cx-smx__nodo{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+.cx-smx__nodo i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;box-sizing:border-box;border-radius:50%;
+  border:5px solid rgba(118,142,176,.72);background:#fff;box-shadow:0 2px 6px rgba(15,31,56,.12)}
+.cx-smx__nodo span{position:absolute;top:0;transform:translateY(-50%);white-space:nowrap;font-size:13px;line-height:1.3;color:var(--cx-soft)}
+.cx-smx__nodo[data-lado=izq] span{right:18px;text-align:right}
+.cx-smx__nodo[data-lado=der] span{left:18px}
+
+.cx-smx__dato{position:absolute;left:clamp(24px,4.4vw,64px);bottom:clamp(28px,5vh,48px);margin:0;display:flex;flex-direction:column;gap:10px}
+.cx-smx__dato b{font-size:clamp(40px,4vw,56px);line-height:1;font-weight:500;letter-spacing:-.04em;color:var(--cx-ink)}
+.cx-smx__dato span{font-size:13px;line-height:1.45;color:var(--cx-soft)}
+
+/* scroll button: the reference's outlined capsule with an arrow, labelled */
+.cx-smx__cue{position:absolute;right:clamp(24px,4.4vw,64px);bottom:clamp(28px,5vh,48px);display:flex;align-items:center;gap:14px;margin:0;padding:0;border:0;background:none;
+  color:var(--cx-soft);font:500 13px/1 Inter,"Inter Fallback",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cx-smx__capsula{display:flex;align-items:center;justify-content:center;width:40px;height:60px;box-sizing:border-box;border-radius:999px;border:1px solid rgba(15,31,56,.28);
+  color:var(--cx-ink);background:rgba(255,255,255,.35);transition:background-color 150ms ease,border-color 150ms ease}
+.cx-smx__capsula svg{display:block}
+.cx-intro button:focus-visible{outline:none}.cx-intro button:focus-visible .cx-smx__capsula{outline:2px solid var(--cx-blue);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.cx-smx__cue:hover .cx-smx__capsula{background:#fff;border-color:rgba(15,31,56,.4)}}
+
+/* poster: the baked tooth while three.js loads; fades once the canvas paints */
+.cx-intro__poster{transition:opacity 600ms var(--cx-ease)}
+.cx-intro__poster.is-out{opacity:0}
+/* no WebGL: the baked image (tooth + orbit), cropped 1120x640 from the 1440x900 frame, bottom aligned */
+.cx-smx__fallback{position:absolute;left:50%;bottom:0;width:calc(100vh * 1.2444);transform:translateX(-50%);pointer-events:none}
+.cx-smx__fallback img{display:block;width:100%;height:auto}
+
+@media (prefers-reduced-motion:no-preference){
+  .cx-intro.is-ready .cx-smx__glow{animation:cx-fade 1.4s var(--cx-ease) backwards}
+  .cx-intro.is-ready .cx-smx__canvas{animation:cx-rise-big 1.2s var(--cx-ease) .1s backwards}
+  .cx-intro.is-ready .cx-smx__logo{animation:cx-rise-x .8s var(--cx-ease) .2s backwards}
+  .cx-intro.is-ready .cx-smx__copy{animation:cx-rise-x .9s var(--cx-ease) .3s backwards}
+  .cx-intro.is-ready .cx-smx__nodo i,.cx-intro.is-ready .cx-smx__nodo span{animation:cx-fade .6s var(--cx-ease) backwards;animation-delay:1s}
+  .cx-intro.is-ready .cx-smx__nodo+.cx-smx__nodo i,.cx-intro.is-ready .cx-smx__nodo+.cx-smx__nodo span{animation-delay:1.15s}
+  .cx-intro.is-ready .cx-smx__dato,.cx-intro.is-ready .cx-smx__cue{animation:cx-rise 0.8s var(--cx-ease) .6s backwards}
+  .cx-intro.is-ready .cx-smx__capsula svg{animation:cx-bob 1.6s ease-in-out 1.6s infinite alternate}
+  .cx-intro.is-paused .cx-smx__capsula svg{animation-play-state:paused}
+}
+@keyframes cx-fade{from{opacity:0}}
+@keyframes cx-rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes cx-rise-big{from{opacity:0;transform:translateY(24px)}}
+@keyframes cx-rise-x{from{opacity:0;transform:translate(-50%,10px)}}
+@keyframes cx-bob{to{transform:translateY(4px)}}
+
+/* ?bake: only the tooth and orbit, on transparent */
+.cx-intro.is-bake .cx-intro__stage{background:none}
+.cx-intro.is-bake .cx-smx__bg,.cx-intro.is-bake .cx-intro__ui,.cx-intro.is-bake .cx-intro__poster{display:none}
+
+@media (max-width:767px){
+  .cx-smx__logo{top:24px}
+  .cx-smx__copy{top:clamp(92px,14vh,130px)}
+  .cx-smx__sub{margin-top:14px;font-size:14px;max-width:330px}
+  .cx-smx__nodo span{font-size:12px;top:-14px;transform:translate(-50%,-100%);text-align:center}
+  .cx-smx__nodo[data-lado] span{left:0;right:auto;text-align:center}
+  .cx-smx__dato{display:none}
+  .cx-smx__cue{left:50%;right:auto;bottom:22px;transform:translateX(-50%);flex-direction:row-reverse;gap:10px;height:44px;padding:0 16px 0 4px;border-radius:999px;
+    background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(15,31,56,.08),0 4px 14px -4px rgba(15,31,56,.12)}
+  .cx-smx__capsula{width:36px;height:36px;border:0;background:var(--cx-blue);color:#fff}
+  .cx-intro.is-ready .cx-smx__cue{animation-name:cx-rise-x}
+}
+@media (max-aspect-ratio:3/4){.cx-smx__fallback{width:135vw;bottom:72px}}
+@media (prefers-reduced-motion:reduce){
+  .cx-intro__stage,.cx-intro__stage:not(.is-leaving){transition:none}
+}

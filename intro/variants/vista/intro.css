@@ -1,0 +1,86 @@
+/* Intro, variante "vista" (vistaenergy.com): cortina azul, banda de luz que enfoca el logo, disolución hacia claro, título letra por letra. */
+.vs-intro{--vs-ease:cubic-bezier(.22,1,.36,1);--vs-blue:#1d56bc;--vs-glow:#2f74f5;--vs-ink:#09090b;--vs-ink-medium:#52525b;--vs-x:max(24px,5.6vw);
+  position:relative;z-index:60;height:220vh;margin-bottom:-100vh;margin-bottom:-100svh;pointer-events:none;-webkit-font-smoothing:antialiased;
+  font-family:Inter,"Inter Fallback",ui-sans-serif,system-ui,sans-serif;color:var(--vs-ink)}
+.vs-intro [hidden]{display:none!important}
+.vs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vs-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;pointer-events:auto;background:#f7faff}
+.vs-stage.is-gone{visibility:hidden;pointer-events:none}
+
+/* "video": renders de ref-gen en corte seco cada 3,5 s con un acercamiento lento; arranca en 1.2 bajo la cortina */
+.vs-media{position:absolute;inset:0;transform:scale(1.2);will-change:transform;background:linear-gradient(160deg,#f7faff,#e3edff)}
+.vs-shot{position:absolute;left:50%;top:61%;width:min(68vw,118vh);height:min(38.25vw,66.4vh);translate:-50% -50%;object-fit:contain;mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent);mask-image:radial-gradient(closest-side,#000 78%,transparent);
+  opacity:0;animation:vsShot 14s linear infinite;animation-delay:calc(var(--k) * 3.5s - 14s)}
+.vs-shot:nth-child(2n){width:min(52vw,92vh)}
+.vs-shot:nth-child(n+3){scale:-1 1}
+@keyframes vsShot{0%{opacity:1;transform:scale(1)}24.99%{opacity:1;transform:scale(1.06)}25%,100%{opacity:0;transform:scale(1.06)}}
+.is-paused .vs-shot{animation-play-state:paused}
+
+/* velo azul del scroll y dos planos de luz que siguen al mouse */
+.vs-veil{position:absolute;inset:0;opacity:0;background:var(--vs-blue);overflow:hidden}
+.vs-veil i{position:absolute;right:-8vw;top:18vh;width:46vw;height:46vw;rotate:45deg;background:var(--vs-glow);filter:blur(100px);opacity:.7}
+.vs-veil i+i{right:18vw;top:52vh;width:30vw;height:30vw;background:#0b2f75;opacity:.8}
+
+/* header propio del intro: el del sitio está oculto mientras el intro está activo */
+.vs-nav{position:absolute;left:0;right:0;top:0;height:92px;display:flex;align-items:center;gap:32px;padding:0 24px 0 var(--vs-x)}
+.vs-nav__logo{height:28px;width:auto;display:block}
+.vs-nav__links{display:flex;gap:clamp(20px,3vw,48px);list-style:none;margin:0 auto;padding:0}
+.vs-nav a{font-size:12px;line-height:1;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--vs-ink);text-decoration:none;white-space:nowrap;padding:6px 0;transition:color 150ms var(--vs-ease)}
+.vs-nav__links a[aria-current]{box-shadow:inset 0 -1px 0 currentColor}
+.vs-nav__contact{margin-left:auto}
+.vs-nav__links+.vs-nav__contact{margin-left:0}
+.vs-nav__sq{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:0;background:var(--vs-blue);color:#fff;cursor:pointer;transition:background-color 150ms var(--vs-ease)}
+.vs-nav__sq:focus-visible,.vs-nav a:focus-visible{outline:2px solid #0047c4;outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.vs-nav a:hover{color:var(--vs-blue)}.vs-nav__sq:hover{background:#1a4da9}}
+
+/* título: cada letra entra con desenfoque, 45 ms entre letras (Vista usa 50-60 con un título más corto) */
+.vs-h{position:absolute;left:var(--vs-x);top:clamp(120px,14.5vh,150px);margin:0;font-weight:400;font-size:clamp(40px,5.6vw,96px);line-height:1.04;letter-spacing:-.03em;color:var(--vs-ink);will-change:transform}
+.vs-ln{display:block}.vs-accent{color:var(--vs-blue)}
+.vs-w{display:inline-block;white-space:nowrap}
+.vs-ch{display:inline-block;opacity:0}
+.is-head .vs-ch{animation:vsCh 650ms var(--vs-ease) calc(var(--i) * 45ms) both}
+@keyframes vsCh{from{opacity:0;filter:blur(10px);transform:translate(.12em,.04em)}to{opacity:1;filter:blur(0);transform:none}}
+
+/* bloque abajo a la derecha, línea fina que baja y "Scroll" girado a la izquierda */
+.vs-block{position:absolute;right:var(--vs-x);bottom:max(56px,9vh);width:min(300px,24vw);opacity:0}
+.vs-eyebrow{display:block;font-size:11px;line-height:1.5;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--vs-blue)}
+.vs-block p{margin:10px 0 0;font-size:16px;line-height:1.5;color:var(--vs-ink-medium)}
+.vs-line{position:absolute;right:calc(var(--vs-x) + min(300px,24vw) + 40px);top:max(330px,40vh);bottom:max(56px,9vh);width:1px;background:linear-gradient(rgba(29,86,188,0),rgba(29,86,188,.35));transform:scaleY(0);transform-origin:top}
+.vs-explore{position:absolute;left:22px;bottom:max(56px,9vh);font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--vs-ink-medium);writing-mode:vertical-rl;rotate:180deg;opacity:0}
+.is-block .vs-block{animation:vsIn 800ms var(--vs-ease) both}
+.is-block .vs-line{transition:transform 900ms var(--vs-ease);transform:scaleY(1)}
+.is-block .vs-explore{transition:opacity 600ms var(--vs-ease) 200ms;opacity:1}
+@keyframes vsIn{from{opacity:0;filter:blur(8px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:none}}
+
+/* frase del scroll sobre el velo, se enciende letra por letra */
+.vs-frase{position:absolute;left:var(--vs-x);right:var(--vs-x);bottom:12vh;max-width:980px;opacity:0;will-change:transform}
+.vs-frase .vs-eyebrow{color:#c7d9fb}
+.vs-frase p{margin:16px 0 0;font-size:clamp(26px,3.6vw,54px);line-height:1.16;font-weight:400;letter-spacing:-.02em;color:#fff}
+.vs-fc{opacity:.28}
+
+/* cortina */
+.vs-curtain{position:absolute;inset:0;background:#f7faff;z-index:2}
+.vs-curtain__azul{position:absolute;inset:0;background:var(--vs-blue)}
+.vs-band{position:absolute;top:0;bottom:0;left:0;width:min(350px,45vw);transform:translateX(-100%);
+  background:linear-gradient(90deg,rgba(63,134,255,0),rgba(63,134,255,.5) 45%,#3f86ff 98%,#b5d0ff)}
+.vs-logo{position:absolute;left:50%;top:50%;width:clamp(170px,15vw,220px);translate:-50% -50%;opacity:0}
+.vs-logo img{display:block;width:100%;height:auto;filter:brightness(0) invert(1)}
+.vs-logo .vs-logo__blur{filter:brightness(0) invert(1) blur(6px)}
+.vs-logo__ok{position:absolute;inset:0;clip-path:inset(0 100% 0 0)}
+
+@media (max-width:1199px){.vs-nav__links{display:none}}
+@media (max-width:1023px){.vs-line{display:none}}
+@media (max-width:767px){
+  .vs-nav{height:72px;gap:16px}.vs-nav__logo{height:22px}
+  .vs-h{top:116px;right:var(--vs-x);font-size:clamp(34px,10vw,44px);letter-spacing:-.025em}
+  .vs-shot{top:60%;width:118vw;height:66.4vw}.vs-shot:nth-child(2n){width:86vw;height:86vw}
+  .vs-block{left:var(--vs-x);width:auto}
+  .vs-explore{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .vs-shot{animation:none}.vs-shot:first-child{opacity:1}
+  .vs-ch{opacity:1;animation:none!important}.vs-block,.vs-explore{opacity:1;animation:none!important}.vs-line{transform:none;transition:none!important}
+  .vs-curtain{display:none}
+}
+.vs-chrome{position:absolute;inset:0;pointer-events:none}.vs-chrome>*{pointer-events:auto}
