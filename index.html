@@ -1521,19 +1521,6 @@ html.has-cur :is(p,h1,h2,h3,li):not(:is(a,button,label,summary,[role=button],[da
 @media (prefers-reduced-motion:reduce){.hv{transition:none}.hv.on .hc{animation:none;opacity:1;transform:none}.hv.on .hs img{animation:none}}
 @media (max-width:767px){.hpill{width:3.6em}}
 
-/* bento: movimiento continuo en cada card */
-.b9 .vis>*{animation:b9Idle 6s ease-in-out infinite alternate}
-.b9:nth-child(2) .vis>*{animation-delay:-1.4s}.b9:nth-child(3) .vis>*{animation-delay:-2.8s}
-@keyframes b9Idle{from{translate:0 0}to{translate:0 -5px}}
-.b9 .vis::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255/.28) 50%,transparent 65%) -150% 0/60% 100% no-repeat;animation:b9Sheen 7s ease-in-out 1s infinite}
-@keyframes b9Sheen{0%{background-position:-150% 0}30%,100%{background-position:260% 0}}
-.b9 .tiles .f{animation:b9Tile 6.4s ease-in-out calc(var(--i) * .45s) infinite}
-@keyframes b9Tile{0%,12%,100%{transform:none;box-shadow:0 0 0 0 rgb(47 116 245/0)}6%{transform:translateY(-3px);box-shadow:0 0 0 5px rgb(47 116 245/.18)}}
-.b9 .signed{animation:b9Pop 6s var(--ease) infinite}
-@keyframes b9Pop{0%,6%{transform:scale(.8);opacity:0}12%,88%{transform:none;opacity:1}96%,100%{opacity:0}}
-.b9 .busy{animation:busyPing 2.4s cubic-bezier(.45,0,.55,1) infinite}
-@media (prefers-reduced-motion:reduce){.b9 .vis>*,.b9 .vis::after,.b9 .tiles .f,.b9 .signed,.b9 .busy{animation:none}}
-
 /* Clinical Mode: acordeón estilo Calendly con la C de la marca */
 .rtb{margin-top:56px;padding:56px 56px 56px;border-radius:40px;background:linear-gradient(180deg,#f2f6fd,#ecf2fc)}
 .rt4{margin:0;display:flex;gap:22px;height:560px}
@@ -1716,6 +1703,228 @@ html.has-cur :is(p,h1,h2,h3,li):not(:is(a,button,label,summary,[role=button],[da
 .hc{height:.22em;font-size:max(.15em,8px);font:600 max(.15em,8px)/1 Inter,system-ui,sans-serif}
 .rtc .bl .bi{width:26px;height:26px;box-shadow:none;border-radius:50%}
 .rtc .bl .bi.b0{background:#1d56bc}.rtc .bl .bi.b1{background:#2f74f5}.rtc .bl .bi.b2{background:#37a9e1}
+
+/* ===== r21 ===== */
+/* Features: el texto va sobre el azul profundo; pasos y títulos legibles */
+@media (min-width:900px) and (min-height:621px){
+#features .sv{background:radial-gradient(45% 55% at 96% 0,rgb(255 255 255/.42),transparent 70%),radial-gradient(60% 70% at 100% 100%,rgb(150 210 246/.55),transparent 72%),linear-gradient(100deg,#1a4fb0 0%,#2468da 45%,#4c96ea 72%,#9fd2f5 100%)}
+#features .stxt .h3{color:#fff}
+#features .stxt .lead{color:rgb(255 255 255/.84)}
+#features .snav button{color:rgb(255 255 255/.66)}
+#features .snav button[aria-current],#features .snav button:hover{color:#fff}
+#features .snav .n{color:inherit;opacity:.7}
+#features .snav .bar{background:rgb(255 255 255/.26)}
+#features .snav .bar i{background:#fff}
+#features .chips li{background:rgb(255 255 255/.12);color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.32)}
+#features .chips li::before{background:#fff}
+}
+
+/* Clinical Mode: acordeón como Calendly (panel suave, cards blancas, puentes, C de la marca) */
+.czp{--gp:22px;margin-top:56px;padding:56px;border-radius:40px;background:#eef3fb}
+.cz{display:flex;gap:var(--gp);height:480px}
+.czc{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;border-radius:28px;background:#fff;cursor:pointer;outline:none;transition:flex-grow .75s cubic-bezier(.77,0,.175,1),box-shadow .4s}
+.czc.on{flex-grow:1.9;cursor:default;box-shadow:0 30px 60px -34px rgb(20 60 150/.45)}
+.czc:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--blue)}
+.czc:not(:last-child)::after{content:"";position:absolute;top:40px;right:calc(var(--gp) * -1);width:var(--gp);height:calc(var(--gp) + 8px);pointer-events:none;background:radial-gradient(circle at 50% 0,transparent calc(var(--gp) / 2),#fff calc(var(--gp) / 2 + .5px)) top/100% calc(var(--gp) / 2) no-repeat,linear-gradient(#fff,#fff) center/100% 8px no-repeat,radial-gradient(circle at 50% 100%,transparent calc(var(--gp) / 2),#fff calc(var(--gp) / 2 + .5px)) bottom/100% calc(var(--gp) / 2) no-repeat}
+.czt{position:relative;z-index:2;padding:30px 30px 0}
+.czt h3{font-size:24px;line-height:1.15;letter-spacing:-.022em;font-weight:500;color:var(--ink);text-wrap:balance}
+.czt p{margin-top:10px;font-size:14.5px;line-height:1.5;color:var(--ink-muted);max-width:34ch;text-wrap:pretty}
+.czb{display:grid;gap:10px;margin-top:18px;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s cubic-bezier(.23,1,.32,1),opacity .25s}
+.czc.on .czb{max-height:120px;opacity:1;transition:max-height .6s cubic-bezier(.23,1,.32,1) .25s,opacity .4s .4s}
+.czb li{position:relative;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-soft);white-space:nowrap}
+.czb li+li::before{content:"";position:absolute;left:10px;top:-10px;height:10px;width:1px;background:#d5deef}
+.ci{flex:none;display:grid;place-items:center;width:21px;height:21px;border-radius:7px;color:#fff}
+.ci .i{width:12px;height:12px}
+.ci.c0{background:#1d56bc}.ci.c1{background:#2f74f5}.ci.c2{background:#37a9e1}
+.czv{position:relative;flex:1;min-height:0;margin-top:22px;border-radius:0 0 28px 28px;overflow:hidden}
+.czv::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 85% 100%,#4f8fe9,transparent 72%),linear-gradient(180deg,rgb(255 255 255/0) 0%,#e2ecfc 26%,#9cc4f4 66%,#6aa2ee 100%);opacity:0;transition:opacity .5s}
+.czc.on .czv::before{opacity:1;transition:opacity .7s .15s}
+.czg{position:absolute;left:-10%;top:16%;width:150%;height:auto;aspect-ratio:1;overflow:visible;transition:transform .8s cubic-bezier(.23,1,.32,1),opacity .5s}
+.czg g{fill:none;stroke:url(#cgp);stroke-width:13}
+.czc.on .czg{opacity:.5;transform:translateY(8%)}
+.czc.on .czg g{stroke:#fff}
+@media (hover:hover) and (pointer:fine){.czc:not(.on):hover .czg{transform:translateY(-4%)}}
+.czbar{position:absolute;left:30px;right:30px;bottom:14px;height:3px;border-radius:3px;overflow:hidden;background:rgb(255 255 255/.35);opacity:0;z-index:3;transition:opacity .3s}
+.czc.on .czbar{opacity:1}
+.czbar i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.czc.on .czbar i{animation:tpBar 7s linear forwards}
+.cz.pz .czbar i{animation-play-state:paused}
+/* mockups de la app dentro de la card activa */
+.mk{position:absolute;left:26px;right:26px;bottom:30px;padding:14px 14px 16px;border-radius:18px;background:#fff;color:var(--ink);font-size:13px;box-shadow:0 0 0 6px rgb(255 255 255/.45),0 24px 44px -20px rgb(16 50 130/.5);opacity:0;transform:translateY(18px);transition:opacity .2s,transform .3s}
+.czc.on .mk{opacity:1;transform:none;transition:opacity .5s .35s,transform .7s cubic-bezier(.23,1,.32,1) .3s}
+.mk-b{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line-soft)}
+.mk-b b{font-weight:600}
+.mk-b em{font-style:normal;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:#eaf1fe;color:#1d56bc}
+.mk-tabs{position:relative;display:flex;gap:14px;margin-top:10px;padding-bottom:8px;font-size:12px;color:var(--ink-muted);box-shadow:inset 0 -1px 0 var(--line-soft)}
+.mk-tabs i{position:absolute;left:0;bottom:0;width:34px;height:2px;border-radius:2px;background:var(--blue)}
+.czc.on .mk-tabs i{animation:mkTab 6s cubic-bezier(.77,0,.175,1) 1s infinite}
+@keyframes mkTab{0%,28%{left:0;width:34px}36%,62%{left:48px;width:70px}70%,94%{left:132px;width:74px}100%{left:0;width:34px}}
+.mk-row{display:flex;gap:6px;margin-top:12px}
+.tt{flex:1;display:grid;justify-items:center;gap:2px;padding:7px 0 5px;border-radius:9px;background:#f4f7fd;color:#93a8cc;transition:background-color .25s,color .25s,box-shadow .25s}
+.tt .i{width:17px;height:17px}
+.tt small{font-size:10px;font-weight:600;font-variant-numeric:tabular-nums}
+.tt.on,.czc.on .tt.pk{background:#e6efff;color:var(--blue);box-shadow:inset 0 0 0 1.5px #2f74f5}
+.czc.on .tt.pk{animation:mkPick .35s cubic-bezier(.23,1,.32,1) calc(.7s + var(--i) * .28s) backwards}
+@keyframes mkPick{from{background:#f4f7fd;color:#93a8cc;box-shadow:inset 0 0 0 0 #2f74f5;transform:scale(.94)}}
+.czc.on .m1 .tt.on{animation:mkPulse 2.4s ease-in-out 1.2s infinite}
+@keyframes mkPulse{50%{box-shadow:inset 0 0 0 1.5px #2f74f5,0 0 0 4px rgb(47 116 245/.15)}}
+.fr{display:flex;align-items:center;gap:10px;height:36px;border-bottom:1px solid var(--line-soft)}
+.fr:last-child{border-bottom:0}
+.fr b{width:30px;font-weight:600;font-variant-numeric:tabular-nums}
+.fr span{flex:1;color:var(--ink-soft)}
+.czc.on .fr{animation:mkUp .45s cubic-bezier(.23,1,.32,1) calc(.5s + var(--i) * .09s) backwards}
+@keyframes mkUp{from{opacity:0;transform:translateY(8px)}}
+.st{font-style:normal;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.st.a{background:#eaf1fe;color:#1d56bc}.st.t{background:#fff4e5;color:#a8520b}.st.d{background:#f1f2f4;color:#6b7280}
+.fr.sw{position:relative}
+.fr.sw .x2{position:absolute;right:0;opacity:0}
+.czc.on .sw .x1{animation:swA 5s ease 1.3s infinite}
+.czc.on .sw .x2{animation:swB 5s cubic-bezier(.23,1,.32,1) 1.3s infinite}
+@keyframes swA{0%,8%{opacity:1}14%,88%{opacity:0}94%,100%{opacity:1}}
+@keyframes swB{0%,10%{opacity:0;transform:scale(.85)}18%,86%{opacity:1;transform:none}92%,100%{opacity:0}}
+.mk .sel{opacity:0}
+.czc.on .mk .sel{animation:mkPop .4s cubic-bezier(.23,1,.32,1) 1.6s forwards}
+@keyframes mkPop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.mk-btn{display:inline-grid;place-items:center;height:30px;margin-top:12px;padding:0 12px;border-radius:8px;background:var(--blue);color:#fff;font-size:12.5px;font-weight:600;opacity:0}
+.czc.on .mk-btn{animation:mkPop .4s cubic-bezier(.23,1,.32,1) 1.8s forwards}
+.seg2{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:10px;background:#eef2f9;font-size:12px;font-weight:600;text-align:center}
+.seg2 span{position:relative;z-index:1;padding:6px 0;color:var(--ink-soft)}
+.seg2 i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:8px;background:#fff;box-shadow:0 1px 3px rgb(16 40 110/.16)}
+.czc.on .seg2 i{animation:segT 6s cubic-bezier(.77,0,.175,1) 1.2s infinite}
+@keyframes segT{0%,40%{transform:none}50%,90%{transform:translateX(100%)}100%{transform:none}}
+.nt{padding:4px 2px 0}
+.nt .l{display:block;height:7px;margin-top:9px;border-radius:4px;background:#e8edf6;transform-origin:0 50%}
+.nt .s{width:82%}.nt .m{width:56%}
+.czc.on .nt .l{animation:ntW .9s cubic-bezier(.23,1,.32,1) backwards}
+.czc.on .nt .s{animation-delay:.25s}.czc.on .nt .m{animation-delay:.5s}
+@keyframes ntW{from{transform:scaleX(0)}}
+.okr{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.okr .pl{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1px rgb(26 128 77/.2)}
+.okr .pl .i{width:12px;height:12px;stroke-width:3}
+.okr small{font-size:11.5px;color:var(--ink-muted)}
+.czc.on .okr .pl{animation:mkPop .4s cubic-bezier(.23,1,.32,1) 1.3s backwards}
+@media (max-width:1180px){.czp{--gp:14px;padding:28px;border-radius:32px}.cz{height:500px}.czt{padding:24px 22px 0}.czt h3{font-size:21px}.mk{left:18px;right:18px}}
+@media (max-width:900px){
+.czp{padding:12px;border-radius:28px;margin-top:32px}
+.cz{flex-direction:column;height:auto;gap:10px}
+.czc,.czc.on{flex:none}
+.czc:not(:last-child)::after{display:none}
+.czt{padding:20px 20px 0}.czc:not(.on) .czt{padding-bottom:20px}
+.czt h3{font-size:20px}
+.czv{display:none}.czc.on .czv{display:block;flex:none;height:250px;margin-top:18px}
+.czc:not(.on) .czg{display:none}
+}
+@media (prefers-reduced-motion:reduce){.czc,.czb,.mk,.czg{transition:none}.czc.on .mk *,.czc.on .tt.pk,.czc.on .fr,.czc.on .sw *,.czc.on .seg2 i,.czc.on .mk-tabs i{animation:none}.mk .sel,.mk-btn{opacity:1}.czbar{display:none}}
+
+/* One record: rejilla de 48 × 22, líneas rectas, todo presente y se enciende con el scroll */
+.rx2{--s:0;position:relative;height:320vh;margin-top:var(--section)}
+.rx2-pin{position:sticky;top:0;height:100svh;padding-top:calc(var(--hdr) + 28px);padding-bottom:32px;display:flex;flex-direction:column;align-items:center;gap:28px}
+.rx2-head{margin:0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.rx2-end{opacity:var(--hd,0);transform:translateY(calc((1 - var(--hd,0)) * 10px))}
+.rx2-end .lead{margin:14px auto 0;max-width:52ch}
+.rx2-end .rc-link{margin-top:12px;display:inline-flex}
+.rx2.done .rx2-end{pointer-events:auto}.rx2-end{pointer-events:none}
+.rx2-pan{flex:none;width:min(100%,calc((100svh - var(--hdr) - 250px) * 48 / 22));aspect-ratio:48/22;border-radius:32px}
+.rx2-in{position:absolute;inset:0;font-size:calc(100cqw / 48)}
+.rx2-tree{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.rx2-tree path{fill:none;stroke-width:1.5px;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.rx2-tree .b path{stroke:rgb(255 255 255/.32)}
+.rx2-tree .on path{stroke:#fff;stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0,calc((var(--s) - .68) / .08),1))}
+.rx2-ln{--k:clamp(0,calc((var(--s) - var(--a)) / .045),1);position:absolute;left:calc(var(--x0) * 1em);top:calc(var(--y) * 1em - 1px);width:4.5em;height:2px;border-radius:2px;background:rgb(255 255 255/.32)}
+.rx2-ln i{position:absolute;inset:0;border-radius:inherit;background:#fff;transform:scaleX(var(--k));transform-origin:0 50%;box-shadow:0 0 10px rgb(255 255 255/.8)}
+.rx2-ln.r i{transform-origin:100% 50%}
+.rx2-chip{--k:clamp(0,calc((var(--s) - var(--a)) / .03),1);position:absolute;left:calc(var(--x) * 1em);top:calc((var(--y) - 1.1) * 1em);width:11em;height:2.2em;display:flex;align-items:center;gap:.5em;padding:0 .6em 0 .4em;border-radius:1.1em;background:#fff;color:var(--ink);opacity:calc(.5 + var(--k) * .5);box-shadow:0 0 0 calc(var(--k) * .16em) rgb(255 255 255/.5),0 .8em 1.8em -.8em rgb(16 40 110/.45);white-space:nowrap}
+.rx2-chip.r{flex-direction:row}
+.rx2-chip>span{font-size:.58em;font-weight:500}
+.rx2-chip i,.rx2-out i,.rx2-card li>i{display:grid;place-items:center;flex:none;border-radius:50%;background:linear-gradient(135deg,#1e58be,#37a9e1);color:#fff}
+.rx2-chip i{font-size:.5em;width:2.8em;height:2.8em}
+.rx2-chip .i,.rx2-out .i,.rx2-card li>i .i{width:1.25em;height:1.25em}
+.rx2-card{position:absolute;left:17.5em;top:1.6em;width:13em;height:14.6em;padding:.55em .75em;border-radius:1.1em;background:#fff;color:var(--ink);box-shadow:0 0 0 .22em rgb(255 255 255/.45),0 1.4em 3em -1em rgb(16 40 110/.45)}
+.rx2-h{display:flex;align-items:center;gap:.45em;height:2.3em;border-bottom:1px solid var(--line-soft)}
+.rx2-h .av{display:grid;place-items:center;flex:none;font-size:.48em;width:3.3em;height:3.3em;border-radius:50%;background:#e3edff;color:#174596;font-weight:600}
+.rx2-h b{display:block;font-size:.6em;font-weight:600}.rx2-h small{display:block;font-size:.46em;color:var(--ink-muted)}
+.rx2-h .cnt{margin-left:auto;font-style:normal;font-size:.5em;font-weight:600;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.rx2-h .cnt b{display:inline;font-size:1em;color:var(--blue)}
+.rx2-card ul{margin-top:.15em}
+.rx2-card li{--k2:clamp(0,calc((var(--s) - var(--a) - .045) / .02),1);display:flex;align-items:center;gap:.45em;height:1.66em;border-bottom:1px solid var(--line-soft)}
+.rx2-card li:last-child{border-bottom:0}
+.rx2-card li>i{font-size:.46em;width:2.8em;height:2.8em;opacity:calc(.35 + var(--k2) * .65)}
+.rx2-card li b{font-size:.54em;font-weight:600;opacity:calc(.45 + var(--k2) * .55)}
+.rx2-card li small{margin-left:auto;font-size:.44em;color:var(--ink-muted);opacity:var(--k2)}
+.rx2-card .ok{display:grid;place-items:center;flex:none;font-size:.46em;width:2.2em;height:2.2em;border-radius:50%;background:rgb(26 128 77/var(--k2));box-shadow:inset 0 0 0 1.5px rgb(213 222 239/calc(1 - var(--k2)));color:#fff}
+.rx2-card .ok .i{width:1.2em;height:1.2em;stroke-width:3.2;opacity:var(--k2)}
+.rx2-out{--k:clamp(0,calc((var(--s) - var(--a)) / .06),1);position:absolute;left:calc(var(--x) * 1em);top:18.2em;width:10em;height:2.8em;display:flex;align-items:center;gap:.5em;padding:0 .6em;border-radius:.9em;background:#fff;color:var(--ink);opacity:calc(.45 + var(--k) * .55);transform:translateY(calc((1 - var(--k)) * .25em));box-shadow:0 0 0 calc(var(--k) * .16em) rgb(255 255 255/.5),0 .8em 1.8em -.8em rgb(16 40 110/.45)}
+.rx2-out i{font-size:.5em;width:3.2em;height:3.2em}
+.rx2-out b{display:block;font-size:.56em;font-weight:600}.rx2-out small{display:block;font-size:.44em;color:var(--ink-muted);white-space:nowrap}
+@media (max-width:767px),(prefers-reduced-motion:reduce){
+.rx2{height:auto}.rx2-pin{position:relative;height:auto;padding-top:0;padding-bottom:0}
+.rx2-end{opacity:1;transform:none;pointer-events:auto}
+}
+@media (max-width:767px){
+.rx2{margin-top:72px}
+.rx2-pan{width:100%;aspect-ratio:auto;border-radius:24px}
+.rx2-in{position:relative;inset:auto;font-size:26px;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
+.rx2-tree,.rx2-ln{display:none}
+.rx2-chip,.rx2-card,.rx2-out{position:relative;left:auto;top:auto;width:auto;opacity:1;transform:none}
+.rx2-chip{height:auto;min-height:48px;padding:6px 10px 6px 6px;white-space:normal}.rx2-chip>span{font-size:.52em;line-height:1.2}
+.rx2-chip i{font-size:.42em}
+.rx2-card{grid-column:1/-1;grid-row:3;height:auto;padding:12px 14px}
+.rx2-out{height:auto;min-height:56px;padding:8px 10px}.rx2-out small{white-space:normal}
+}
+@media (min-width:768px) and (prefers-reduced-motion:reduce){.rx2-pan{width:min(100%,1100px)}}
+.rx2-card{left:17em;width:14em}
+.rx2-ln{width:4em}
+.mk-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center}
+.mk-tabs i{width:33.333%}
+@keyframes mkTab{0%,28%{transform:none}36%,62%{transform:translateX(100%)}70%,94%{transform:translateX(200%)}100%{transform:none}}
+
+/* ===== sistema común (auditoría): un tamaño de título, un ancho de lead, un ritmo ===== */
+:root{--h2:48px}
+.sec .h2,.s5 .h2,.an2-head .h2,.tp-left .h2,.rx2-head .h2,.whead .h2{font-size:var(--h2);line-height:1.12;letter-spacing:-.03em;font-weight:400}
+.head .lead,.s5 .lead,.whead .lead{font-size:17px;line-height:1.6;max-width:60ch}
+.head:not(.left) .lead{margin-inline:auto}
+@media (max-width:900px){:root{--h2:34px}}
+/* ritmo: todas las secciones respiran igual */
+.s5{padding:var(--section) 0}
+.an2-head .h2{margin-top:0}
+.an2-pan{width:100%}
+/* portal: título y panel comparten el borde superior */
+.tp{align-items:start}
+.tp-left .h2{max-width:16ch}
+.tp-pan{width:100%;justify-self:stretch}
+/* fuera adornos que se leían como generados */
+.whead::before,.s5::before,.dkp-glow,.gword{display:none}
+.wbtn.nx{border-color:var(--line);background:#fff;color:var(--ink)}
+.whead .h2{max-width:12ch}
+.hdot::after{animation:none;display:none}
+.hc{display:none}
+/* compliance: inset parejo, lista arriba, pestañas inactivas legibles, regla de progreso vertical */
+.dkp{padding:56px;gap:56px;align-items:start}
+.dkp-l{justify-content:flex-start}
+.dk-i .t{color:#b4c0d8}
+.dk-bar{left:0;right:auto;top:20px;bottom:20px;width:2px;height:auto}
+.dk-bar i{transform:scaleY(0);transform-origin:50% 0;height:100%}
+.dk-i.on .dk-bar i{animation:dkBarY 7s linear forwards}
+@keyframes dkBarY{to{transform:scaleY(1)}}
+.dkw .ap-b>i{display:none}
+@media (max-width:900px){.dkp{padding:14px;gap:14px}}
+/* hero: la captura carga rápido, sin barrido de carga */
+.hdash>img{opacity:calc(.7 + var(--l,0) * .3);filter:blur(calc((1 - var(--l,0)) * 2px))}
+.hd-sh,.hd-load{display:none}
+/* portal: título en 2 líneas como el resto */
+.tp-left .h2{max-width:none}
+/* sin cursores falsos en los demos */
+.cur,.an2-cur{display:none!important}
+.tp-left .phead{display:block}
+@media (max-width:767px){.rx2-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rx2-chip,.rx2-out{min-width:0}.rx2-out b{white-space:normal}}
+/* hero: el globo abre una escena real (médico y paciente) con paneo lento */
+.hpill{width:3.7em}
+.hv.on{flex-basis:2.06em}
+.hs img{object-position:30% 40%;transform:scale(1.05)}
+.hv.on .hs img{animation:hvPan 3.6s cubic-bezier(.45,0,.55,1) both}
+@keyframes hvPan{from{object-position:18% 40%;transform:scale(1.18)}to{object-position:82% 40%;transform:scale(1.04)}}
+.hs::after{background:linear-gradient(90deg,rgb(10 25 70/.25),transparent 30%)}
+@media (prefers-reduced-motion:reduce){.hv.on .hs img{animation:none}}
 </style>
 </head>
 <body>
@@ -1773,7 +1982,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <symbol id="notebook" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol>
 </svg>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="cmk" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="10"><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><linearGradient id="cgp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fd"/><stop offset="1" stop-color="#dce8fb"/></linearGradient><symbol id="cmk" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="10"><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></symbol></svg>
 <header class="s1" id="top" data-live>
 <div class="glow" aria-hidden="true"></div>
 <i class="hdr-sen" aria-hidden="true"></i>
@@ -1808,7 +2017,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <div class="lap" id="lap"><div class="lap-pin">
 <div class="hero col">
 <div class="hero-tooth" aria-hidden="true"></div>
-<h1 class="h1"><span class="ln">Every visit documented.</span> <span class="ln accent">Every decision <span class="hpill" aria-hidden="true"><span class="hv on" data-hv="0"><img class="hf" src="img/dentists/d1.jpg" alt="" width="64" height="64"><span class="hs"><img src="img/portal/person-1.jpg" alt="" width="120" height="150"><span class="hc"><svg class="i" aria-hidden="true"><use href="#check"/></svg>Signed</span></span></span><span class="hv" data-hv="1"><img class="hf" src="img/dentists/d2.jpg" alt="" width="64" height="64"><span class="hs"><img src="img/portal/person-2.jpg" alt="" width="120" height="150"><span class="hc wvc"><i></i><i></i><i></i><i></i><i></i>Note</span></span></span><span class="hv" data-hv="2"><img class="hf" src="img/dentists/d5.jpg" alt="" width="64" height="64"><span class="hs"><img src="img/portal/person-3.jpg" alt="" width="120" height="150"><span class="hc"><svg class="i" aria-hidden="true"><use href="#check"/></svg>Plan</span></span></span><b class="hdot"></b></span> defended.</span></h1>
+<h1 class="h1"><span class="ln">Every visit documented.</span> <span class="ln accent">Every decision <span class="hpill" aria-hidden="true"><span class="hv on" data-hv="0"><img class="hf" src="img/dentists/d1.jpg" alt="" width="64" height="64"><span class="hs"><img src="img/hero/hv-1.jpg" alt="" width="720" height="405" decoding="async"><span class="hc"><svg class="i" aria-hidden="true"><use href="#check"/></svg>Signed</span></span></span><span class="hv" data-hv="1"><img class="hf" src="img/dentists/d2.jpg" alt="" width="64" height="64"><span class="hs"><img src="img/hero/hv-2.jpg" alt="" width="720" height="405" decoding="async"><span class="hc wvc"><i></i><i></i><i></i><i></i><i></i>Note</span></span></span><span class="hv" data-hv="2"><img class="hf" src="img/dentists/d5.jpg" alt="" width="64" height="64"><span class="hs"><img src="img/hero/hv-3.jpg" alt="" width="720" height="405" decoding="async"><span class="hc"><svg class="i" aria-hidden="true"><use href="#check"/></svg>Plan</span></span></span><b class="hdot"></b></span> defended.</span></h1>
 <p class="lead">Cloud-based clinical records for dental practices. Chart in real time or after the visit, get consents signed on screen, and close every visit with a signed note. HIPAA compliant.</p>
 <div class="hero-cta">
 <a class="btn btn-primary xl" href="mailto:info@confidentally.com?subject=Demo%20request">Book a demo<svg class="i i-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -1926,33 +2135,41 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 </section>
 
 
-<section class="sec rcx" id="records" aria-labelledby="s7h" data-rcx>
-<div class="rcx-pin">
-<div class="wrap rcx-top"><p class="rcx-cap" aria-hidden="true"><b>0</b>/7 modules <span></span></p>
-<div class="rcx-head"><h2 class="h2" id="s7h">One record for every visit.</h2><div><p class="lead">Odontogram, exams, consents and treatment plans write to the same patient record, from the first visit to the signed note.</p><a class="rc-link" href="mailto:info@confidentally.com?subject=Demo%20request">Book a demo<svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></div></div></div>
-<div class="wrap rcx-stage"><div class="cg rcx-pan" role="img" aria-label="Seven modules (medical history, odontogram, periodontal exams, clinical narratives, consent forms, treatment plans and scheduling) feed one patient record, which powers the patient portal, documents, signed notes and data backup. Sample data."><div class="cg-in">
-<svg class="rx-beams" viewBox="0 0 41 24" aria-hidden="true"><path pathLength="100" style="--a:0.64" d="M20.5 17.4C20.5 18.9 6.3 18.3 6.3 19.2"/><path pathLength="100" style="--a:0.70" d="M20.5 17.4C20.5 18.9 15.8 18.3 15.8 19.2"/><path pathLength="100" style="--a:0.76" d="M20.5 17.4C20.5 18.9 25.3 18.3 25.3 19.2"/><path pathLength="100" style="--a:0.82" d="M20.5 17.4C20.5 18.9 34.8 18.3 34.8 19.2"/></svg>
-<span class="rx-chip" style="--i:0;--x:1.2;--y:1.6;--tx:12.00;--ty:2.70;--a:0.040"><i><svg class="i" aria-hidden="true"><use href="#user"/></svg></i><span class="tx">Medical history</span></span>
-<span class="rx-chip" style="--i:1;--x:1.2;--y:5.4;--tx:12.00;--ty:0.52;--a:0.125"><i><svg class="i" aria-hidden="true"><use href="#tooth"/></svg></i><span class="tx">Odontogram</span></span>
-<span class="rx-chip" style="--i:2;--x:1.2;--y:9.2;--tx:12.00;--ty:-1.66;--a:0.210"><i><svg class="i" aria-hidden="true"><use href="#pulse"/></svg></i><span class="tx">Periodontal exams</span></span>
-<span class="rx-chip" style="--i:3;--x:1.2;--y:13.0;--tx:12.00;--ty:-3.84;--a:0.295"><i><svg class="i" aria-hidden="true"><use href="#clip"/></svg></i><span class="tx">Clinical narratives</span></span>
-<span class="rx-chip" style="--i:4;--x:29.8;--y:3.5;--tx:-16.60;--ty:7.28;--a:0.380"><i><svg class="i" aria-hidden="true"><use href="#sign"/></svg></i><span class="tx">Consent forms</span></span>
-<span class="rx-chip" style="--i:5;--x:29.8;--y:7.7;--tx:-16.60;--ty:4.70;--a:0.465"><i><svg class="i" aria-hidden="true"><use href="#filecheck"/></svg></i><span class="tx">Treatment plans</span></span>
-<span class="rx-chip" style="--i:6;--x:29.8;--y:11.9;--tx:-16.60;--ty:2.12;--a:0.550"><i><svg class="i" aria-hidden="true"><use href="#cal"/></svg></i><span class="tx">Scheduling</span></span>
-<div class="cgc rx-card"><div class="rx-h"><span class="av">SP</span><span><b>Patient record</b><small>Sample patient &middot; Active</small></span><em class="cnt">0/7</em></div><ul>
-<li class="rx-row" style="--i:0;--y:4.30;--a:0.040"><i><svg class="i" aria-hidden="true"><use href="#user"/></svg></i><b>Medical history</b><small>Reviewed</small><span class="ok"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span></li>
-<li class="rx-row" style="--i:1;--y:5.92;--a:0.125"><i><svg class="i" aria-hidden="true"><use href="#tooth"/></svg></i><b>Odontogram</b><small>Tooth #19, caries</small><span class="ok"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span></li>
-<li class="rx-row" style="--i:2;--y:7.54;--a:0.210"><i><svg class="i" aria-hidden="true"><use href="#pulse"/></svg></i><b>Periodontal exams</b><small>6 sites charted</small><span class="ok"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span></li>
-<li class="rx-row" style="--i:3;--y:9.16;--a:0.295"><i><svg class="i" aria-hidden="true"><use href="#clip"/></svg></i><b>Clinical narratives</b><small>Note drafted</small><span class="ok"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span></li>
-<li class="rx-row" style="--i:4;--y:10.78;--a:0.380"><i><svg class="i" aria-hidden="true"><use href="#sign"/></svg></i><b>Consent forms</b><small>Signed on screen</small><span class="ok"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span></li>
-<li class="rx-row" style="--i:5;--y:12.40;--a:0.465"><i><svg class="i" aria-hidden="true"><use href="#filecheck"/></svg></i><b>Treatment plans</b><small>Implant and crown</small><span class="ok"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span></li>
-<li class="rx-row" style="--i:6;--y:14.02;--a:0.550"><i><svg class="i" aria-hidden="true"><use href="#cal"/></svg></i><b>Scheduling</b><small>Next: Thu 2:00</small><span class="ok"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span></li>
-</ul><div class="rx-foot"><i></i></div></div>
-<div class="cgc rx-out" style="--x:2.1;--a:0.68"><i><svg class="i" aria-hidden="true"><use href="#user"/></svg></i><span><b>Patient portal</b><small>Shared with the patient</small></span></div>
-<div class="cgc rx-out" style="--x:11.6;--a:0.74"><i><svg class="i" aria-hidden="true"><use href="#filecheck"/></svg></i><span><b>Documents</b><small>Consents and notes</small></span></div>
-<div class="cgc rx-out" style="--x:21.1;--a:0.80"><i><svg class="i" aria-hidden="true"><use href="#sign"/></svg></i><span><b>Signed notes</b><small>Date and hash</small></span></div>
-<div class="cgc rx-out" style="--x:30.6;--a:0.86"><i><svg class="i" aria-hidden="true"><use href="#cloud"/></svg></i><span><b>Data backup</b><small>No on-site install</small></span></div>
-</div></div></div>
+<section class="sec rx2" id="records" aria-labelledby="s7h" data-rx2>
+<div class="rx2-pin wrap">
+<div class="head rx2-head"><h2 class="h2" id="s7h">One record for every visit.</h2>
+<div class="rx2-end"><p class="lead">Odontogram, exams, consents and treatment plans write to the same patient record, from the first visit to the signed note.</p>
+<a class="rc-link" href="mailto:info@confidentally.com?subject=Demo%20request">Book a demo<svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
+<div class="cg rx2-pan" role="img" aria-label="Seven modules (medical history, odontogram, periodontal exams, clinical narratives, consent forms, treatment plans and scheduling) write to one patient record, which powers the patient portal, documents, signed notes and data backup. Sample data."><div class="rx2-in">
+<svg class="rx2-tree" viewBox="0 0 48 22" preserveAspectRatio="none" aria-hidden="true"><g class="b"><path pathLength="1" d="M24 16.2V16.7Q24 17.2 23.50 17.2H7.50Q7.00 17.2 7.00 17.7V18.2"/><path pathLength="1" d="M24 16.2V16.7Q24 17.2 23.50 17.2H18.83Q18.33 17.2 18.33 17.7V18.2"/><path pathLength="1" d="M24 16.2V16.7Q24 17.2 24.50 17.2H29.17Q29.67 17.2 29.67 17.7V18.2"/><path pathLength="1" d="M24 16.2V16.7Q24 17.2 24.50 17.2H40.50Q41.00 17.2 41.00 17.7V18.2"/></g><g class="on"><path pathLength="1" d="M24 16.2V16.7Q24 17.2 23.50 17.2H7.50Q7.00 17.2 7.00 17.7V18.2"/><path pathLength="1" d="M24 16.2V16.7Q24 17.2 23.50 17.2H18.83Q18.33 17.2 18.33 17.7V18.2"/><path pathLength="1" d="M24 16.2V16.7Q24 17.2 24.50 17.2H29.17Q29.67 17.2 29.67 17.7V18.2"/><path pathLength="1" d="M24 16.2V16.7Q24 17.2 24.50 17.2H40.50Q41.00 17.2 41.00 17.7V18.2"/></g></svg>
+<span class="rx2-ln l" style="--y:3.6;--x0:13;--a:0.06"><i></i></span>
+<span class="rx2-ln l" style="--y:6.9;--x0:13;--a:0.24"><i></i></span>
+<span class="rx2-ln l" style="--y:10.2;--x0:13;--a:0.42"><i></i></span>
+<span class="rx2-ln l" style="--y:13.499999999999998;--x0:13;--a:0.60"><i></i></span>
+<span class="rx2-ln r" style="--y:5.25;--x0:31;--a:0.15"><i></i></span>
+<span class="rx2-ln r" style="--y:8.55;--x0:31;--a:0.33"><i></i></span>
+<span class="rx2-ln r" style="--y:11.85;--x0:31;--a:0.51"><i></i></span>
+<span class="rx2-chip l" style="--y:3.6;--x:2;--a:0.06"><i><svg class="i" aria-hidden="true"><use href="#user"/></svg></i><span>Medical history</span></span>
+<span class="rx2-chip l" style="--y:6.9;--x:2;--a:0.24"><i><svg class="i" aria-hidden="true"><use href="#tooth"/></svg></i><span>Odontogram</span></span>
+<span class="rx2-chip l" style="--y:10.2;--x:2;--a:0.42"><i><svg class="i" aria-hidden="true"><use href="#pulse"/></svg></i><span>Periodontal exams</span></span>
+<span class="rx2-chip l" style="--y:13.499999999999998;--x:2;--a:0.60"><i><svg class="i" aria-hidden="true"><use href="#clip"/></svg></i><span>Clinical narratives</span></span>
+<span class="rx2-chip r" style="--y:5.25;--x:35;--a:0.15"><i><svg class="i" aria-hidden="true"><use href="#sign"/></svg></i><span>Consent forms</span></span>
+<span class="rx2-chip r" style="--y:8.55;--x:35;--a:0.33"><i><svg class="i" aria-hidden="true"><use href="#filecheck"/></svg></i><span>Treatment plans</span></span>
+<span class="rx2-chip r" style="--y:11.85;--x:35;--a:0.51"><i><svg class="i" aria-hidden="true"><use href="#cal"/></svg></i><span>Scheduling</span></span>
+<div class="rx2-card"><div class="rx2-h"><span class="av">SP</span><span><b>Patient record</b><small>Sample patient</small></span><em class="cnt"><b>0</b>/7</em></div><ul>
+<li style="--a:0.06"><i><svg class="i" aria-hidden="true"><use href="#user"/></svg></i><b>Medical history</b><small>Reviewed</small><span class="ok"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span></li>
+<li style="--a:0.24"><i><svg class="i" aria-hidden="true"><use href="#tooth"/></svg></i><b>Odontogram</b><small>Tooth #19, caries</small><span class="ok"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span></li>
+<li style="--a:0.42"><i><svg class="i" aria-hidden="true"><use href="#pulse"/></svg></i><b>Periodontal exams</b><small>6 sites charted</small><span class="ok"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span></li>
+<li style="--a:0.60"><i><svg class="i" aria-hidden="true"><use href="#clip"/></svg></i><b>Clinical narratives</b><small>Note drafted</small><span class="ok"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span></li>
+<li style="--a:0.15"><i><svg class="i" aria-hidden="true"><use href="#sign"/></svg></i><b>Consent forms</b><small>Signed on screen</small><span class="ok"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span></li>
+<li style="--a:0.33"><i><svg class="i" aria-hidden="true"><use href="#filecheck"/></svg></i><b>Treatment plans</b><small>Implant and crown</small><span class="ok"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span></li>
+<li style="--a:0.51"><i><svg class="i" aria-hidden="true"><use href="#cal"/></svg></i><b>Scheduling</b><small>Next: Thu 2:00</small><span class="ok"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span></li>
+</ul></div>
+<div class="rx2-out" style="--x:2.000;--a:0.74"><i><svg class="i" aria-hidden="true"><use href="#user"/></svg></i><span><b>Patient portal</b><small>Shared with the patient</small></span></div>
+<div class="rx2-out" style="--x:13.333;--a:0.78"><i><svg class="i" aria-hidden="true"><use href="#filecheck"/></svg></i><span><b>Documents</b><small>Consents and notes</small></span></div>
+<div class="rx2-out" style="--x:24.666;--a:0.82"><i><svg class="i" aria-hidden="true"><use href="#sign"/></svg></i><span><b>Signed notes</b><small>Date and hash</small></span></div>
+<div class="rx2-out" style="--x:35.999;--a:0.86"><i><svg class="i" aria-hidden="true"><use href="#cloud"/></svg></i><span><b>Data backup</b><small>No on-site install</small></span></div>
+</div></div>
 </div>
 </section>
 
@@ -2022,26 +2239,22 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <h2 class="h2" id="s5h">Real time, or after the visit.</h2>
 <p class="lead">Chart in the chair as the visit happens, or finish the record at the end of the day. Every part of Clinical Mode is designed to keep your attention on the patient, not the paperwork.</p>
 </div>
-<div class="rtb"><div class="rt4" data-rt><article class="rtc on" data-i="0" tabindex="0" aria-expanded="true">
-<div class="rtc-h"><h3>Built for the chair</h3><p class="d">A full-screen workspace on desktop or iPad, with only the patient in the chair in view.</p><ul class="bl"><li><i class="bi b0"><svg class="i" aria-hidden="true"><use href="#monitor"/></svg></i>Desktop and iPad</li><li><i class="bi b1"><svg class="i" aria-hidden="true"><use href="#user"/></svg></i>Only the patient in view</li><li><i class="bi b2"><svg class="i" aria-hidden="true"><use href="#pulse"/></svg></i>From vitals to radiographs</li></ul></div>
-<div class="rtc-x"><svg class="rtc-c" aria-hidden="true"><use href="#cmk"/></svg>
-<div class="rtp"><img src="img/rt/rt-1.jpg" width="960" height="720" alt="" loading="lazy" decoding="async"><div class="cgc rtchip"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span><b>Operatory 1</b><small>Busy</small></span></div></div></div>
-<span class="rtc-bar"><i></i></span>
-</article><article class="rtc" data-i="1" tabindex="0" aria-expanded="false">
-<div class="rtc-h"><h3>Findings in one panel</h3><p class="d">Every finding from every exam, marked Active, In treatment or Discarded.</p><ul class="bl"><li><i class="bi b0"><svg class="i" aria-hidden="true"><use href="#check"/></svg></i>Active</li><li><i class="bi b1"><svg class="i" aria-hidden="true"><use href="#pulse"/></svg></i>In treatment</li><li><i class="bi b2"><svg class="i" aria-hidden="true"><use href="#clip"/></svg></i>Discarded</li></ul></div>
-<div class="rtc-x"><svg class="rtc-c" aria-hidden="true"><use href="#cmk"/></svg>
-<div class="rtp"><img src="img/rt/rt-2.jpg" width="960" height="720" alt="" loading="lazy" decoding="async"><div class="cgc rtchip"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span><b>Tooth #19</b><small>Caries, Active</small></span></div></div></div>
-<span class="rtc-bar"><i></i></span>
-</article><article class="rtc" data-i="2" tabindex="0" aria-expanded="false">
-<div class="rtc-h"><h3>Tap a tooth, any tooth</h3><p class="d">32 teeth in Universal numbering. Tap one, or select several and chart them together.</p><ul class="bl"><li><i class="bi b0"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg></i>32 teeth, Universal numbering</li><li><i class="bi b1"><svg class="i" aria-hidden="true"><use href="#plus"/></svg></i>Select several at once</li><li><i class="bi b2"><svg class="i" aria-hidden="true"><use href="#check"/></svg></i>Chart them together</li></ul></div>
-<div class="rtc-x"><svg class="rtc-c" aria-hidden="true"><use href="#cmk"/></svg>
-<div class="rtp"><img src="img/rt/rt-3.jpg" width="960" height="720" alt="" loading="lazy" decoding="async"><div class="cgc rtchip"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span><b>Teeth 18, 19, 20</b><small>3 selected</small></span></div></div></div>
-<span class="rtc-bar"><i></i></span>
-</article><article class="rtc" data-i="3" tabindex="0" aria-expanded="false">
-<div class="rtc-h"><h3>Real time, or after</h3><p class="d">Chart as the visit happens, or finish the record at the end of the day.</p><ul class="bl"><li><i class="bi b0"><svg class="i" aria-hidden="true"><use href="#pulse"/></svg></i>Chart in the chair</li><li><i class="bi b1"><svg class="i" aria-hidden="true"><use href="#cal"/></svg></i>Finish at the end of the day</li><li><i class="bi b2"><svg class="i" aria-hidden="true"><use href="#sign"/></svg></i>The same signed record</li></ul></div>
-<div class="rtc-x"><svg class="rtc-c" aria-hidden="true"><use href="#cmk"/></svg>
-<div class="rtp"><img src="img/rt/rt-4.jpg" width="960" height="720" alt="" loading="lazy" decoding="async"><div class="cgc rtchip"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span><b>Note saved</b><small>To the patient record</small></span></div></div></div>
-<span class="rtc-bar"><i></i></span>
+<div class="czp"><div class="cz" data-cz><article class="czc on" data-i="0" tabindex="0" role="button" aria-expanded="true">
+<div class="czt"><h3>Built for the chair</h3><p>A full-screen workspace with only the patient in the chair.</p><ul class="czb"><li><i class="ci c0"><svg class="i" aria-hidden="true"><use href="#monitor"/></svg></i>Desktop and iPad</li><li><i class="ci c1"><svg class="i" aria-hidden="true"><use href="#pulse"/></svg></i>From vitals to radiographs</li><li><i class="ci c2"><svg class="i" aria-hidden="true"><use href="#user"/></svg></i>Only the patient in view</li></ul></div>
+<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><div class="mk m1"><div class="mk-b"><b>Clinical Mode</b><em>Sample patient</em></div><div class="mk-tabs"><span>Vitals</span><span>Odontogram</span><span>Radiographs</span><i></i></div><div class="mk-row"><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>17</small></span><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>18</small></span><span class="tt on"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>19</small></span><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>20</small></span><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>21</small></span><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>22</small></span></div></div></div>
+<span class="czbar" aria-hidden="true"><i></i></span>
+</article><article class="czc" data-i="1" tabindex="0" role="button" aria-expanded="false">
+<div class="czt"><h3>Findings in one panel</h3><p>Every finding from every exam, in one list.</p><ul class="czb"><li><i class="ci c0"><svg class="i" aria-hidden="true"><use href="#clip"/></svg></i>Findings from every exam</li><li><i class="ci c1"><svg class="i" aria-hidden="true"><use href="#check"/></svg></i>Active, In treatment or Discarded</li><li><i class="ci c2"><svg class="i" aria-hidden="true"><use href="#lines"/></svg></i>One list for the whole visit</li></ul></div>
+<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><div class="mk m2"><div class="mk-b"><b>Findings</b><em>3</em></div><div class="fr" style="--i:0"><b>#19</b><span>Caries</span><em class="st a">Active</em></div><div class="fr sw" style="--i:1"><b>#30</b><span>Fracture</span><em class="st a x1">Active</em><em class="st t x2">In treatment</em></div><div class="fr" style="--i:2"><b>#3</b><span>Sealant</span><em class="st d">Discarded</em></div></div></div>
+<span class="czbar" aria-hidden="true"><i></i></span>
+</article><article class="czc" data-i="2" tabindex="0" role="button" aria-expanded="false">
+<div class="czt"><h3>Tap a tooth, any tooth</h3><p>Chart one tooth, or select several at once.</p><ul class="czb"><li><i class="ci c0"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg></i>32 teeth, Universal numbering</li><li><i class="ci c1"><svg class="i" aria-hidden="true"><use href="#plus"/></svg></i>Select several at once</li><li><i class="ci c2"><svg class="i" aria-hidden="true"><use href="#pen"/></svg></i>Chart them together</li></ul></div>
+<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><div class="mk m3"><div class="mk-b"><b>Odontogram</b><em class="sel">3 selected</em></div><div class="mk-row"><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>16</small></span><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>17</small></span><span class="tt pk" style="--i:0"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>18</small></span><span class="tt pk" style="--i:1"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>19</small></span><span class="tt pk" style="--i:2"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>20</small></span><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>21</small></span><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>22</small></span></div><span class="mk-btn">Chart together</span></div></div>
+<span class="czbar" aria-hidden="true"><i></i></span>
+</article><article class="czc" data-i="3" tabindex="0" role="button" aria-expanded="false">
+<div class="czt"><h3>Real time, or after</h3><p>Chart in the chair or finish at the end of the day.</p><ul class="czb"><li><i class="ci c0"><svg class="i" aria-hidden="true"><use href="#clock"/></svg></i>Chart during the visit</li><li><i class="ci c1"><svg class="i" aria-hidden="true"><use href="#cal"/></svg></i>Finish after the visit</li><li><i class="ci c2"><svg class="i" aria-hidden="true"><use href="#sign"/></svg></i>The same signed record</li></ul></div>
+<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><div class="mk m4"><div class="seg2"><span>In the chair</span><span>After the visit</span><i></i></div><div class="nt"><span class="l"></span><span class="l s"></span><span class="l m"></span></div><div class="okr"><span class="pl"><svg class="i" aria-hidden="true"><use href="#check"/></svg>Note signed</span><small>Same record</small></div></div></div>
+<span class="czbar" aria-hidden="true"><i></i></span>
 </article></div></div>
 </div>
 </section>
@@ -2736,7 +2949,7 @@ document.querySelectorAll('[data-bars]').forEach((el, k) => {
 const lap = document.getElementById('lap'), pin = lap?.firstElementChild, dash = document.getElementById('hdash');
 if (lap && dash) {
   let p = 0, ps = -1, raf = 0;
-  const draw = (v) => { const r = 1 - (1 - sm(0, .5, v)) ** 3; pin.style.setProperty('--r', r.toFixed(4)); dash.style.setProperty('--r', r.toFixed(4)); dash.style.setProperty('--l', sm(.45, .95, v).toFixed(4)); };
+  const draw = (v) => { const r = 1 - (1 - sm(0, .5, v)) ** 3; pin.style.setProperty('--r', r.toFixed(4)); dash.style.setProperty('--r', r.toFixed(4)); dash.style.setProperty('--l', sm(.12, .42, v).toFixed(4)); };
   const step = () => { raf = 0; const n = ps < 0 || mq.matches ? p : ps + (p - ps) * .16; if (Math.abs(n - p) < .0005) ps = p; else { ps = n; raf = requestAnimationFrame(step); } draw(ps); };
   const tick = () => { p = mq.matches ? 1 : Math.min(1, Math.max(0, -lap.getBoundingClientRect().top / (lap.offsetHeight - innerHeight))); if (!raf) raf = requestAnimationFrame(step); };
   addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); mq.addEventListener('change', tick); tick();
@@ -2857,8 +3070,8 @@ document.querySelectorAll('.hpill').forEach((pill) => {
   let cur = 0, timer = 0;
   const put = (k) => {
     cur = k; cells.forEach((c, i) => c.classList.toggle('on', i === k));
-    let x = .1; cells.forEach((c, i) => { x += (i === k ? 1.66 : .66) + (i < cells.length - 1 ? .06 : 0); if (i === k) x = x; });
-    let edge = .1; for (let i = 0; i <= k; i++) edge += (i === k ? 1.66 : .66) + (i ? .06 : 0);
+    let x = .1; cells.forEach((c, i) => { x += (i === k ? 2.06 : .66) + (i < cells.length - 1 ? .06 : 0); if (i === k) x = x; });
+    let edge = .1; for (let i = 0; i <= k; i++) edge += (i === k ? 2.06 : .66) + (i ? .06 : 0);
     dot.style.setProperty('--dx', (edge - .12).toFixed(2));
   };
   put(0);
@@ -2913,6 +3126,50 @@ document.querySelectorAll('[data-dkp]').forEach((dk) => {
   items.forEach((b, i) => { b.addEventListener('click', () => go(i)); b.querySelector('.dk-bar i').addEventListener('animationend', () => b.classList.contains('on') && go(cur + 1)); });
   dk.classList.add('pz');
   new IntersectionObserver(([e]) => dk.classList.toggle('pz', !e.isIntersecting), { threshold: .35 }).observe(dk);
+});
+})();
+
+// r21 · acordeón Calendly + One record
+(() => {
+const mq = matchMedia('(prefers-reduced-motion: reduce)');
+const cl = (v) => Math.min(1, Math.max(0, v));
+const sm = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+document.querySelectorAll('[data-cz]').forEach((cz) => {
+  const cards = [...cz.querySelectorAll('.czc')];
+  let cur = 0;
+  const go = (i) => {
+    cur = (i + cards.length) % cards.length;
+    cards.forEach((c, k) => { c.classList.toggle('on', k === cur); c.setAttribute('aria-expanded', k === cur ? 'true' : 'false'); });
+  };
+  cards.forEach((c, i) => {
+    c.addEventListener('click', () => { if (i !== cur) go(i); });
+    c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(i); } });
+    c.querySelector('.czbar i').addEventListener('animationend', () => { if (c.classList.contains('on') && !mq.matches) go(cur + 1); });
+  });
+  cz.classList.add('pz');
+  new IntersectionObserver(([e]) => cz.classList.toggle('pz', !e.isIntersecting), { threshold: .3 }).observe(cz);
+});
+
+document.querySelectorAll('[data-rx2]').forEach((sec) => {
+  const cnt = sec.querySelector('.cnt b'), rows = [...sec.querySelectorAll('.rx2-card li')].map((li) => +li.style.getPropertyValue('--a'));
+  let p = 0, ps = -1, raf = 0, last = -1;
+  const still = () => innerWidth < 768 || mq.matches;
+  const draw = (v) => {
+    sec.style.setProperty('--s', v.toFixed(4));
+    sec.style.setProperty('--hd', sm(.88, .96, v).toFixed(3));
+    sec.classList.toggle('done', v >= .95);
+    const m = rows.filter((a) => v >= a + .055).length;
+    if (m !== last) { last = m; cnt.textContent = m; }
+  };
+  const step = () => { raf = 0; const x = ps < 0 ? p : ps + (p - ps) * .16; if (Math.abs(x - p) < .0004) ps = p; else { ps = x; raf = requestAnimationFrame(step); } draw(ps); };
+  const tick = () => {
+    if (still()) { ps = p = 1; draw(1); return; }
+    const r = sec.getBoundingClientRect();
+    p = cl(-r.top / (sec.offsetHeight - innerHeight) * 1.03);
+    if (!raf) raf = requestAnimationFrame(step);
+  };
+  addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); mq.addEventListener('change', tick); tick();
 });
 })();
 </script>
