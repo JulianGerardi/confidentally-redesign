@@ -13,7 +13,7 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lines/LineMaterial.js" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lines/LineGeometry.js" crossorigin>
 <!-- default intro: intro/variants/mouth/; ?intro=<key> loads another variant, ?intro=current the previous intro/ (gallery: intro-variants.html) -->
-<script>{const k=new URLSearchParams(location.search).get('intro'),v=k=='current'?'':['medilens','dentalo','oravieo','smilix','vista','mouth'].includes(k)?k:'logo',d=v?`intro/variants/${v}/`:'intro/';document.documentElement.dataset.introKey=v||'current';window.__introDir=d;document.write(`<link rel="modulepreload" href="${d}intro.js">${v=='logo'?'<link rel="preload" href="intro/logo-white.png" as="image">':`<link rel="preload" href="${v=='smilix'?d+'tooth':'intro/molar'}.bin" as="fetch" crossorigin>`}<link rel="preload" href="intro/logo-${v=='oravieo'?'white':'full'}.png" as="image"><link rel="stylesheet" href="${d}intro.css">`)}</script>
+<script>{const k=new URLSearchParams(location.search).get('intro'),v=k=='current'?'':['medilens','dentalo','oravieo','smilix','vista','mouth','logo','ia','ib','ic'].includes(k)?k:'ib',d=v?`intro/variants/${v}/`:'intro/';document.documentElement.dataset.introKey=v||'current';window.__introDir=d;document.write(`<link rel="modulepreload" href="${d}intro.js">${['logo','ia','ib','ic'].includes(v)?'<link rel="preload" href="intro/logo-white.png" as="image">':`<link rel="preload" href="${v=='smilix'?d+'tooth':'intro/molar'}.bin" as="fetch" crossorigin>`}<link rel="preload" href="intro/logo-${v=='oravieo'?'white':'full'}.png" as="image"><link rel="stylesheet" href="${d}intro.css">`)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -2104,6 +2104,26 @@ html.has-cur :is(p,h1,h2,h3,li):not(:is(a,button,label,summary,[role=button],[da
 .an2-pan{height:auto!important;aspect-ratio:auto!important;padding:14px}
 .an2-win{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;min-height:540px}
 }
+
+/* r24b · capturas a tamaño legible en escritorio (medida Calendly: pieza de UI a 1:1, texto ≥13 px) */
+@media (min-width:1024px){
+.tp-pan .cg-in{font-size:calc(100cqw / 34)}
+.b9 .vis{height:300px!important}
+.b9 .vis>.srch{scale:1.3;transform-origin:50% 0}.b9 .vis>.lang,.b9 .vis>.tiles{scale:1.32;transform-origin:50% 30%}
+.b9 .vis>.fd,.b9 .vis>.tdone{scale:1.32;transform-origin:12% 30%}
+.b9 .vis>.stack{scale:1.32;transform-origin:50% 20%}
+.b9 .vis>.pill{scale:1.25}
+.cz{height:560px}
+.czc.on{flex-grow:2.7}
+.mk.shot{left:32px;height:auto;top:20px;bottom:-1px}
+.mk.shot img{width:auto!important;height:auto!important;max-width:none;object-fit:none;animation:none!important}
+.mk.s1 img,.mk.s3 img,.mk.s4 img{width:550px!important}
+.mk.s2 img{width:280px!important}
+.mk.s2{right:auto;left:50%;translate:-50% 0;width:280px}
+.pp-stage{height:700px}
+.mph{--w:330px;left:12%;top:calc(50% + 90px)}
+}
+@media (min-width:1024px) and (max-width:1279px){.mph{--w:300px;left:5%}}
 </style>
 </head>
 <body>

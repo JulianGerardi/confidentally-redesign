@@ -1,0 +1,14 @@
+/* intro "ib": the C draws, the name snaps in, then the C's core opens as an iris onto the hero. */
+@property --ib-r{syntax:'<length>';inherits:false;initial-value:-8px}
+@property --ib-x{syntax:'<length>';inherits:false;initial-value:50vw}
+@property --ib-y{syntax:'<length>';inherits:false;initial-value:50vh}
+.js[data-intro-key=ib] #intro-root{position:fixed;inset:0;z-index:90;height:auto;margin:0;pointer-events:none}
+.js[data-intro-key=ib] #intro-root:empty{background:#0b1430}
+.ib{position:fixed;inset:0;z-index:90;overflow:hidden;pointer-events:auto;cursor:pointer;contain:strict}
+.ib-f{position:absolute;inset:0;background:radial-gradient(circle at var(--ib-x) var(--ib-y),transparent calc(var(--ib-r) - 1.5px),rgb(140 200 255/.9) var(--ib-r),#2f74f5 calc(var(--ib-r) + 2px),#11265a calc(var(--ib-r) + 10px + var(--ib-r) * .06),#0b1430 calc(var(--ib-r) * 1.3 + 55vmax))}
+.ib-mk{position:absolute;left:calc(50% - var(--M) / 2);top:calc(50% - var(--M) / 2);width:var(--M);height:var(--M);will-change:transform}
+.ib-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform,opacity}
+.ib-arc circle{fill:none;stroke-width:9.4;stroke-dasharray:0 1;opacity:0}
+.ib-w{position:absolute;left:var(--lx);top:calc(var(--ly) + 42 * var(--u));width:calc(632 * var(--u));height:calc(34 * var(--u));overflow:hidden}
+.ib-w svg{display:block;width:100%;height:100%}
+.ib-w path{fill:#fff;fill-rule:evenodd;transform-box:fill-box;transform:translateY(115%)}
