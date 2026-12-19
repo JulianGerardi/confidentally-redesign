@@ -13,7 +13,7 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lines/LineMaterial.js" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lines/LineGeometry.js" crossorigin>
 <!-- default intro: intro/variants/mouth/; ?intro=<key> loads another variant, ?intro=current the previous intro/ (gallery: intro-variants.html) -->
-<script>{const k=new URLSearchParams(location.search).get('intro'),v=k=='current'?'':['medilens','dentalo','oravieo','smilix','vista'].includes(k)?k:'mouth',d=v?`intro/variants/${v}/`:'intro/';document.documentElement.dataset.introKey=v||'current';window.__introDir=d;document.write(`<link rel="modulepreload" href="${d}intro.js"><link rel="preload" href="${v=='smilix'?d+'tooth':'intro/molar'}.bin" as="fetch" crossorigin><link rel="preload" href="intro/logo-${v=='oravieo'?'white':'full'}.png" as="image"><link rel="stylesheet" href="${d}intro.css">`)}</script>
+<script>{const k=new URLSearchParams(location.search).get('intro'),v=k=='current'?'':['medilens','dentalo','oravieo','smilix','vista','mouth'].includes(k)?k:'logo',d=v?`intro/variants/${v}/`:'intro/';document.documentElement.dataset.introKey=v||'current';window.__introDir=d;document.write(`<link rel="modulepreload" href="${d}intro.js">${v=='logo'?'<link rel="preload" href="intro/logo-white.png" as="image">':`<link rel="preload" href="${v=='smilix'?d+'tooth':'intro/molar'}.bin" as="fetch" crossorigin>`}<link rel="preload" href="intro/logo-${v=='oravieo'?'white':'full'}.png" as="image"><link rel="stylesheet" href="${d}intro.css">`)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -1941,87 +1941,169 @@ html.has-cur :is(p,h1,h2,h3,li):not(:is(a,button,label,summary,[role=button],[da
 .czv::before{background:radial-gradient(55% 45% at 12% 100%,rgb(126 224 214/.85),transparent 72%),radial-gradient(50% 45% at 92% 92%,rgb(185 167 245/.8),transparent 72%),radial-gradient(70% 60% at 60% 100%,#5b95ec,transparent 75%),linear-gradient(180deg,rgb(255 255 255/0) 0%,#e4eefd 28%,#a7c8f6 64%,#86b2f1 100%)}
 .czc.on .czg{opacity:.6}
 
-/* Portal en el teléfono */
-.pp-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
-.pp .head{margin:0}
-.pp-steps{margin-top:36px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+/* Portal en el teléfono: marco moderno con capturas reales del portal (demo) */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.pp-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:64px;align-items:start}
+.pp-head{grid-column:1;margin:0}
+.pp-steps{grid-column:1;margin:36px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.pp-stage{grid-column:2;grid-row:1/3;align-self:center}
 .pp-st{position:relative;display:flex;gap:16px;width:100%;padding:20px 0 22px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;text-align:left;color:var(--ink-muted);cursor:pointer;transition:color .25s ease}
 .pp-st .n{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--blue);opacity:.5;padding-top:3px;transition:opacity .25s ease}
-.pp-st .tx{display:flex;flex-direction:column;gap:0}
+.pp-st .tx{display:flex;flex-direction:column}
 .pp-st b{font-size:19px;font-weight:500;letter-spacing:-.01em;color:inherit}
-.pp-st .tx>span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.23,1,.32,1)}
-.pp-st .tx>span{font-size:15px;line-height:1.55;color:var(--ink-muted);overflow:hidden}
+.pp-st .tx>span{display:grid;grid-template-rows:0fr;overflow:hidden;font-size:15px;line-height:1.55;color:var(--ink-muted);transition:grid-template-rows .45s cubic-bezier(.23,1,.32,1),padding .45s cubic-bezier(.23,1,.32,1)}
 .pp-st.on{color:var(--ink)}.pp-st.on .n{opacity:1}
 .pp-st.on .tx>span{grid-template-rows:1fr;padding-top:6px}
 @media (hover:hover) and (pointer:fine){.pp-st:not(.on):hover{color:var(--ink-soft)}}
 .pp-st .bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden}
 .pp-st .bar i{display:block;height:100%;background:var(--blue);transform:scaleX(0);transform-origin:0 50%}
-.pp-st.on .bar i{animation:tpBar 6.5s linear forwards}
+.pp-st.on .bar i{animation:tpBar 7.2s linear forwards}
 .pp.pz .pp-st .bar i{animation-play-state:paused}
-.pp-stage{height:600px;border-radius:32px}
+.pp-stage{position:relative;height:640px;border-radius:28px;overflow:hidden;background:radial-gradient(55% 60% at 30% 40%,#fff 0,rgb(255 255 255/0) 70%),radial-gradient(60% 60% at 100% 100%,rgb(55 169 225/.14),transparent 70%),linear-gradient(180deg,#f2f7fe,#e6f0fc);box-shadow:inset 0 0 0 1px rgb(29 86 188/.08)}
 .pp-in{position:absolute;inset:0}
-.pp-phone{position:absolute;left:12%;top:50%;width:270px;height:550px;margin-top:-275px;padding:10px;border-radius:46px;background:#0f1a33;box-shadow:0 0 0 2px #2a3a5c inset,0 0 0 8px rgb(255 255 255/.18),0 40px 70px -30px rgb(10 25 70/.6)}
-.pp-scr{position:relative;height:100%;border-radius:36px;overflow:hidden;background:#f5f8fd}
-.pp-bar{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 26px 0 30px;font-size:13px}
-.pp-bar b{font-weight:600}
-.pp-bar i{width:78px;height:22px;margin-right:56px;border-radius:12px;background:#0f1a33}
-.pp-push{position:absolute;z-index:3;left:8px;right:8px;top:8px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:rgb(255 255 255/.92);backdrop-filter:blur(12px);box-shadow:0 10px 24px -8px rgb(16 40 110/.35);font-size:11.5px;line-height:1.3;transform:translateY(-140%);transition:transform .4s cubic-bezier(.23,1,.32,1)}
-.pp-push b{display:block;font-size:12px}.pp-push small{color:var(--ink-muted)}
-.pp-push em{margin-left:auto;align-self:flex-start;font-style:normal;font-size:10.5px;color:var(--ink-muted)}
-.pp-push .lg{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#1e58be,#37a9e1)}
-.pp-push .lg svg{width:20px;height:20px}.pp-push .lg g{fill:none;stroke:#fff;stroke-width:12}
-.pp-in.p-push .pp-push{transform:none}
-.pp-hi{padding:6px 20px 12px}
-.pp-hi small{display:block;font-size:11px;color:var(--ink-muted)}.pp-hi b{font-size:20px;font-weight:600;letter-spacing:-.02em}
-.pp-track{display:flex;transition:transform .6s cubic-bezier(.77,0,.175,1)}
-.pp-in[data-s="1"] .pp-track{transform:translateX(-100%)}.pp-in[data-s="2"] .pp-track{transform:translateX(-200%)}
-.pp-sc{flex:0 0 100%;padding:0 14px}
-.pc{padding:14px;border-radius:18px;background:#fff;box-shadow:0 1px 2px rgb(16 40 110/.06),0 8px 22px -12px rgb(16 40 110/.25);font-size:12px}
-.pc .ic{display:grid;place-items:center;width:30px;height:30px;margin-bottom:10px;border-radius:9px;background:#eaf1fe;color:var(--blue)}
-.pc .ic .i{width:16px;height:16px}
-.pc b{display:block;font-size:15px;font-weight:600}.pc>small{display:block;margin-top:2px;color:var(--ink-muted)}
-.pb{display:flex;gap:8px;margin-top:14px}
-.btn{position:relative;display:grid;place-items:center;flex:1;height:36px;border-radius:10px;font-weight:600;font-size:12.5px;overflow:hidden;transition:background-color .25s ease,color .25s ease}
-.btn.ok{background:var(--blue);color:#fff}.btn.gh{background:#eef2f9;color:var(--ink-soft)}
-.btn em{grid-area:1/1;display:flex;align-items:center;gap:5px;font-style:normal;transition:opacity .2s ease,transform .3s cubic-bezier(.23,1,.32,1)}
-.btn .b{opacity:0;transform:translateY(8px)}.btn .b .i{width:13px;height:13px;stroke-width:3}
-.pp-in.p-ok .pp-sc.cur .btn.ok{background:var(--ok)}
-.pp-in.p-ok .pp-sc.cur .btn .a{opacity:0;transform:translateY(-8px)}
-.pp-in.p-ok .pp-sc.cur .btn .b{opacity:1;transform:none}
-.pp-in.p-ok .s0 .btn.gh{opacity:.4}
-.btn.gh{transition:opacity .25s ease}
-.pc .sk{display:block;height:6px;margin-top:10px;border-radius:3px;background:#e8edf6}.pc .sk.s{width:70%;margin-top:6px}
-.sigf{position:relative;height:74px;margin-top:12px;border-radius:10px;background:#f6f8fc;box-shadow:inset 0 0 0 1px var(--line)}
-.sigf small{position:absolute;left:10px;top:7px;font-size:10px;color:var(--ink-muted)}
-.psig{position:absolute;left:12px;right:12px;bottom:6px;width:calc(100% - 24px);height:46px;overflow:visible}
-.psig path{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
-.pp-in.p-sig .psig path{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s cubic-bezier(.45,0,.55,1)}
-.pc .ph{display:flex;justify-content:space-between;align-items:center;height:36px;margin-top:8px;padding:0 10px;border-radius:9px;background:#f6f8fc;font-weight:600;opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .4s cubic-bezier(.23,1,.32,1)}
-.pc .ph small{font-weight:500;color:var(--ink-muted)}
-.pp-in.p-ph .ph{opacity:1;transform:none}.pp-in.p-ph .ph+.ph{transition-delay:.12s}
-.pp-tap{position:absolute;z-index:4;left:var(--tx,50%);top:var(--ty,50%);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgb(29 86 188/.18);box-shadow:0 0 0 2px rgb(29 86 188/.35);opacity:0;transform:scale(.7);pointer-events:none}
+/* teléfono: proporciones del iPhone 16 Pro; 1em = 1 % del ancho */
+.mph{--w:272px;--rh:#a3a5ab;--rm:#4b4d52;--rl:#2a2b2f;position:absolute;left:16%;top:50%;margin:0;box-sizing:border-box;font-size:calc(var(--w) / 100);width:100em;height:209.39em;padding:3.42em;border-radius:17.8em;transform:translateY(-50%);background:linear-gradient(135deg,var(--rh),var(--rm) 18%,var(--rl) 50%,var(--rm) 82%,var(--rh));box-shadow:inset 0 0 0 .14em rgb(255 255 255/.28),inset 0 0 .6em .25em rgb(0 0 0/.45),0 .3em .6em rgb(15 23 42/.08),0 2.5em 5em -1.5em rgb(16 34 84/.25),0 7em 12em -4em rgb(29 86 188/.22)}
+.mph::before,.mph::after{content:"";position:absolute;z-index:-1;width:.8em;border-radius:.4em}
+.mph::before{left:-.62em;top:43.1em;height:52em;background:linear-gradient(90deg,var(--rh),var(--rm)) 0 0/100% 14.6em no-repeat,linear-gradient(90deg,var(--rh),var(--rm)) 0 16.5em/100% 16em no-repeat,linear-gradient(90deg,var(--rh),var(--rm)) 0 36em/100% 16em no-repeat}
+.mph::after{right:-.62em;top:71.1em;height:24.4em;background:linear-gradient(270deg,var(--rh),var(--rm))}
+.mph-scr{--sb:#1d56bc;--ink2:#fff;position:relative;height:100%;overflow:hidden;border-radius:14.4em;background:var(--sb);box-shadow:0 0 0 2.02em #060607,0 0 0 2.16em rgb(255 255 255/.06);transition:background-color .3s ease}
+.mph-scr::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,rgb(255 255 255/.12),rgb(255 255 255/.03) 28%,transparent 42%)}
+.mph-bar{position:absolute;inset:0 0 auto;z-index:1;height:14.4em;display:grid;grid-template-columns:1fr 31em 1fr;align-items:center;justify-items:center;color:var(--ink2);font-family:-apple-system,"SF Pro Text",Inter,system-ui;transition:color .3s ease}
+.mph-bar>span{grid-column:1;font-size:4.1em;font-weight:600;letter-spacing:-.01em}
+.mph-bar>span+span{grid-column:3;display:flex;gap:.3em;align-items:center;font-size:3.1em}
+.mph-bar svg{height:1em;width:auto;fill:currentColor}
+.mph-view{position:absolute;inset:14.4em 0 0;overflow:hidden;background:#fff}
+.mph-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;scale:.985;transition:opacity 120ms linear,scale 0s 120ms}
+.mph-view img.on{opacity:1;scale:1;transition:opacity 260ms linear 100ms,scale 380ms cubic-bezier(.23,1,.32,1) 100ms}
+.mph-island{position:absolute;z-index:4;left:50%;top:6.55em;width:29em;height:8.5em;translate:-50% 0;border-radius:4.25em;background:#000 radial-gradient(circle at 82% 50%,#1b2a4a 0 .9em,#0b0f1a 1.4em,transparent 1.6em)}
+.mph-tap{position:absolute;z-index:2;width:12em;height:12em;margin:-6em 0 0 -6em;border-radius:50%;pointer-events:none;opacity:0;background:rgb(16 34 84/.16);box-shadow:inset 0 0 0 .5em rgb(255 255 255/.9),0 .5em 1.4em rgb(16 34 84/.22)}
+.mph-tap.go{animation:phTap 640ms cubic-bezier(.23,1,.32,1) both}
+@keyframes phTap{0%{opacity:0;scale:.6}18%{opacity:1;scale:1}45%{opacity:1;scale:.86}100%{opacity:0;scale:1.5}}
 .pp-fly{position:absolute;z-index:5;left:0;top:0;display:grid;place-items:center;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--ok);color:#fff;box-shadow:0 0 0 5px rgb(26 128 77/.18);opacity:0;pointer-events:none}
 .pp-fly .i{width:15px;height:15px;stroke-width:3}
-.pp-rec{position:absolute;right:7%;top:50%;width:250px;transform:translateY(-50%);padding:16px;border-radius:18px;font-size:13px}
+.pp-rec{position:absolute;right:6%;top:50%;width:264px;transform:translateY(-50%);padding:16px;border-radius:18px;background:#fff;font-size:13px;box-shadow:0 0 0 1px rgb(15 30 60/.06),0 18px 40px -18px rgb(16 40 110/.28)}
 .pp-rec .rh{padding-bottom:10px;border-bottom:1px solid var(--line-soft)}
 .pp-rec .rh b{display:block;font-weight:600}.pp-rec .rh small{color:var(--ink-muted);font-size:11.5px}
-.rr{display:flex;align-items:center;gap:10px;height:44px;border-bottom:1px solid var(--line-soft)}.rr:last-child{border-bottom:0}
-.rr .ic{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#eaf1fe;color:var(--blue)}.rr .ic .i{width:13px;height:13px}
-.rr .st{margin-left:auto;display:grid;font-style:normal}
+.rr{display:flex;align-items:center;gap:10px;height:46px;border-bottom:1px solid var(--line-soft)}.rr:last-child{border-bottom:0}
+.rr>span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rr .ic{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#eaf1fe;color:var(--blue)}.rr .ic .i{width:13px;height:13px}
+.rr .st{flex:none;margin-left:auto;display:grid;font-style:normal}
 .rr .st i{grid-area:1/1;justify-self:end;font-style:normal;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;transition:opacity .25s ease,transform .35s cubic-bezier(.23,1,.32,1)}
 .rr .p{background:#f1f2f4;color:#6b7280}.rr .d{background:var(--ok-bg);color:var(--ok);opacity:0;transform:scale(.9)}
 .pp-in.rd0 .r0 .p,.pp-in.rd1 .r1 .p,.pp-in.rd2 .r2 .p{opacity:0}
 .pp-in.rd0 .r0 .d,.pp-in.rd1 .r1 .d,.pp-in.rd2 .r2 .d{opacity:1;transform:none}
-@media (max-width:1100px){.pp-grid{grid-template-columns:1fr;gap:40px}.pp-stage{height:620px}}
-@media (max-width:767px){
-.pp-stage{height:auto;padding:28px 0 20px;border-radius:24px}
-.pp-in{position:relative;inset:auto;display:flex;flex-direction:column;align-items:center;gap:18px}
-.pp-phone{position:relative;left:auto;top:auto;margin:0;width:250px;height:510px}
-.pp-rec{position:relative;right:auto;top:auto;transform:none;width:calc(100% - 36px)}
-.pp-fly{display:none}
+@media (max-width:1180px){.pp-rec{width:236px;right:4%}.mph{left:10%;--w:250px}}
+@media (max-width:1023px){
+.pp-grid{grid-template-columns:1fr;grid-template-rows:none}
+.pp-head,.pp-steps,.pp-stage{grid-column:1;grid-row:auto}
+.pp-stage{order:2;margin-top:32px;height:600px}.pp-steps{order:3;margin-top:28px}
+.mph{left:14%}.pp-rec{right:10%}
 }
-@media (prefers-reduced-motion:reduce){.pp-track,.pp-push,.btn em,.pc .ph{transition:opacity .2s ease}.pp-tap,.pp-fly{display:none}.pp-st .bar{display:none}.psig path{stroke-dashoffset:0}.pc .ph{opacity:1;transform:none}}
-.pp-steps{list-style:none;padding:0;margin-left:0}
+@media (max-width:767px){
+.pp-stage{height:auto;margin-top:24px;padding-top:28px;border-radius:24px}
+.pp-in{position:relative;inset:auto;display:flex;justify-content:center;height:min(122vw,480px);overflow:hidden}
+.mph{--w:min(70vw,280px);position:relative;left:auto;top:auto;transform:none;flex:none}
+.pp-rec,.pp-fly{display:none}
+.pp-steps{margin-top:20px}
+.pp-st{padding:16px 0 18px}.pp-st b{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.mph-view img,.mph-view img.on{transition:opacity .2s linear;scale:1}.mph-tap,.pp-fly,.pp-st .bar{display:none}}
+
+/* ===== r24 ===== */
+/* intro con logo: sin hueco del diente */
+[data-intro-key=logo] .hero-tooth{display:none}
+
+/* cards: fondo celeste muy suave en vez del azul saturado; el azul queda en la UI de adentro */
+:root{--cgb:radial-gradient(60% 55% at 100% 100%,rgb(47 116 245/.10),rgb(47 116 245/0) 70%),radial-gradient(55% 50% at 0% 0%,#fff,rgb(255 255 255/0) 70%),linear-gradient(180deg,#f4f8fe,#e8f0fc)}
+.cg::after{box-shadow:inset 0 0 0 1px rgb(29 86 188/.08)}
+.cg-bars i{background:rgb(29 86 188/.09)!important}
+.b9 .vis .win,.b9 .vis .fd img,.b9 .vis .stack{box-shadow:0 0 0 1px rgb(15 30 60/.07),0 16px 36px -14px rgb(16 40 110/.22)}
+.tp-pan,.an2-pan,.rcx-pan{--cgb:radial-gradient(60% 55% at 100% 100%,rgb(47 116 245/.10),rgb(47 116 245/0) 70%),linear-gradient(180deg,#f4f8fe,#e8f0fc)}
+.an2-win,.tp-pan .cgc{box-shadow:0 0 0 1px rgb(15 30 60/.07),0 24px 50px -24px rgb(16 40 110/.25)!important}
+
+/* features: panel claro con texto oscuro (los pasos se leen en azul) */
+@media (min-width:900px) and (min-height:621px){
+#features .sv{background:radial-gradient(45% 55% at 96% 0,#fff,transparent 70%),radial-gradient(60% 70% at 100% 100%,rgb(55 169 225/.16),transparent 72%),linear-gradient(100deg,#f3f7fe 0%,#eaf1fd 55%,#e1ecfb 100%);box-shadow:inset 0 0 0 1px rgb(29 86 188/.08)}
+#features .stxt .h3{color:var(--ink)}
+#features .stxt .lead{color:var(--ink-soft)}
+#features .snav button{color:var(--ink-muted)}
+#features .snav button[aria-current],#features .snav button:hover{color:var(--blue)}
+#features .snav .bar{background:rgb(29 86 188/.14)}
+#features .snav .bar i{background:var(--blue)}
+#features .chips li{background:#fff;color:var(--ink-soft);box-shadow:inset 0 0 0 1px rgb(29 86 188/.12)}
+#features .chips li::before{background:var(--blue)}
+}
+
+/* Clinical Mode: degradé suave y capturas reales de la app */
+.czv::before{background:radial-gradient(55% 45% at 10% 100%,rgb(126 224 214/.32),transparent 72%),radial-gradient(50% 45% at 92% 95%,rgb(185 167 245/.30),transparent 72%),linear-gradient(180deg,rgb(255 255 255/0) 0%,#eef4fd 30%,#dfeafb 100%)!important}
+.czg g{stroke:rgb(29 86 188/.10)!important}
+.mk.shot{left:28px;right:-1px;bottom:-1px;top:auto;padding:0;height:62%;border-radius:14px 0 0 0;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgb(15 30 60/.08),0 0 0 6px rgb(255 255 255/.6),-10px -10px 34px -14px rgb(16 40 110/.22)}
+.mk.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.mk.s2{left:auto;right:28px;width:58%;border-radius:14px 14px 0 0}
+.mk.s2 img{object-position:center top}
+.mk.s4 .vp{position:absolute;left:50%;bottom:16px;width:62%;height:auto;transform:translateX(-50%);border-radius:999px;box-shadow:0 10px 24px -10px rgb(16 40 110/.35)}
+.czc.on .mk.shot img{animation:cmPan 9s cubic-bezier(.45,0,.55,1) .6s both}
+.mk.s2 img,.mk.s4 img{animation-name:cmPanY!important}
+@keyframes cmPan{from{object-position:0 0}to{object-position:30% 0}}
+@keyframes cmPanY{from{object-position:50% 0}to{object-position:50% 40%}}
+@media (prefers-reduced-motion:reduce){.czc.on .mk.shot img{animation:none}}
+
+/* ===== mobile: diseñado para el teléfono ===== */
+@media (max-width:767px){
+:root{--h2:30px;--section:64px}
+.wrap,.col{padding-inline:20px}
+.sec .head,.an2-head,.whead,.head{text-align:left;align-items:flex-start}
+.h2,.sec .h2,.an2-head .h2,.tp-left .h2,.whead .h2{font-size:30px;line-height:1.1;letter-spacing:-.025em;text-align:left;max-width:none}
+.lead,.sec .lead{font-size:16px;line-height:1.55;text-align:left;max-width:none;text-wrap:pretty}
+.ldiv:not(.ft){display:none}
+.nav-menu{width:44px;height:44px;border-radius:12px}
+/* hero */
+.hero{text-align:left;align-items:flex-start}
+.hero .h1{font-size:40px;line-height:1.04;letter-spacing:-.035em}
+.hero .lead{margin-top:16px}
+.hero-cta{flex-direction:column;align-items:stretch;gap:10px;width:100%;margin-top:24px}
+.hero-cta .btn{height:50px;font-size:15px;font-weight:600;border-radius:12px;justify-content:center}
+/* bento: carrusel horizontal con snap */
+.b9grid{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:4px 20px 20px;margin-inline:-20px;scrollbar-width:none}
+.b9grid::-webkit-scrollbar{display:none}
+.brow,.brow.b{display:contents}
+.b9{flex:0 0 84%;max-width:330px;height:auto!important;scroll-snap-align:start;translate:none!important;rotate:none!important;scale:none!important}
+.deal{height:auto!important}
+.deal .b9grid{position:relative!important;top:auto!important;scale:none!important}
+#overview .head.hpin{position:static}
+/* features */
+#features .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}
+#features .chips li{flex:none}
+/* nota clínica: sin pin */
+.an2{height:auto!important;margin-top:0;padding-top:var(--section)}
+.an2-pin{position:relative!important;height:auto!important;padding-top:0!important;gap:20px}
+.an2-steps{align-self:flex-start;margin-left:0}
+/* Clinical Mode */
+.czp{padding:0;background:none;margin-top:28px}
+.cz{gap:12px;height:auto!important}
+.czc{box-shadow:inset 0 0 0 1px var(--line)}
+.czc:not(.on) .czt p,.czc:not(.on) .czb{display:none}
+.czc.on .czv{min-height:260px}
+.mk.shot{left:16px;height:78%}.mk.s2{right:16px;width:70%}
+/* testimonios: deslizar con el dedo */
+.wvp{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;-webkit-mask-image:none!important;mask-image:none!important;scrollbar-width:none}
+.wvp::-webkit-scrollbar{display:none}
+.tlist{transform:none!important;animation:none!important;gap:12px;padding:4px 20px 16px}
+.tcard{scroll-snap-align:start}
+.wctl .wbtn{display:none}
+/* globo */
+.gtab{text-transform:none;letter-spacing:0}
+/* footer */
+.fcta{display:flex;flex-direction:column;align-items:stretch;gap:20px}
+.fbig{font-size:36px;line-height:1.08}
+.fgo{display:none}
+/* arreglos medidos a 390 */
+.step>*{min-width:0;max-width:100%}
+.stxt,.step .lead{width:auto}
+.b9 .vis{height:240px!important;flex:none}
+.an2-pan{height:auto!important;aspect-ratio:auto!important;padding:14px}
+.an2-win{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;min-height:540px}
+}
 </style>
 </head>
 <body>
@@ -2300,19 +2382,19 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 </div>
 <div class="czp"><div class="cz" data-cz><article class="czc on" data-i="0" tabindex="0" role="button" aria-expanded="true">
 <div class="czt"><h3>Built for the chair</h3><p>A full-screen workspace with only the patient in the chair.</p><ul class="czb"><li><i class="ci c0"><svg class="i" aria-hidden="true"><use href="#monitor"/></svg></i>Desktop and iPad</li><li><i class="ci c1"><svg class="i" aria-hidden="true"><use href="#pulse"/></svg></i>From vitals to radiographs</li><li><i class="ci c2"><svg class="i" aria-hidden="true"><use href="#user"/></svg></i>Only the patient in view</li></ul></div>
-<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><div class="mk m1"><div class="mk-b"><b>Clinical Mode</b><em>Sample patient</em></div><div class="mk-tabs"><span>Vitals</span><span>Odontogram</span><span>Radiographs</span><i></i></div><div class="mk-row"><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>17</small></span><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>18</small></span><span class="tt on"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>19</small></span><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>20</small></span><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>21</small></span><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>22</small></span></div></div></div>
+<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s1"><img src="img/cm/cm-1.webp" alt="" loading="lazy" decoding="async"></figure></div>
 <span class="czbar" aria-hidden="true"><i></i></span>
 </article><article class="czc" data-i="1" tabindex="0" role="button" aria-expanded="false">
 <div class="czt"><h3>Findings in one panel</h3><p>Every finding from every exam, in one list.</p><ul class="czb"><li><i class="ci c0"><svg class="i" aria-hidden="true"><use href="#clip"/></svg></i>Findings from every exam</li><li><i class="ci c1"><svg class="i" aria-hidden="true"><use href="#check"/></svg></i>Active, In treatment or Discarded</li><li><i class="ci c2"><svg class="i" aria-hidden="true"><use href="#lines"/></svg></i>One list for the whole visit</li></ul></div>
-<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><div class="mk m2"><div class="mk-b"><b>Findings</b><em>3</em></div><div class="fr" style="--i:0"><b>#19</b><span>Caries</span><em class="st a">Active</em></div><div class="fr sw" style="--i:1"><b>#30</b><span>Fracture</span><em class="st a x1">Active</em><em class="st t x2">In treatment</em></div><div class="fr" style="--i:2"><b>#3</b><span>Sealant</span><em class="st d">Discarded</em></div></div></div>
+<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s2"><img src="img/cm/cm-2.webp" alt="" loading="lazy" decoding="async"></figure></div>
 <span class="czbar" aria-hidden="true"><i></i></span>
 </article><article class="czc" data-i="2" tabindex="0" role="button" aria-expanded="false">
 <div class="czt"><h3>Tap a tooth, any tooth</h3><p>Chart one tooth, or select several at once.</p><ul class="czb"><li><i class="ci c0"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg></i>32 teeth, Universal numbering</li><li><i class="ci c1"><svg class="i" aria-hidden="true"><use href="#plus"/></svg></i>Select several at once</li><li><i class="ci c2"><svg class="i" aria-hidden="true"><use href="#pen"/></svg></i>Chart them together</li></ul></div>
-<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><div class="mk m3"><div class="mk-b"><b>Odontogram</b><em class="sel">3 selected</em></div><div class="mk-row"><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>16</small></span><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>17</small></span><span class="tt pk" style="--i:0"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>18</small></span><span class="tt pk" style="--i:1"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>19</small></span><span class="tt pk" style="--i:2"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>20</small></span><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>21</small></span><span class="tt"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><small>22</small></span></div><span class="mk-btn">Chart together</span></div></div>
+<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s3"><img src="img/cm/cm-3.webp" alt="" loading="lazy" decoding="async"></figure></div>
 <span class="czbar" aria-hidden="true"><i></i></span>
 </article><article class="czc" data-i="3" tabindex="0" role="button" aria-expanded="false">
 <div class="czt"><h3>Real time, or after</h3><p>Chart in the chair or finish at the end of the day.</p><ul class="czb"><li><i class="ci c0"><svg class="i" aria-hidden="true"><use href="#clock"/></svg></i>Chart during the visit</li><li><i class="ci c1"><svg class="i" aria-hidden="true"><use href="#cal"/></svg></i>Finish after the visit</li><li><i class="ci c2"><svg class="i" aria-hidden="true"><use href="#sign"/></svg></i>The same signed record</li></ul></div>
-<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><div class="mk m4"><div class="seg2"><span>In the chair</span><span>After the visit</span><i></i></div><div class="nt"><span class="l"></span><span class="l s"></span><span class="l m"></span></div><div class="okr"><span class="pl"><svg class="i" aria-hidden="true"><use href="#check"/></svg>Note signed</span><small>Same record</small></div></div></div>
+<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s4"><img src="img/cm/cm-4.webp" alt="" loading="lazy" decoding="async"><img class="vp" src="img/cm/cm-voice.webp" alt="" loading="lazy" decoding="async"></figure></div>
 <span class="czbar" aria-hidden="true"><i></i></span>
 </article></div></div>
 </div>
@@ -2368,37 +2450,20 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 
 <section class="sec pp" id="patient-app" aria-labelledby="pph" data-pp>
 <div class="wrap pp-grid">
-<div class="pp-l">
-<div class="head left"><h2 class="h2" id="pph">Your patients, one tap away.</h2>
+<div class="head left pp-head"><h2 class="h2" id="pph">Your patients, one tap away.</h2>
 <p class="lead">The patient portal lives on their phone. Appointments get confirmed, consents get signed and treatment plans get accepted before they walk in, and every answer lands back in the record.</p></div>
 <ol class="pp-steps" role="tablist" aria-label="Patient portal on the phone">
-<li><button type="button" class="pp-st on" role="tab" aria-selected="true" data-i="0"><span class="n">01</span><span class="tx"><b>Confirm the appointment</b><span>A proposed time arrives as a notification. One tap confirms it.</span></span><span class="bar"><i></i></span></button></li>
-<li><button type="button" class="pp-st" role="tab" aria-selected="false" data-i="1"><span class="n">02</span><span class="tx"><b>Sign the consent</b><span>Patients read and sign on their phone, at home.</span></span><span class="bar"><i></i></span></button></li>
-<li><button type="button" class="pp-st" role="tab" aria-selected="false" data-i="2"><span class="n">03</span><span class="tx"><b>Accept the treatment plan</b><span>They review each phase and accept the plan.</span></span><span class="bar"><i></i></span></button></li>
+<li><button type="button" class="pp-st on" role="tab" aria-selected="true" data-i="0"><span class="n">01</span><span class="tx"><b>Confirm the appointment</b><span>A proposed time shows up on their phone. One tap confirms it.</span></span><span class="bar"><i></i></span></button></li>
+<li><button type="button" class="pp-st" role="tab" aria-selected="false" data-i="1"><span class="n">02</span><span class="tx"><b>Sign the consent</b><span>Patients read and sign at home, with the e-sign consent built in.</span></span><span class="bar"><i></i></span></button></li>
+<li><button type="button" class="pp-st" role="tab" aria-selected="false" data-i="2"><span class="n">03</span><span class="tx"><b>Accept the treatment plan</b><span>They compare the options, see their portion and accept one.</span></span><span class="bar"><i></i></span></button></li>
 </ol>
-</div>
-<div class="cg pp-stage" aria-hidden="true"><div class="pp-in" data-s="0">
-<div class="pp-phone"><div class="pp-scr">
-<div class="pp-bar"><b>9:41</b><i></i></div>
-<div class="pp-push"><span class="lg"><svg viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg></span><span><b>Your dental office</b><small>New appointment proposed for Thu 2:00</small></span><em>now</em></div>
-<div class="pp-hi"><small>Patient portal</small><b>Hi, Sample</b></div>
-<div class="pp-track">
-<div class="pp-sc s0"><div class="pc"><span class="ic"><svg class="i" aria-hidden="true"><use href="#cal"/></svg></span><b>Crown fitting</b><small>Thu, 2:00 PM &middot; Proposed by the practice</small>
-<div class="pb"><span class="btn ok"><em class="a">Confirm</em><em class="b"><svg class="i" aria-hidden="true"><use href="#check"/></svg>Confirmed</em></span><span class="btn gh">Cancel</span></div></div></div>
-<div class="pp-sc s1"><div class="pc"><span class="ic"><svg class="i" aria-hidden="true"><use href="#sign"/></svg></span><b>Consent form</b><small>Crown on tooth #19</small>
-<span class="sk"></span><span class="sk s"></span><div class="sigf"><small>Your signature</small><svg class="psig" viewBox="0 0 120 40"><path pathLength="1" d="M4 30c6-14 11-24 18-24 6 0 1 18-4 21-4 2 2-13 11-15 7-1 5 11 10 10s7-13 13-11c5 2 1 11 7 10 5-1 8-9 14-8 5 1 3 8 9 7 7-1 10-4 15-6"/></svg></div>
-<div class="pb"><span class="btn ok w"><em class="a">Sign</em><em class="b"><svg class="i" aria-hidden="true"><use href="#check"/></svg>Signed</em></span></div></div></div>
-<div class="pp-sc s2"><div class="pc"><span class="ic"><svg class="i" aria-hidden="true"><use href="#filecheck"/></svg></span><b>Treatment plan</b><small>Implant and crown on #19</small>
-<div class="ph"><span>Phase 1</span><small>Implant</small></div><div class="ph"><span>Phase 2</span><small>Crown</small></div>
-<div class="pb"><span class="btn ok w"><em class="a">Accept plan</em><em class="b"><svg class="i" aria-hidden="true"><use href="#check"/></svg>Accepted</em></span></div></div></div>
-</div>
-<i class="pp-tap"></i>
-</div></div>
-<span class="pp-fly"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span>
-<div class="cgc pp-rec"><div class="rh"><b>Patient record</b><small>Sample patient</small></div>
-<div class="rr r0"><span class="ic"><svg class="i" aria-hidden="true"><use href="#cal"/></svg></span><span>Appointment</span><em class="st"><i class="p">Proposed</i><i class="d">Confirmed</i></em></div>
-<div class="rr r1"><span class="ic"><svg class="i" aria-hidden="true"><use href="#sign"/></svg></span><span>Consent form</span><em class="st"><i class="p">Sent</i><i class="d">Signed</i></em></div>
-<div class="rr r2"><span class="ic"><svg class="i" aria-hidden="true"><use href="#filecheck"/></svg></span><span>Treatment plan</span><em class="st"><i class="p">Sent</i><i class="d">Accepted</i></em></div>
+<div class="pp-stage"><div class="pp-in" data-s="0">
+<figure class="mph"><div class="mph-scr"><div class="mph-bar" aria-hidden="true"><span>9:41</span><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .8 3.5L2 4.8a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.3 0 2.5.5 3.5 1.3l1.2-1.3A7 7 0 0 0 8 4.2a7 7 0 0 0-4.7 1.8l1.2 1.3c1-.8 2.2-1.3 3.5-1.3Zm0 3.5a1.6 1.6 0 0 0-1.2.5L8 11.4l1.2-1.4A1.6 1.6 0 0 0 8 9.5Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4Z" opacity=".4"/></svg></span></div><div class="mph-view"><img src="img/portal/pa-1a.webp" alt="Patient portal home with two proposed appointments to confirm" data-k="1a" data-sb="#1d56bc" data-ink="#fff" data-tap="72.6% 47.2%" class="on" decoding="async" width="804" height="1624"><img src="img/portal/pa-1b.webp" alt="" data-k="1b" data-sb="#1d56bc" data-ink="#fff" loading="lazy" decoding="async" width="804" height="1624"><img src="img/portal/pa-2a.webp" alt="Signing sheet with the typed signature and the e-sign consent checked" data-k="2a" data-sb="#e5e5e5" data-ink="#0b1220" data-tap="73.1% 95.1%" loading="lazy" decoding="async" width="804" height="1624"><img src="img/portal/pa-2b.webp" alt="" data-k="2b" data-sb="#fff" data-ink="#0b1220" loading="lazy" decoding="async" width="804" height="1624"><img src="img/portal/pa-3a.webp" alt="Implant restoration plan with two options and the Accept button" data-k="3a" data-sb="#fff" data-ink="#0b1220" data-tap="73.9% 96.4%" loading="lazy" decoding="async" width="804" height="1624"><img src="img/portal/pa-3b.webp" alt="" data-k="3b" data-sb="#fff" data-ink="#0b1220" loading="lazy" decoding="async" width="804" height="1624"><i class="mph-tap" aria-hidden="true"></i></div></div><span class="mph-island" aria-hidden="true"></span><figcaption class="sr-only">Real screens of the Confidentally patient portal, demo data.</figcaption></figure>
+<span class="pp-fly" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span>
+<div class="pp-rec" aria-hidden="true"><div class="rh"><b>Patient record</b><small>Liseth Roman &middot; demo</small></div>
+<div class="rr r0"><span class="ic"><svg class="i" aria-hidden="true"><use href="#cal"/></svg></span><span>Implant consultation</span><em class="st"><i class="p">Proposed</i><i class="d">Confirmed</i></em></div>
+<div class="rr r1"><span class="ic"><svg class="i" aria-hidden="true"><use href="#sign"/></svg></span><span>Medical History Update</span><em class="st"><i class="p">Sent</i><i class="d">Signed</i></em></div>
+<div class="rr r2"><span class="ic"><svg class="i" aria-hidden="true"><use href="#filecheck"/></svg></span><span>Implant restoration</span><em class="st"><i class="p">Presented</i><i class="d">Accepted</i></em></div>
 </div>
 </div></div>
 </div>
@@ -3091,7 +3156,11 @@ document.querySelectorAll('[data-an2]').forEach((an) => {
     cur.style.opacity = (sm(.28, .31, v) * (1 - sm(.96, .99, v))).toFixed(2);
   };
   const step = () => { raf = 0; const n = ps < 0 || mq.matches ? p : ps + (p - ps) * .14; if (Math.abs(n - p) < .0004) ps = p; else { ps = n; raf = requestAnimationFrame(step); } draw(ps); };
-  const tick = () => { const r = an.getBoundingClientRect(); p = mq.matches ? 1 : cl(-r.top / (an.offsetHeight - innerHeight) * 1.04 + .01); if (!raf) raf = requestAnimationFrame(step); };
+  // teléfono: sin pin; la nota se escribe sola una vez al entrar en pantalla (r24)
+  const phone = () => innerWidth < 768; let t0 = 0;
+  const play = (t) => { if (!t0) t0 = t; p = cl((t - t0) / 9000); draw(p); if (p < 1) requestAnimationFrame(play); };
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && phone() && !t0 && !mq.matches) requestAnimationFrame(play); }, { threshold: .45 }).observe(win);
+  const tick = () => { if (phone()) { if (mq.matches) draw(1); else if (!t0) draw(0); return; } const r = an.getBoundingClientRect(); p = mq.matches ? 1 : cl(-r.top / (an.offsetHeight - innerHeight) * 1.04 + .01); if (!raf) raf = requestAnimationFrame(step); };
   addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); mq.addEventListener('change', tick); tick();
 });
 
@@ -3233,42 +3302,46 @@ document.querySelectorAll('[data-rx2]').forEach((sec) => {
 });
 })();
 
-// r22 · portal en el teléfono: notificación, toque, confirmación y vuelta al registro
+// r22/r24 · portal en el teléfono: pantalla real → toque en el botón real → resultado → vuelve al registro
 (() => {
 const mq = matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('[data-pp]').forEach((sec) => {
-  const st = [...sec.querySelectorAll('.pp-st')], box = sec.querySelector('.pp-in'), scr = [...box.querySelectorAll('.pp-sc')];
-  const tap = box.querySelector('.pp-tap'), fly = box.querySelector('.pp-fly'), rows = [...box.querySelectorAll('.rr')];
-  const E = 'cubic-bezier(.23,1,.32,1)';
-  let cur = 0, timers = [];
+  const st = [...sec.querySelectorAll('.pp-st')], box = sec.querySelector('.pp-in'), scr = box.querySelector('.mph-scr');
+  const imgs = Object.fromEntries([...box.querySelectorAll('.mph-view img')].map((i) => [i.dataset.k, i]));
+  const tap = box.querySelector('.mph-tap'), fly = box.querySelector('.pp-fly'), rows = [...box.querySelectorAll('.rr')];
+  let cur = 0, timers = [], started = false;
   const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const show = (k) => { const n = imgs[k]; Object.values(imgs).forEach((i) => i.classList.toggle('on', i === n)); scr.style.setProperty('--sb', n.dataset.sb); scr.style.setProperty('--ink2', n.dataset.ink); };
   const rel = (el) => { const a = el.getBoundingClientRect(), b = box.getBoundingClientRect(); return [a.left - b.left + a.width / 2, a.top - b.top + a.height / 2]; };
-  const press = (btn) => {
-    const [x, y] = rel(btn); tap.style.setProperty('--tx', x + 'px'); tap.style.setProperty('--ty', y + 'px');
-    tap.animate([{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'scale(1)', offset: .35 }, { opacity: 0, transform: 'scale(1.25)' }], { duration: 650, easing: E });
-  };
-  const send = (btn, row) => {
-    if (innerWidth < 768) return;
-    const [x0, y0] = rel(btn), [x1, y1] = rel(row.querySelector('.st'));
+  const press = (img) => { const [x, y] = (img.dataset.tap || '50% 50%').split(' '); tap.style.left = x; tap.style.top = y; tap.classList.remove('go'); void tap.offsetWidth; tap.classList.add('go'); };
+  const send = (row) => {
+    if (innerWidth < 768 || mq.matches) return;
+    const [x0, y0] = rel(tap), [x1, y1] = rel(row.querySelector('.st'));
     fly.animate([{ opacity: 0, transform: `translate(${x0}px,${y0}px) scale(.9)` }, { opacity: 1, transform: `translate(${x0}px,${y0}px) scale(1)`, offset: .15 }, { opacity: 1, transform: `translate(${x1}px,${y1}px) scale(1)`, offset: .85 }, { opacity: 0, transform: `translate(${x1}px,${y1}px) scale(.9)` }], { duration: 900, easing: 'cubic-bezier(.77,0,.175,1)' });
   };
   const done = (k) => { for (let i = 0; i < 3; i++) box.classList.toggle('rd' + i, i < k); };
   const go = (i) => {
     timers.forEach(clearTimeout); timers = [];
-    cur = (i + 3) % 3;
+    cur = (i + 3) % 3; const n = cur + 1;
     st.forEach((b, k) => { b.classList.toggle('on', k === cur); b.setAttribute('aria-selected', k === cur ? 'true' : 'false'); });
-    box.dataset.s = cur; scr.forEach((s, k) => s.classList.toggle('cur', k === cur));
-    box.classList.remove('p-push', 'p-ok', 'p-sig', 'p-ph'); done(cur);
-    const btn = scr[cur].querySelector('.btn.ok');
-    if (mq.matches) { box.classList.add('p-ok', 'p-sig', 'p-ph'); done(cur + 1); return; }
-    if (cur === 0) { at(300, () => box.classList.add('p-push')); at(1900, () => box.classList.remove('p-push')); at(2500, () => press(btn)); at(2700, () => box.classList.add('p-ok')); at(3200, () => send(btn, rows[0])); at(4000, () => done(1)); }
-    if (cur === 1) { at(700, () => box.classList.add('p-sig')); at(2500, () => press(btn)); at(2700, () => box.classList.add('p-ok')); at(3200, () => send(btn, rows[1])); at(4000, () => done(2)); }
-    if (cur === 2) { at(600, () => box.classList.add('p-ph')); at(2200, () => press(btn)); at(2400, () => box.classList.add('p-ok')); at(2900, () => send(btn, rows[2])); at(3700, () => done(3)); }
+    box.dataset.s = cur; done(cur); show(n + 'a');
+    if (mq.matches) return;
+    at(2300, () => press(imgs[n + 'a']));
+    at(2520, () => show(n + 'b'));
+    at(2900, () => send(rows[cur]));
+    at(3700, () => done(n));
   };
   st.forEach((b, i) => { b.addEventListener('click', () => go(i)); b.querySelector('.bar i').addEventListener('animationend', () => b.classList.contains('on') && go(cur + 1)); });
-  sec.classList.add('pz'); let started = false;
-  new IntersectionObserver(([e]) => { sec.classList.toggle('pz', !e.isIntersecting); if (e.isIntersecting && !started) { started = true; go(0); } }, { threshold: .4 }).observe(sec);
+  sec.classList.add('pz');
+  new IntersectionObserver(([e]) => { sec.classList.toggle('pz', !e.isIntersecting); if (e.isIntersecting && !started) { started = true; go(0); } }, { threshold: .35 }).observe(sec);
 });
+})();
+
+// r24 · cards con captura real: entran una vez y la captura deriva apenas con el scroll
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2, rootMargin: '0px 0px -10% 0px' });
+document.querySelectorAll('.czc').forEach((c) => reduce ? c.classList.add('in') : io.observe(c));
 })();
 </script>
 </body>

@@ -1,0 +1,16 @@
+/* intro "logo": la C se dibuja, el nombre sube, la pantalla se abre y el logo aterriza en el header. Ver DECISIONES r24. */
+.js[data-intro-key=logo] #intro-root{position:fixed;inset:0;z-index:90;height:auto;margin:0;pointer-events:none}
+.js[data-intro-key=logo] #intro-root:empty{background:#0b1430}
+.lx{position:fixed;inset:0;z-index:90;pointer-events:auto;cursor:pointer}
+.lx-d{position:absolute;left:0;right:0;height:50.2%;background:radial-gradient(52% 46% at 50% 50%,#17306b 0,#0e1c44 46%,#0b1430 100%) 0 0/100% 100vh no-repeat;will-change:transform}
+.lx-d.t{top:0}.lx-d.b{bottom:0;background-position:0 100%}
+.lx-seam{position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:linear-gradient(90deg,transparent,rgb(150 190 255/.9) 30%,#fff 50%,rgb(150 190 255/.9) 70%,transparent);opacity:0;box-shadow:0 0 18px 2px rgb(80 140 255/.45)}
+.lx-logo{position:absolute;left:50%;top:50%;width:min(440px,78vw);aspect-ratio:632/119;font-size:calc(min(440px,78vw) / 632);transform:translate(-50%,-50%);transform-origin:0 0}
+.lx-mk{position:absolute;left:0;top:0;width:120em;height:120em;overflow:hidden}
+.lx-ch{position:absolute;top:0;height:119em;overflow:hidden}
+.lx-ch i{display:block;height:100%;background:url(../../logo-white.png) no-repeat;background-size:632em 119em;transform:translateY(105%)}
+.lx-dark{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.lx-skip{position:absolute;right:24px;bottom:22px;padding:8px 12px;border:0;border-radius:999px;background:rgb(255 255 255/.08);color:rgb(255 255 255/.7);font:500 12px/1 inherit;font-family:inherit;letter-spacing:.02em;cursor:pointer;opacity:0;transition:opacity .3s ease .5s}
+.lx.on .lx-skip{opacity:1}
+.lx.go .lx-skip{opacity:0;transition-delay:0s}
+html.lx-now .hdr{transition:none!important}
