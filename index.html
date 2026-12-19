@@ -154,23 +154,23 @@ html{scroll-padding-top:var(--hdr)}
 .lap-f>img{inset:0;width:100%;height:100%}
 .lap-f>.on{opacity:var(--g,0)}
 .lap-f>img{-webkit-mask:linear-gradient(transparent 38%,#000 48%);mask:linear-gradient(transparent 38%,#000 48%)}
-/* screen light: the lid strip (x 33.5–66.5 %, y 50.3–58 % of the frame) lights up and spills up/out, plus a faint bounce on the keys (DECISIONES 2026-12-16 r16) */
+/* screen light faces the dentist (bottom of the frame): glass x 33.5–66.5 %, y 50.3–58 %; cone falls down over keys and hands, small halo above the lid (DECISIONES 2026-12-17 r17) */
 .lap-lit{display:contents}
-.lap-lit>i,.lap-refl{position:absolute;opacity:var(--g,0)}
-.lap-beam{left:0;width:100%;top:6%;height:44.6%;transform-origin:50% 100%;transform:scaleY(calc(.3 + .7 * var(--g,0)));background:radial-gradient(26% 100% at 50% 100%,rgb(143 179 238/.6),rgb(47 116 245/.24) 36%,rgb(29 86 188/.07) 68%,rgb(29 86 188/0));-webkit-mask:conic-gradient(from -90deg at 50% 260%,transparent 50deg,#000 64deg 116deg,transparent 130deg),linear-gradient(to top,#0000,#000 14%);-webkit-mask-composite:source-in;mask:conic-gradient(from -90deg at 50% 260%,transparent 50deg,#000 64deg 116deg,transparent 130deg),linear-gradient(to top,#0000,#000 14%);mask-composite:intersect}
-.lap-bloom{left:30%;width:40%;top:45.5%;height:15%;transform:scale(calc(.75 + .25 * var(--g,0)));background:radial-gradient(closest-side,rgb(234 242 255/.6),rgb(143 179 238/.5) 45%,rgb(47 116 245/.3) 72%,rgb(47 116 245/0))}
+.lap-lit>i{position:absolute;opacity:var(--g,0)}
+.lap-bloom{left:38%;width:24%;top:46%;height:9%;transform:scale(calc(.8 + .2 * var(--g,0)));background:radial-gradient(closest-side,rgb(207 224 255/.45),rgb(143 179 238/.22) 55%,rgb(143 179 238/0))}
 .lap-scr{left:33.5%;width:33%;top:50.3%;height:7.8%;clip-path:polygon(4% 12%,96% 12%,89% 100%,11% 100%);background:linear-gradient(rgb(234 242 255/.9),rgb(143 179 238/.55));mix-blend-mode:screen}
-.lap-refl{left:30%;width:40%;top:57%;height:20%;background:radial-gradient(50% 70% at 50% 0%,rgb(143 179 238/.55),rgb(47 116 245/.18) 55%,rgb(47 116 245/0));mix-blend-mode:screen}
-.lap-hands{inset:0;transform:translateY(calc((1 - var(--h,0)) * 42% - 4%));opacity:calc(var(--h,0) * 1.6)}
-.lap-hands img{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 50% 0 0);filter:drop-shadow(0 6px 10px rgb(15 23 42/.18));will-change:translate}
-.lap-hands img+img{clip-path:inset(0 0 0 50%)}
+.lap-beam{left:0;width:100%;top:57%;height:43%;transform-origin:50% 0;transform:scaleY(calc(.35 + .65 * var(--g,0)));background:radial-gradient(42% 100% at 50% 0%,rgb(180 205 250/.5),rgb(110 160 240/.26) 40%,rgb(47 116 245/.08) 72%,rgb(47 116 245/0));mix-blend-mode:screen;--m:conic-gradient(from 139deg at 50% -120%,transparent,#000 8deg 74deg,transparent 82deg),linear-gradient(transparent,#000 8%,#000 45%,transparent);-webkit-mask:var(--m);-webkit-mask-composite:source-in;mask:var(--m);mask-composite:intersect}
+.lap-wash{left:20%;width:60%;top:56%;height:60%;background:radial-gradient(50% 60% at 50% 25%,rgb(47 116 245/.09),rgb(47 116 245/.035) 55%,rgb(47 116 245/0));-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
+.lap-hands{inset:0;transform:translateY(var(--hy,40%)) scale(var(--hs,1.02));transform-origin:50% 100%;opacity:var(--ho,0)}
+.lap-hands>span{position:absolute;inset:0;clip-path:inset(0 50% 0 0);will-change:translate}
+.lap-hands>span+span{clip-path:inset(0 0 0 50%)}
+.lap-hands img,.lap-rim{position:absolute;inset:0;width:100%;height:100%}
+.lap-rim{opacity:var(--g,0);mix-blend-mode:screen;background:linear-gradient(transparent 61%,rgb(170 200 250/.42) 67%,rgb(120 165 240/.16) 78%,transparent 88%);-webkit-mask:url(img/hero/hands2.webp) 0 0/100% 100%;mask:url(img/hero/hands2.webp) 0 0/100% 100%}
 @keyframes breathe{to{scale:1.04}}
-@keyframes tap{0%,100%{translate:0 0}35%{translate:.4px -2px}55%{translate:0 .6px}}
+@keyframes tap{0%,100%{translate:0 0}30%{translate:0 1.5px}48%{translate:0 0}}
 .intro-wait .lap-room{opacity:0}
-.lf{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 16px 8px;font-size:12px;color:#52525b}
-.lf ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px clamp(20px,3vw,40px);font-size:14px;font-weight:500;color:#3f3f46}
-@media (max-width:767px){.lap{height:calc(100svh + 80vh)}.lap-room{--fw:min(280vw,150vh,(100cqh - 28px) * 5.57)}.lf ul{gap:4px 16px;font-size:13px}}
-@media (prefers-reduced-motion:reduce){.lap{height:auto}.lap-pin{position:relative;--g:1;--h:1}}
+@media (max-width:767px){.lap{height:calc(100svh + 80vh)}.lap-room{--fw:min(280vw,150vh,(100cqh - 28px) * 5.57)}}
+@media (prefers-reduced-motion:reduce){.lap{height:auto}.lap-pin{position:relative;--g:1;--h:1;--hy:0%;--hs:1;--ho:1}}
 .b9{position:relative;background:var(--card);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-panel)}
 .chips{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}
 .chips li{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;background:#fff;border-radius:var(--r-md);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-xs);font-size:13px;font-weight:500;color:var(--ink-soft);white-space:nowrap}
@@ -427,7 +427,8 @@ html{scroll-padding-top:var(--hdr)}
 /* hero light: switches on once, after the intro hands off; static afterwards */
 .intro-wait .hero>*{animation:none!important}
 .lap-beam,.lap-bloom{animation:breathe 5s ease-in-out infinite alternate}
-.lap.typing .lap-hands img{animation:tap .8s ease-in-out infinite}.lap.typing .lap-hands img+img{animation-duration:.7s;animation-delay:-.3s}
+@media (prefers-reduced-motion:reduce){.lap-beam,.lap-bloom{animation:none}}
+.lap.typing .lap-hands>span{animation:tap 1.1s ease-in-out infinite}.lap.typing .lap-hands>span+span{animation-delay:-.55s}
 .s1.live .glow{animation:drift 16s ease-in-out infinite alternate}
 
 .mnav-sheet li{transition:opacity var(--t3) var(--ease),transform var(--t3) var(--ease);transition-delay:calc(60ms + var(--i,0) * 40ms)}
@@ -817,10 +818,11 @@ a:hover>.i-arrow{animation:avanzar 900ms var(--ease) infinite}
 .vc .vpan{grid-row:1/3;margin:0}
 .vc .ct,.vc .cd{padding-inline:0}
 }
-/* compliance: black illustration cards; dot grid on a back canvas, two blue snakes on front canvases that trace the card edges (DECISIONES 2026-12-16 r15) */
+/* compliance: black illustration cards; dot grid and two blue snakes on back canvases, under the cards and the heading pad (DECISIONES r15, r17) */
 .s5dots{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;-webkit-mask-image:radial-gradient(120% 100% at 50% 20%,#000 50%,transparent 100%);mask-image:radial-gradient(120% 100% at 50% 20%,#000 50%,transparent 100%)}
-.s5snk{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}.s5glw{filter:blur(7px)}
+.s5snk{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}.s5glw{filter:blur(7px)}
 .s5:has(.s5dots.on)::before{content:none}
+.s5 .cnote{position:relative}.s5 .cnote::before{content:"";position:absolute;inset:-4px -16px;z-index:-1;background:var(--dk-bg);border-radius:24px;filter:blur(12px)}
 .s5 .head{position:relative}.s5 .head::before{content:"";position:absolute;inset:-12px -24px;z-index:-1;background:var(--dk-bg);border-radius:48px;filter:blur(20px)}
 .s5 .vc{background:#000;box-shadow:0 0 0 1px #ffffff14,0 24px 48px -24px rgb(0 0 0/.7)}
 .s5 .vc .ct{color:#fff}.s5 .vc .cd{color:var(--dk-muted)}
@@ -969,7 +971,9 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 const lap = document.getElementById('lap'), pin = lap.firstElementChild, mq = matchMedia('(prefers-reduced-motion: reduce)');
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 let p = 0, ps = -1, raf = 0, seen = true;
-const draw = (v) => { const h = sm(.5, .9, v); pin.style.setProperty('--g', sm(.04, .45, v).toFixed(3)); pin.style.setProperty('--h', h.toFixed(3)); lap.classList.toggle('typing', h > .99 && seen && !mq.matches); };
+const S = pin.style, set = (k, n, u = '') => S.setProperty(k, n.toFixed(4) + u);
+// hands rise from the bottom edge (ease-out), 1.02→1, tiny settle past the keys and back
+const draw = (v) => { const h = sm(.5, .9, v), e = 1 - (1 - h) ** 3, b = h > .7 ? Math.sin(Math.PI * (h - .7) / .3) * .7 : 0; set('--g', sm(.04, .45, v)); set('--h', h); set('--hy', (1 - e) * 40 - b, '%'); set('--hs', 1.02 - .02 * e); set('--ho', Math.min(1, h * 2.5)); lap.classList.toggle('typing', h > .99 && seen && !mq.matches); };
 const step = () => { raf = 0; const n = ps < 0 || mq.matches ? p : ps + (p - ps) * .16; if (Math.abs(n - p) < .0005) ps = p; else { ps = n; raf = requestAnimationFrame(step); } draw(ps); };
 const tick = () => { p = mq.matches ? 1 : Math.min(1, Math.max(0, -lap.getBoundingClientRect().top / (lap.offsetHeight - innerHeight))); if (!raf) raf = requestAnimationFrame(step); };
 addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); mq.addEventListener('change', tick);
@@ -1065,12 +1069,10 @@ tick();
 </div>
 <div class="lap-room" aria-hidden="true"><div class="lap-f">
 <img src="img/hero/laptop-off.webp" alt="" width="1492" height="640" decoding="async"><img class="on" src="img/hero/laptop-on.webp" alt="" width="1492" height="640" decoding="async">
-<div class="lap-lit"><i class="lap-beam"></i><i class="lap-bloom"></i><i class="lap-scr"></i></div>
-<div class="lap-hands"><img src="img/hero/hands-top.webp" alt="" width="1492" height="640" decoding="async"><img src="img/hero/hands-top.webp" alt="" width="1492" height="640" decoding="async"></div>
-<i class="lap-refl"></i>
+<div class="lap-lit"><i class="lap-wash"></i><i class="lap-bloom"></i><i class="lap-scr"></i><i class="lap-beam"></i></div>
+<div class="lap-hands"><span><img src="img/hero/hands2.webp" alt="" width="1492" height="640" decoding="async"><i class="lap-rim"></i></span><span><img src="img/hero/hands2.webp" alt="" width="1492" height="640" decoding="async"><i class="lap-rim"></i></span></div>
 </div></div>
 </div></div>
-<div class="lf"><p>Built with dental teams across the United States</p><ul><li>English and Spanish</li><li>Signed notes</li><li>Consents on screen</li><li>Patient portal</li><li>HIPAA compliant</li></ul></div>
 </header>
 
 <main id="main">
@@ -1936,7 +1938,7 @@ tick();
 })();
 </script>
 <script>
-// compliance: two blue snakes (gradient of the Clinical Mode voice trail) walk the dot grid and trace the card edges (DECISIONES 2026-12-16 r15)
+// compliance: two blue snakes (gradient of the Clinical Mode voice trail) roam the whole dot grid, under the cards and the heading (DECISIONES r15, r17)
 (() => {
   const bg = document.querySelector('.s5dots'), sec = bg?.parentElement; if (!bg) return;
   const [gl, fg] = sec.querySelectorAll('.s5snk'), cvs = [bg, gl, fg], [g, gg, fgc] = cvs.map(c => c.getContext('2d'));
@@ -1957,16 +1959,46 @@ tick();
     }
     return out;
   };
+  // r17: two random trees grown together on a coarse grid (2 dots), each snake runs the contour of its tree → two disjoint
+  // Snake-style loops over the whole dot grid; card interiors cost more, so they only cross a card (underneath) as a bridge
   const route = () => {
     R = cards.map(c => { let l = 0, t = 0, e = c; while (e && e !== sec) { l += e.offsetLeft; t += e.offsetTop; e = e.offsetParent; } return { l, t, r: l + c.offsetWidth, b: t + c.offsetHeight }; });
-    const rad = parseFloat(getComputedStyle(cards[0]).borderTopLeftRadius) || 16, [a, m, z] = R, T = snap(a.t - GAP * .7);
-    const L = Math.max(X(0), snap(a.l - GAP)), Rr = Math.min(X(cols - 1), snap(z.r + GAP)), d = Math.min(44, (a.r - a.l) / 5);
-    const loops = m.t > a.b + 1
-      ? [[[L, m.b], [L, T], [a.l + d, T], [a.l + d, a.t], [a.r, a.t, rad], [a.r, m.b, rad]], // stacked: card 1 top, right edges of 1–2, bottom of 2
-         [[Rr, m.t], [Rr, z.b], [z.l, z.b, rad], [z.l, m.t, rad]]]                         // bottom and left edges of 3, left edge and top of 2
-      : [[[L, a.b], [L, T], [a.l + d, T], [a.l + d, a.t], [m.r, m.t, rad], [m.r, m.b, rad]], // tops of 1–2, right edge and bottoms of 2–1
-         [[Rr, z.b], [Rr, T], [z.r - d, T], [z.r - d, z.t], [z.l, z.t, rad], [z.l, z.b, rad]]]; // top, left edge and bottom of 3
-    snakes = loops.map((l, i) => ({ p: dense(l), off: i * .5, s: -1 }));
+    const nx = cols >> 1, ny = rows >> 1, ox = (cols - nx * 2) >> 1, oy = (rows - ny * 2) >> 1, N = nx * ny, FW = nx * 2;
+    snakes = []; if (nx < 1 || ny < 2) return;
+    const inCard = Array.from({ length: N }, (_, n) => { const x = X((n % nx) * 2 + ox) + GAP / 2, y = X(((n / nx) | 0) * 2 + oy) + GAP / 2; return R.some(r => x > r.l - 11 && x < r.r + 11 && y > r.t - 11 && y < r.b + 11); });
+    const nb = n => { const i = n % nx, o = []; if (i) o.push(n - 1); if (i < nx - 1) o.push(n + 1); if (n >= nx) o.push(n - nx); if (n + nx < N) o.push(n + nx); return o; };
+    const own = new Int8Array(N).fill(-1), par = new Int32Array(N).fill(-1), F = [[], []], size = [0, 0];
+    const free = [...Array(N).keys()].filter(n => !inCard[n]), pick = a => a[Math.floor(Math.random() * a.length)];
+    const comp = new Int32Array(N).fill(-1), big = []; free.forEach(s => { if (comp[s] >= 0) return; const q = [s]; comp[s] = s; for (let i = 0; i < q.length; i++) nb(q[i]).forEach(m => { if (!inCard[m] && comp[m] < 0) { comp[m] = s; q.push(m); } }); if (q.length > big.length) big.splice(0, big.length, ...q); });
+    const third = a => big.filter(n => a ? n % nx >= nx * 2 / 3 : n % nx < nx / 3), seeds = [pick(third(0)) ?? 0, pick(third(1)) ?? N - 1]; // both in the largest open area, left and right
+    const grab = (n, k, p) => { own[n] = k; par[n] = p; size[k]++; nb(n).forEach(m => own[m] < 0 && F[k].push([Math.random() + (inCard[m] ? 10 : 0), n, m])); };
+    seeds.forEach((s, k) => own[s] < 0 && grab(s, k, -1));
+    for (;;) { // the smaller tree grows by its cheapest edge
+      const k = size[0] <= size[1] && F[0].length || !F[1].length ? 0 : 1, f = F[k]; if (!f.length) break;
+      let b = 0; for (let i = 1; i < f.length; i++) if (f[i][0] < f[b][0]) b = i;
+      const [, n, m] = f[b]; f[b] = f[f.length - 1]; f.pop(); if (own[m] < 0) grab(m, k, n);
+    }
+    const deg = new Int32Array(N), kid = Array.from({ length: N }, () => []); par.forEach((p, n) => { if (p >= 0) { deg[p]++; deg[n]++; kid[p].push(n); } });
+    const Q = [...Array(N).keys()].filter(n => inCard[n] && own[n] >= 0 && deg[n] <= 1); // card leaves go: the snakes only cross a card as a bridge
+    while (Q.length) { const n = Q.pop(), k = own[n]; if (k < 0 || deg[n] > 1 || size[k] < 2) continue;
+      own[n] = -1; size[k]--; const o = par[n] >= 0 ? par[n] : kid[n].find(c => par[c] === n); if (o == null) continue;
+      if (par[n] === o) kid[o] = kid[o].filter(c => c !== n); else par[o] = -1; deg[o]--; if (inCard[o] && deg[o] <= 1) Q.push(o); }
+    // contour: every node is a 2×2 square of fine vertices (dots 2u+1); a tree edge opens both squares and joins them
+    const fx = n => (n % nx) * 2, fy = n => ((n / nx) | 0) * 2, id = (u, v) => v * FW + u, ky = (a, b) => a < b ? a + ',' + b : b + ',' + a;
+    [0, 1].forEach(k => {
+      const E = new Set(), sq = n => { const u = fx(n), v = fy(n); return { t: ky(id(u, v), id(u + 1, v)), b: ky(id(u, v + 1), id(u + 1, v + 1)), l: ky(id(u, v), id(u, v + 1)), r: ky(id(u + 1, v), id(u + 1, v + 1)) }; };
+      const ns = [...Array(N).keys()].filter(n => own[n] === k); if (!ns.length) return;
+      ns.forEach(n => Object.values(sq(n)).forEach(e => E.add(e)));
+      ns.forEach(n => { const p = par[n]; if (p < 0) return; const [a, c] = p < n ? [p, n] : [n, p], A = sq(a), C = sq(c), u = fx(a), v = fy(a);
+        if (c === a + 1) { E.delete(A.r); E.delete(C.l); E.add(ky(id(u + 1, v), id(u + 2, v))); E.add(ky(id(u + 1, v + 1), id(u + 2, v + 1))); }
+        else { E.delete(A.b); E.delete(C.t); E.add(ky(id(u, v + 1), id(u, v + 2))); E.add(ky(id(u + 1, v + 1), id(u + 1, v + 2))); } });
+      const adj = new Map(); E.forEach(e => { const [a, b] = e.split(',').map(Number); [[a, b], [b, a]].forEach(([x, y]) => adj.set(x, [...(adj.get(x) || []), y])); });
+      const s0 = adj.keys().next().value, path = []; let prev = -1, cur = s0;
+      do { path.push(cur); const nxt = adj.get(cur).find(v => v !== prev); prev = cur; cur = nxt; } while (cur !== s0 && path.length <= E.size);
+      const pts = path.map(v => [X(v % FW + ox), X(((v / FW) | 0) + oy), 4]);
+      const turns = pts.filter((q, i) => { const a = pts[(i - 1 + pts.length) % pts.length], b = pts[(i + 1) % pts.length]; return (q[0] - a[0]) * (b[1] - q[1]) !== (q[1] - a[1]) * (b[0] - q[0]); });
+      snakes.push({ p: dense(turns), off: k * .5, s: -1 });
+    });
   };
   const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
   const C0 = [199, 217, 251], C1 = [47, 116, 245], C2 = [29, 86, 188]; // #c7d9fb tail → #2f74f5 glow → #1d56bc head (ModoVoz Trazo)
@@ -1990,7 +2022,7 @@ tick();
       sn.s = s;
       const pts = []; for (let j = s - SL; j <= s; j += 2) pts.push(sn.p[(j + N) % N]);
       paint(gg, pts, 1); paint(fgc, pts, 0);
-      const [hx, hy] = sn.p[s]; R.forEach((r, i) => { if (hx > r.l - 3 && hx < r.r + 3 && hy > r.t - 3 && hy < r.b + 3) on.add(i); });
+      const [hx, hy] = sn.p[s]; R.forEach((r, i) => { if (hx > r.l - 28 && hx < r.r + 28 && hy > r.t - 28 && hy < r.b + 28) on.add(i); });
     });
     cards.forEach((c, i) => c.classList.toggle('lit', on.has(i)));
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {

@@ -1,5 +1,5 @@
-// Variante "boca", hero principal: entrada de una sola vez (~4,9 s, con reloj, sin scroll). El 30 es 3D (three.js + molar.bin): sale del alvéolo
-// girando, la boca se va y el diente vuela a opciones.heroSlot, arriba de "Included". Scroll/clic/tecla la adelantan. Ver README.md y DECISIONES.md.
+// Variante "boca", hero principal: entrada de una sola vez (~7 s, con reloj, sin scroll). El 30 es 3D (three.js + molar.bin): sale del alvéolo
+// girando, la boca se va y el diente vuela a opciones.heroSlot, arriba de "Included". Sólo clic/toque/Escape/Enter la adelantan (el scroll no). Ver README.md y DECISIONES.md.
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const tramo = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 const mix = (a, b, t) => a + (b - a) * t;
@@ -12,8 +12,8 @@ const ARCO = { w: 640, h: 740, corte: 368, molar: { x: 182, y: 489, w: 108 } };
 const MOLAR = { y0: -0.934, y1: 0.8, alto: 1.734, centro: -0.067, cuello: 0.08 };
 // Tramos del progreso: sale del alvéolo → arriba (gira 360°) → la boca se va y vuela al hero → entrega el canvas al hueco.
 const P = { sale: 0.06, arriba: 0.42, va: 0.54, llega: 0.88, listo: 0.92, entrega: 0.95 };
-// Reloj → progreso [segundos, p]; ADELANTO: lo que tarda en terminar desde que se scrollea, clica o se toca una tecla.
-const RELOJ = [[0, 0], [1.1, 0.02], [2.9, 0.42], [3.3, 0.54], [4.9, 1]], DURA = 4.9, ADELANTO = 0.7;
+// Reloj → progreso [segundos, p] (r17: ×1,43, de 4,9 a 7 s); ADELANTO: lo que tarda en terminar desde un clic, toque, Escape o Enter.
+const RELOJ = [[0, 0], [1.6, 0.02], [4.1, 0.42], [4.7, 0.54], [7, 1]], DURA = 7, ADELANTO = 0.8;
 const enReloj = (t) => { for (let i = 1; i < RELOJ.length; i++) { const [t1, p1] = RELOJ[i], [t0, p0] = RELOJ[i - 1]; if (t <= t1) return mix(p0, p1, clamp((t - t0) / (t1 - t0))); } return 1; };
 // Borde de los dientes de arriba (arcada, px CSS): x → y más bajo. La corona nunca lo cruza.
 const BORDE = [[120, 308], [160, 346], [200, 336], [240, 304], [280, 291], [400, 291], [440, 302], [480, 335], [520, 348], [560, 311]];
@@ -40,7 +40,7 @@ function armarDom(root, titulo) {
     <div class="mx-intro__chip" aria-hidden="true"><span class="mx-intro__chip-txt"><i></i>Tooth 30</span><span class="mx-intro__chip-linea"></span></div>
     <button type="button" class="mx-intro__cue" data-cx-skip>
       <span class="mx-intro__flecha" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span>
-      <span>Scroll to website</span>
+      <span>Skip to website</span>
     </button>
   </div>`;
   const u = (s) => root.querySelector(s);
@@ -164,14 +164,13 @@ export function mountIntro(rootEl, opciones = {}) {
   const adelantar = () => { if (terminado) return; if (!corre) return terminar(); ritmo = Math.max(ritmo, (DURA - t) / ADELANTO); despertar(); };
   const terminar = () => { t = DURA; progreso = 1; corre = false; if (!tres) imagenQuieta(); despertar(); pintar(performance.now()); };
   on(dom.cue, 'click', adelantar);
-  on(dom.stage, 'pointerdown', adelantar);
-  // Durante la entrada el scroll no mueve la página: la adelanta. Después, nada la vuelve a reproducir.
-  const frena = (e) => { if (terminado) return; if (e.cancelable) e.preventDefault(); adelantar(); };
-  const TECLAS = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' ', 'Enter', 'Escape', 'Tab'];
+  on(dom.stage, 'click', adelantar); // click y no pointerdown: un swipe en el teléfono no la salta
+  // Durante la entrada el scroll no mueve la página ni la adelanta (r17). Después, nada la vuelve a reproducir.
+  const frena = (e) => { if (!terminado && e.cancelable) e.preventDefault(); };
+  const TECLAS = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '];
   on(window, 'wheel', frena, { passive: false });
   on(window, 'touchmove', frena, { passive: false });
-  on(window, 'keydown', (e) => { if (TECLAS.includes(e.key) && !terminado) { if (e.key !== 'Tab' && e.target === document.body) e.preventDefault(); adelantar(); } });
-  on(window, 'scroll', () => { if (!terminado && scrollY > 0) adelantar(); }, { passive: true });
+  on(window, 'keydown', (e) => { if (terminado) return; if (e.key === 'Escape' || e.key === 'Enter') adelantar(); else if (TECLAS.includes(e.key) && e.target === document.body) e.preventDefault(); });
 
   // Encuadre: la arcada entre el título y "Scroll to website".
   let W = 1, H = 1, movil = false, z = 1, base = { x: 0, y: 0 }, anchoChip = 0;
@@ -251,7 +250,7 @@ export function mountIntro(rootEl, opciones = {}) {
   // three.js: se carga aparte; mientras tanto queda la arcada con el 30 de vidrio de la imagen. Si tarda o falla, estado final.
   let tres = null, enHueco = false;
   if (!quieto) {
-    const espera = setTimeout(() => { if (!tres) terminar(); }, 4000);
+    const espera = setTimeout(() => { if (!tres) terminar(); }, 8000);
     limpiezas.push(() => clearTimeout(espera));
     Promise.all([import('three'), import('three/addons/environments/RoomEnvironment.js')])
       .then(([THREE, { RoomEnvironment }]) => geometria(THREE).then((geo) => {
@@ -261,7 +260,7 @@ export function mountIntro(rootEl, opciones = {}) {
           if (destruido) return;
           tres = escena3D(THREE, RoomEnvironment, geo);
           if (terminado || progreso > 0) hueco?.replaceChildren(); // llegó tarde: el 3D reemplaza a la imagen quieta
-          else { corre = true; dom.infImg.src = listo.src; const tope = setTimeout(() => { if (!terminado) terminar(); }, (DURA + 1.6) * 1000); limpiezas.push(() => clearTimeout(tope)); } // el alvéolo vacío aparece en el mismo cuadro que el diente 3D
+          else { corre = true; previo = performance.now(); dom.infImg.src = listo.src; } // el alvéolo vacío aparece en el mismo cuadro que el diente 3D
           dom.stage.insertBefore(tres.canvas, dom.frente);
           ubicarCanvas(true);
           rootEl.classList.add('is-3d');
@@ -293,10 +292,11 @@ export function mountIntro(rootEl, opciones = {}) {
     if (p >= 1) terminado = true;
   };
 
-  let previo = performance.now(), reloj = 0; // reloj de la entrada en tiempo real (tope 200 ms por cuadro): un equipo lento no la estira
+  // reloj de la entrada en tiempo real (tope 200 ms por cuadro); vista: segundos visibles desde el primer cuadro, pasados DURA + 1 s cierra en ADELANTO
+  let previo = performance.now(), reloj = 0, vista = 0;
   function pintar(ahora) {
     const real = Math.max(0, ahora - previo) / 1000, dt = Math.min(0.064, real); previo = ahora;
-    if (corre) { t = Math.min(DURA, t + Math.min(0.2, real) * ritmo); progreso = enReloj(t); if (t >= DURA) corre = false; }
+    if (corre) { vista += real; if (vista > DURA + 1) ritmo = Math.max(ritmo, (DURA - t) / ADELANTO); t = Math.min(DURA, t + Math.min(0.2, real) * ritmo); progreso = enReloj(t); if (t >= DURA) corre = false; }
     const kr = 1 - Math.exp(-dt / 0.3);
     raton.x += (raton.tx - raton.x) * kr; raton.y += (raton.ty - raton.y) * kr;
     const p = progreso;
@@ -341,8 +341,9 @@ export function mountIntro(rootEl, opciones = {}) {
   limpiezas.push(() => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); });
 
   medir();
-  if (quieto || scrollY > innerHeight * 0.5) terminar(); // movimiento reducido, sin WebGL o la página vuelve a mitad de camino
-  else pintar(performance.now());
+  const vuelve = scrollY > innerHeight * 0.5 && performance.getEntriesByType('navigation')[0]?.type !== 'navigate';
+  if (quieto || vuelve) terminar(); // movimiento reducido, sin WebGL o la página vuelve a mitad de camino (recarga / atrás)
+  else { if (scrollY) scrollTo(0, 0); pintar(performance.now()); } // una rueda antes de montar no deja la página corrida bajo la entrada
   requestAnimationFrame(() => rootEl.classList.add('is-ready'));
 
   return function cleanup() {
