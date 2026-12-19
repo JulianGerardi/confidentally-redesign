@@ -1476,6 +1476,10 @@ html.has-cur :is(p,h1,h2,h3,li):not(:is(a,button,label,summary,[role=button],[da
 .an2-win{font-size:calc(100cqw / 80)}
 @media (max-width:767px){.an2-pan{font-size:inherit}.an2-win{font-size:calc(100cqw / 27)}}
 .an2-bar .ttl,.an2-bar .rec{white-space:nowrap}@media (max-width:767px){.an2-bar .smp{display:none}}
+/* fotos reales del acordeón: encuadre 4:3 con marco de gradiente */
+.rtp{display:block;padding:10px;min-height:220px}
+.rtp img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);max-width:none;aspect-ratio:auto;margin:0;border-radius:12px;object-fit:cover;object-position:50% 30%;box-shadow:none}
+@media (max-width:900px){.rtp img{height:calc(100% - 20px);margin:0}}
 </style>
 </head>
 <body>
