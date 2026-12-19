@@ -1925,6 +1925,15 @@ html.has-cur :is(p,h1,h2,h3,li):not(:is(a,button,label,summary,[role=button],[da
 @keyframes hvPan{from{object-position:18% 40%;transform:scale(1.18)}to{object-position:82% 40%;transform:scale(1.04)}}
 .hs::after{background:linear-gradient(90deg,rgb(10 25 70/.25),transparent 30%)}
 @media (prefers-reduced-motion:reduce){.hv.on .hs img{animation:none}}
+/* r22 · bento: el título queda fijo arriba mientras se reparten las cards */
+#overview .head.hpin{position:sticky;top:calc(var(--hdr) + 24px);z-index:3}
+.deal.on .b9grid{top:calc(var(--hdr) + 24px + var(--hh,0px) + 40px)}
+/* r22 · footer: marca a la izquierda y tres columnas que arrancan a intervalos iguales */
+@media (min-width:1000px){
+.fgrid{grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));column-gap:40px}
+.fbrand img{width:200px;height:auto}
+.fbrand p{max-width:28ch;text-wrap:balance}
+}
 </style>
 </head>
 <body>
@@ -2384,7 +2393,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <div class="fgrid rvg">
 <div class="fbrand"><a href="#top" aria-label="Confidentally home"><img src="img/logo.png" alt="Confidentally" width="300" height="56"></a><p>Cloud-based clinical records for dental practices.</p></div>
 <nav class="fcol" aria-labelledby="f1"><p class="fh" id="f1">Product</p><ul><li><a href="#overview">Overview</a></li><li><a href="#features">Features</a></li><li><a href="#records">Records</a></li><li><a href="#portal">Patient portal</a></li><li><a href="#clinical-mode">Clinical Mode</a></li><li><a href="#compliance">Compliance</a></li><li><a href="https://juliangerardi.github.io/red-dental-studio/#/login">Log in</a></li></ul></nav>
-<div class="fcol"><p class="fh">Contact</p><ul><li>550 South Andrews Ave, Suite #340<br>Fort Lauderdale, FL 33301</li><li><a href="tel:+19543106351">+1 (954) 310-6351</a></li><li><a href="mailto:info@confidentally.com">info@confidentally.com</a></li></ul></div>
+<div class="fcol"><p class="fh">Contact</p><ul><li>550 South Andrews Ave<br>Suite #340<br>Fort Lauderdale, FL 33301</li><li><a href="tel:+19543106351">+1 (954) 310-6351</a></li><li><a href="mailto:info@confidentally.com">info@confidentally.com</a></li></ul></div>
 <nav class="fcol" aria-labelledby="f3"><p class="fh" id="f3">Social</p><ul>
 <li><a href="http://facebook.com/confidentally"><svg class="b" aria-hidden="true"><use href="#fb"/></svg>Facebook</a></li>
 <li><a href="https://www.twitter.com/@confidentallyS"><svg class="b" aria-hidden="true"><use href="#xlogo"/></svg>X (Twitter)</a></li>
@@ -2450,15 +2459,15 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 
   // overview deal: stacked deck at the grid centre -> each card flies to its slot (FLIP, transform only), pinned while dealing
   const deal = d.querySelector('.deal'), dgrid = deal.firstElementChild, cards = [...dgrid.querySelectorAll('.b9')];
-  const ROT = [-7, 5, -3, 8, -5, 3];
+  const ROT = [0, 0, 0, 0, 0, 0], dhead = d.querySelector('#overview .head');
   let dealAt = [];
   const dealFit = () => {
     cards.forEach(c => { c.style.translate = c.style.rotate = c.style.scale = ''; c.style.zIndex = ''; });
     deal.classList.remove('on'); deal.style.height = '';
     dgrid.style.scale = ''; deal.classList.toggle('on', !reduce && innerWidth >= 1000); // 2-row desktop layout from 1000px, scaled to fit the screen
-    const gh = dgrid.offsetHeight, hdr = parseFloat(getComputedStyle(d.documentElement).getPropertyValue('--hdr')), s = Math.min(1, (innerHeight - hdr - 24) / gh);
-    if (!deal.classList.contains('on') || s < .8) { deal.classList.remove('on'); dealAt = []; cards.forEach(c => { c.dataset.settled = 1; c.dataset.wait && (delete c.dataset.wait, queue(c)); }); return; }
-    if (s < 1) dgrid.style.scale = s;
+    const gh = dgrid.offsetHeight, hdr = parseFloat(getComputedStyle(d.documentElement).getPropertyValue('--hdr')), hh = dhead.offsetHeight, s = Math.min(1, (innerHeight - hdr - hh - 96) / gh);
+    dhead.classList.remove('hpin'); if (!deal.classList.contains('on') || s < .8) { deal.classList.remove('on'); dealAt = []; cards.forEach(c => { c.dataset.settled = 1; c.dataset.wait && (delete c.dataset.wait, queue(c)); }); return; }
+    if (s < 1) dgrid.style.scale = s; dhead.classList.add('hpin'); deal.style.setProperty('--hh', hh + 'px');
     const g = dgrid.getBoundingClientRect();
     dealAt = cards.map(c => { const r = c.getBoundingClientRect(); return [(g.left + g.width / 2 - (r.left + r.width / 2)) / s, (g.top + g.height / 2 - (r.top + r.height / 2)) / s]; });
     dgrid.style.setProperty('--gh', gh * s + 'px'); deal.style.height = gh + innerHeight + 'px';
@@ -2471,9 +2480,9 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
     const p = clamp(((top - r.top) / (r.height - dgrid.offsetHeight) - .1) / .8, 0, 1); // pin starts with the grid centred; deck holds for the first 10%
     cards.forEach((c, i) => {
       const k = clamp(p * 1.25 - i * .09, 0, .7) / .7, e = 1 - Math.pow(1 - k, 3), q = 1 - e, [x, y] = dealAt[i];
-      c.style.translate = q ? `${(x * q).toFixed(1)}px ${(y * q + i * 3 * q).toFixed(1)}px` : '';
+      c.style.translate = q ? `${(x * q).toFixed(1)}px ${(y * q + i * 14 * q).toFixed(1)}px` : '';
       c.style.rotate = q ? (ROT[i] * q).toFixed(2) + 'deg' : '';
-      c.style.scale = q ? (1 - .1 * q).toFixed(3) : '';
+      c.style.scale = q ? (1 - (.06 + i * .03) * q).toFixed(3) : '';
       if (k === 1 && !c.dataset.settled) { c.dataset.settled = 1; c.dataset.wait && (delete c.dataset.wait, queue(c)); }
     });
   };
@@ -2693,7 +2702,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
       const cross = (x1, y1, x2, y2, t) => { for (let i = 1; i < 8; i++) { const u = x1 + (x2 - x1) * i / 8, w = y1 + (y2 - y1) * i / 8; if (u > t[0] && u < t[0] + t[2] && w > t[1] && w < t[1] + t[3]) return true; } return false; };
       const lines = [], groups = [], phone = W < 600;
       pts.sort((a, b) => (b.p.hq || 0) - (a.p.hq || 0) || (b.p.r === cur) - (a.p.r === cur)).forEach(q => {
-        if (phone && q.p.r !== cur) return void (q.p.lb.style.opacity = 0);
+        if (q.p.r !== cur && !q.p.hq) return void (q.p.lb.style.opacity = 0);
         if (!q.p.w) { q.p.w = q.p.lb.offsetWidth; q.p.h = q.p.lb.offsetHeight; }
         const gr = groups.find(g => Math.hypot(g[0].x - q.x, g[0].y - q.y) < 10); gr ? gr.push(q) : groups.push([q]);
       });
