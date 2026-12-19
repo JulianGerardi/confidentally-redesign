@@ -13,7 +13,7 @@ const MOLAR = { y0: -0.934, y1: 0.8, alto: 1.734, centro: -0.067, cuello: 0.08 }
 // Tramos del progreso: sale del alvéolo → arriba (gira 360°) → la boca se va y vuela al hero → entrega el canvas al hueco.
 const P = { sale: 0.06, arriba: 0.42, va: 0.54, llega: 0.88, listo: 0.92, entrega: 0.95 };
 // Reloj → progreso [segundos, p] (r17: ×1,43, de 4,9 a 7 s); ADELANTO: lo que tarda en terminar desde un clic, toque, Escape o Enter.
-const RELOJ = [[0, 0], [1.6, 0.02], [4.1, 0.42], [4.7, 0.54], [7, 1]], DURA = 7, ADELANTO = 0.8;
+const RELOJ = [[0, 0], [0.7, 0.02], [3.4, 0.42], [4.2, 0.54], [7, 1]], DURA = 7, ADELANTO = 0.8, PX = 360; // r19: el scroll maneja el reloj: PX px de rueda = 1 s de reloj (unos 2500 px la entrada completa)
 const enReloj = (t) => { for (let i = 1; i < RELOJ.length; i++) { const [t1, p1] = RELOJ[i], [t0, p0] = RELOJ[i - 1]; if (t <= t1) return mix(p0, p1, clamp((t - t0) / (t1 - t0))); } return 1; };
 // Borde de los dientes de arriba (arcada, px CSS): x → y más bajo. La corona nunca lo cruza.
 const BORDE = [[120, 308], [160, 346], [200, 336], [240, 304], [280, 291], [400, 291], [440, 302], [480, 335], [520, 348], [560, 311]];
@@ -38,14 +38,15 @@ function armarDom(root, titulo) {
     </div>
     <div class="mx-arco mx-frente" aria-hidden="true" hidden>${inf('arch-frente.webp')}</div>
     <div class="mx-intro__chip" aria-hidden="true"><span class="mx-intro__chip-txt"><i></i>Tooth 30</span><span class="mx-intro__chip-linea"></span></div>
-    <button type="button" class="mx-intro__cue" data-cx-skip>
+    <button type="button" class="mx-intro__cue" tabindex="-1" aria-hidden="true">
       <span class="mx-intro__flecha" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span>
-      <span>Skip to website</span>
+      <span>Scroll to explore</span>
     </button>
+    <button type="button" class="mx-intro__skip" data-cx-skip>Skip intro</button>
   </div>`;
   const u = (s) => root.querySelector(s);
   return {
-    stage: u('.mx-intro__stage'), bg: u('.mx-intro__bg'), ui: u('.mx-intro__ui'), titulo: u('.mx-intro__titulo'), cue: u('.mx-intro__cue'),
+    stage: u('.mx-intro__stage'), bg: u('.mx-intro__bg'), ui: u('.mx-intro__ui'), titulo: u('.mx-intro__titulo'), cue: u('.mx-intro__skip'),
     arco: u('.mx-arco'), sup: u('.mx-arco__sup'), inf: u('.mx-arco__inf'), infImg: u('.mx-arco__inf img'),
     frente: u('.mx-frente'), frenteInf: u('.mx-frente .mx-arco__inf'), chip: u('.mx-intro__chip'), chipTxt: u('.mx-intro__chip-txt'),
   };
@@ -161,16 +162,25 @@ export function mountIntro(rootEl, opciones = {}) {
 
   // Reloj: arranca cuando el diente 3D está listo; adelantar acelera lo que falta para que termine en ADELANTO s.
   let t = 0, ritmo = 1, corre = false, terminado = false, progreso = 0, destruido = false, revelado = false, salio = false;
-  const adelantar = () => { if (terminado) return; if (!corre) return terminar(); ritmo = Math.max(ritmo, (DURA - t) / ADELANTO); despertar(); };
+  const adelantar = () => { if (terminado) return; if (!corre) return terminar(); alvo = DURA; despertar(); };
   const terminar = () => { t = DURA; progreso = 1; corre = false; if (!tres) imagenQuieta(); despertar(); pintar(performance.now()); };
   on(dom.cue, 'click', adelantar);
-  on(dom.stage, 'click', adelantar); // click y no pointerdown: un swipe en el teléfono no la salta
-  // Durante la entrada el scroll no mueve la página ni la adelanta (r17). Después, nada la vuelve a reproducir.
+  // r19: la entrada la maneja el scroll (rueda, dedo o teclas) y se puede volver atrás hasta que sale; "Skip intro", Escape o Enter la saltean.
+  let alvo = 0;
+  const mueve = (d) => { if (terminado || !corre) return; alvo = clamp(alvo + d, 0, DURA); despertar(); };
   const frena = (e) => { if (!terminado && e.cancelable) e.preventDefault(); };
   const TECLAS = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '];
-  on(window, 'wheel', frena, { passive: false });
-  on(window, 'touchmove', frena, { passive: false });
-  on(window, 'keydown', (e) => { if (terminado) return; if (e.key === 'Escape' || e.key === 'Enter') adelantar(); else if (TECLAS.includes(e.key) && e.target === document.body) e.preventDefault(); });
+  on(window, 'wheel', (e) => { frena(e); mueve(e.deltaY * (e.deltaMode === 1 ? 16 : 1) / PX); }, { passive: false });
+  let dedoY = null;
+  on(window, 'touchstart', (e) => { dedoY = e.touches[0]?.clientY ?? null; }, { passive: true });
+  on(window, 'touchmove', (e) => { frena(e); const y = e.touches[0]?.clientY; if (y != null && dedoY != null) mueve((dedoY - y) * 1.5 / PX); dedoY = y ?? dedoY; }, { passive: false });
+  on(window, 'keydown', (e) => {
+    if (terminado) return;
+    if (e.key === 'Escape' || e.key === 'Enter') return adelantar();
+    if (!TECLAS.includes(e.key) || e.target !== document.body) return;
+    e.preventDefault();
+    const d = { ArrowDown: 0.5, ArrowUp: -0.5, PageDown: 1.6, ' ': 1.6, PageUp: -1.6, End: DURA, Home: -DURA }[e.key]; mueve(d);
+  });
 
   // Encuadre: la arcada entre el título y "Scroll to website".
   let W = 1, H = 1, movil = false, z = 1, base = { x: 0, y: 0 }, anchoChip = 0;
@@ -296,7 +306,7 @@ export function mountIntro(rootEl, opciones = {}) {
   let previo = performance.now(), reloj = 0, vista = 0;
   function pintar(ahora) {
     const real = Math.max(0, ahora - previo) / 1000, dt = Math.min(0.064, real); previo = ahora;
-    if (corre) { vista += real; if (vista > DURA + 1) ritmo = Math.max(ritmo, (DURA - t) / ADELANTO); t = Math.min(DURA, t + Math.min(0.2, real) * ritmo); progreso = enReloj(t); if (t >= DURA) corre = false; }
+    if (corre) { if (progreso > P.listo - 0.02) alvo = DURA; const k = alvo === DURA && progreso > P.listo - 0.02 ? 1 - Math.exp(-dt / 0.25) : 1 - Math.exp(-dt / 0.14); t += (alvo - t) * k; if (Math.abs(alvo - t) < 0.003) t = alvo; progreso = enReloj(t); if (t >= DURA) { t = DURA; corre = false; } }
     const kr = 1 - Math.exp(-dt / 0.3);
     raton.x += (raton.tx - raton.x) * kr; raton.y += (raton.ty - raton.y) * kr;
     const p = progreso;

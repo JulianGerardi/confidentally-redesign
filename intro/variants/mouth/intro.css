@@ -63,3 +63,10 @@
   .mx-intro__cue{bottom:24px}
   .mx-slot{width:64px;height:64px;margin-bottom:2px}
 }
+
+/* r19: el scroll maneja la entrada; el cue es sólo un indicador y "Skip intro" va arriba a la derecha */
+.mx-intro__cue{pointer-events:none;cursor:default}
+.mx-intro__skip{position:absolute;right:24px;top:22px;z-index:3;height:34px;padding:0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.7);color:var(--mx-soft);font:500 13px/1 Inter,"Inter Fallback",system-ui,sans-serif;cursor:pointer;box-shadow:0 0 0 1px rgba(24,24,27,.06);transition:background-color 150ms ease,color 150ms ease}
+@media (hover:hover) and (pointer:fine){.mx-intro__skip:hover{background:#fff;color:#09090b}}
+@media (max-width:767px){.mx-intro__skip{right:14px;top:14px}}
+html[data-intro="done"] .mx-intro__cue,html[data-intro="done"] .mx-intro__skip,.mx-intro__stage.is-gone .mx-intro__cue,.mx-intro__stage.is-gone .mx-intro__skip{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
