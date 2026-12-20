@@ -1228,11 +1228,11 @@ html.has-cur :is(p,h1,h2,h3,li):not(:is(a,button,label,summary,[role=button],[da
 
 /* 2 · hero: captura real del dashboard */
 .hdash{display:block;grid-template-columns:none;background:#fff}
-.hdash>img{display:block;width:100%;height:auto;opacity:calc(.4 + var(--l,0) * .6);filter:blur(calc((1 - var(--l,0)) * 5px))}
+.hdash img{display:block;width:100%;height:auto;opacity:calc(.4 + var(--l,0) * .6);filter:blur(calc((1 - var(--l,0)) * 5px))}
 .hd-sh{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,rgb(238 242 250/.55) 30%,rgb(255 255 255/.75) 50%,rgb(238 242 250/.55) 70%) 0 0/220% 100%;animation:hdSh 1.4s linear infinite;opacity:calc(1 - var(--l,0) * 2)}
 .hd-load{z-index:3}
 .hd-fl.f1{right:5%;top:12%;z-index:4}
-@media (max-width:767px){.hdash>img{width:170%;max-width:none;margin-left:-8%}}
+@media (max-width:767px){.hdash img{width:170%;max-width:none;margin-left:-8%}}
 
 /* 3 · "Every decision [personas] defended": las caras se turnan y un punto avisa que hay alguien en la ficha */
 .js .hpill img{animation:hpIn .5s cubic-bezier(.23,1,.32,1) calc(.55s + var(--i) * 60ms) both,hpTalk 4.8s ease-in-out calc(1.6s + var(--i) * 1.6s) infinite;position:relative}
@@ -1909,7 +1909,7 @@ html.has-cur :is(p,h1,h2,h3,li):not(:is(a,button,label,summary,[role=button],[da
 .dkw .ap-b>i{display:none}
 @media (max-width:900px){.dkp{padding:14px;gap:14px}}
 /* hero: la captura carga rápido, sin barrido de carga */
-.hdash>img{opacity:calc(.7 + var(--l,0) * .3);filter:blur(calc((1 - var(--l,0)) * 2px))}
+.hdash img{opacity:calc(.7 + var(--l,0) * .3);filter:blur(calc((1 - var(--l,0)) * 2px))}
 .hd-sh,.hd-load{display:none}
 /* portal: título en 2 líneas como el resto */
 .tp-left .h2{max-width:none}
@@ -2124,6 +2124,43 @@ html.has-cur :is(p,h1,h2,h3,li):not(:is(a,button,label,summary,[role=button],[da
 .mph{--w:330px;left:12%;top:calc(50% + 90px)}
 }
 @media (min-width:1024px) and (max-width:1279px){.mph{--w:300px;left:5%}}
+
+/* r26 · teléfono: cada captura entera, a ancho completo y legible */
+@media (max-width:767px){
+/* hero: el panel del día, de frente */
+.hscr{min-height:0!important;flex:none!important;margin:0 6px!important}
+.hdash{position:relative!important;left:auto!important;bottom:auto!important;margin:0 auto!important;width:calc(100% - 28px)!important;height:auto!important;display:block!important;border-radius:16px 16px 0 0!important}
+.hdash img{display:block;width:100%!important;max-width:none!important;margin:0!important;height:auto!important;aspect-ratio:700/860;object-fit:cover;object-position:top}
+/* pasos: la captura recortada, sin inclinar ni cortar */
+.sv{height:auto!important;aspect-ratio:auto!important;max-height:none!important;padding:18px 12px!important;display:block!important}
+.sv .tab{position:relative!important;left:auto!important;top:auto!important;width:100%!important;transform:none!important;padding:7px!important;border-radius:16px!important}
+.sv .tab::after{content:none!important}
+.sv .tab img{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important;border-radius:9px!important}
+/* tarjetas: la captura sentada abajo, entera */
+.czc.on .czv{display:flex!important;height:auto!important;min-height:0!important;margin-top:12px;padding:6px 14px 0;align-items:flex-end;justify-content:center}
+.czc.on .mk.shot{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;translate:none!important;width:100%!important;max-width:380px;height:auto!important;margin:0;border-radius:14px 14px 0 0}
+.czc.on .mk.shot img:not(.vp){display:block;width:100%!important;height:auto!important;max-width:100%!important;object-fit:contain!important}
+.czc.on .mk.s2{max-width:250px}
+.czc.on .mk.s4 .vp{width:70%!important;bottom:14px!important}
+}
+@media (max-width:767px){
+/* portal: el panel se arma en flujo, sin los huecos del cuadrado */
+.tp-pan{aspect-ratio:auto!important;height:auto!important;max-height:none!important}
+.tp-pan .cg-in{position:relative!important;inset:auto!important;font-size:15px!important;padding:0!important;display:block!important}
+.tp-pan .sc.on{position:relative!important;inset:auto!important;display:flex;flex-direction:column;gap:12px;padding:18px 14px}
+.tp-pan .sc:not(.on){position:absolute!important;inset:0;pointer-events:none}
+.tp-pan .sc.on>*{position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto!important;transform:none!important;margin:0!important}
+.tp-pan .sc .cur{display:none!important}
+.tp-pan .sc.on .toast{align-self:center;opacity:1}
+}
+@media (max-width:767px){
+.tp-pan .ro{display:grid!important;grid-template-columns:auto 1fr;align-items:center;gap:8px 12px}
+.tp-pan .ro .tx{min-width:0}
+.tp-pan .ro .bs{grid-column:2;display:flex;gap:8px}
+.tp-pan .ro .bs .bt{position:relative}
+}
+@media (max-width:767px){.tp-pan .sa .toast{display:none!important}}
+@media (max-width:767px){.hpill .hdot{display:none!important}}
 </style>
 </head>
 <body>
@@ -2225,7 +2262,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <div class="hscr" aria-hidden="true">
 <div class="hdash" id="hdash">
 <div class="hd-load"><i></i></div>
-<img src="img/hero-dashboard.jpg" width="2304" height="1440" alt="" decoding="async">
+<picture style="display:contents"><source media="(max-width:767px)" srcset="img/m/hero-m.jpg"><img src="img/hero-dashboard.jpg" width="2304" height="1440" alt="" decoding="async"></picture>
 <div class="hd-sh"></div>
 <div class="hd-fl f1"><svg class="i" aria-hidden="true"><use href="#check"/></svg>Note signed</div>
 </div>
@@ -2310,7 +2347,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <p class="lead">Clinical Mode is a full-screen workspace with only the patient in the chair. Mark conditions and procedures on a 32-tooth odontogram by tap, keep each finding Active, In treatment or Discarded, and go from vitals to radiographs in one place.</p>
 <ul class="chips stg"><li>Dental assessment</li><li>Periodontal exam</li><li>Findings panel</li><li>Real time or post-visit</li></ul>
 </div>
-<div class="sv g1"><div class="tab"><img src="img/seq2-chart.jpg" width="1992" height="1278" alt="Clinical Mode dental chart with all 32 teeth and the chart view toggles" loading="lazy"></div></div>
+<div class="sv g1"><div class="tab"><picture><source media="(max-width:767px)" srcset="img/seq2-chart-m.jpg"><img src="img/seq2-chart.jpg" width="1992" height="1278" alt="Clinical Mode dental chart with all 32 teeth and the chart view toggles" loading="lazy"></picture></div></div>
 </article>
 <article class="step">
 <div class="stxt">
@@ -2318,7 +2355,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <p class="lead">The dashboard opens on today: appointments, the waiting room and open encounters, with who is still to check in and which patient is in each room.</p>
 <ul class="chips stg"><li>Appointments</li><li>Waiting room</li><li>Open encounters</li></ul>
 </div>
-<div class="sv g2"><div class="tab"><img src="img/hero-dashboard.jpg" width="2304" height="1440" alt="Confidentally dashboard with the To check in, Waiting room and Rooms panels for the day" loading="lazy"></div></div>
+<div class="sv g2"><div class="tab"><picture><source media="(max-width:767px)" srcset="img/m/dash-wait-m.jpg"><img src="img/hero-dashboard.jpg" width="2304" height="1440" alt="Confidentally dashboard with the To check in, Waiting room and Rooms panels for the day" loading="lazy"></picture></div></div>
 </article>
 <article class="step">
 <div class="stxt">
@@ -2326,7 +2363,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <p class="lead">See a week of every operatory at a glance and set roles and permissions per location.</p>
 <ul class="chips stg"><li>Scheduling</li><li>Roles and permissions</li><li>Locations</li></ul>
 </div>
-<div class="sv g3"><div class="tab"><img src="img/seq2-scheduling.jpg" width="1804" height="1060" style="object-fit:contain" alt="Scheduling week of Feb 22 to 28, 2026 with appointments by hour" loading="lazy"></div></div>
+<div class="sv g3"><div class="tab"><picture><source media="(max-width:767px)" srcset="img/seq2-scheduling-m.jpg"><img src="img/seq2-scheduling.jpg" width="1804" height="1060" style="object-fit:contain" alt="Scheduling week of Feb 22 to 28, 2026 with appointments by hour" loading="lazy"></picture></div></div>
 </article>
 </div>
 </div>
@@ -2402,19 +2439,19 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 </div>
 <div class="czp"><div class="cz" data-cz><article class="czc on" data-i="0" tabindex="0" role="button" aria-expanded="true">
 <div class="czt"><h3>Built for the chair</h3><p>A full-screen workspace with only the patient in the chair.</p><ul class="czb"><li><i class="ci c0"><svg class="i" aria-hidden="true"><use href="#monitor"/></svg></i>Desktop and iPad</li><li><i class="ci c1"><svg class="i" aria-hidden="true"><use href="#pulse"/></svg></i>From vitals to radiographs</li><li><i class="ci c2"><svg class="i" aria-hidden="true"><use href="#user"/></svg></i>Only the patient in view</li></ul></div>
-<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s1"><img src="img/cm/cm-1.webp" alt="" loading="lazy" decoding="async"></figure></div>
+<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s1"><picture><source media="(max-width:767px)" srcset="img/cm/m-1.webp"><img src="img/cm/cm-1.webp" alt="" loading="lazy" decoding="async"></picture></figure></div>
 <span class="czbar" aria-hidden="true"><i></i></span>
 </article><article class="czc" data-i="1" tabindex="0" role="button" aria-expanded="false">
 <div class="czt"><h3>Findings in one panel</h3><p>Every finding from every exam, in one list.</p><ul class="czb"><li><i class="ci c0"><svg class="i" aria-hidden="true"><use href="#clip"/></svg></i>Findings from every exam</li><li><i class="ci c1"><svg class="i" aria-hidden="true"><use href="#check"/></svg></i>Active, In treatment or Discarded</li><li><i class="ci c2"><svg class="i" aria-hidden="true"><use href="#lines"/></svg></i>One list for the whole visit</li></ul></div>
-<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s2"><img src="img/cm/cm-2.webp" alt="" loading="lazy" decoding="async"></figure></div>
+<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s2"><picture><source media="(max-width:767px)" srcset="img/cm/m-2.webp"><img src="img/cm/cm-2.webp" alt="" loading="lazy" decoding="async"></picture></figure></div>
 <span class="czbar" aria-hidden="true"><i></i></span>
 </article><article class="czc" data-i="2" tabindex="0" role="button" aria-expanded="false">
 <div class="czt"><h3>Tap a tooth, any tooth</h3><p>Chart one tooth, or select several at once.</p><ul class="czb"><li><i class="ci c0"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg></i>32 teeth, Universal numbering</li><li><i class="ci c1"><svg class="i" aria-hidden="true"><use href="#plus"/></svg></i>Select several at once</li><li><i class="ci c2"><svg class="i" aria-hidden="true"><use href="#pen"/></svg></i>Chart them together</li></ul></div>
-<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s3"><img src="img/cm/cm-3.webp" alt="" loading="lazy" decoding="async"></figure></div>
+<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s3"><picture><source media="(max-width:767px)" srcset="img/cm/m-3.webp"><img src="img/cm/cm-3.webp" alt="" loading="lazy" decoding="async"></picture></figure></div>
 <span class="czbar" aria-hidden="true"><i></i></span>
 </article><article class="czc" data-i="3" tabindex="0" role="button" aria-expanded="false">
 <div class="czt"><h3>Real time, or after</h3><p>Chart in the chair or finish at the end of the day.</p><ul class="czb"><li><i class="ci c0"><svg class="i" aria-hidden="true"><use href="#clock"/></svg></i>Chart during the visit</li><li><i class="ci c1"><svg class="i" aria-hidden="true"><use href="#cal"/></svg></i>Finish after the visit</li><li><i class="ci c2"><svg class="i" aria-hidden="true"><use href="#sign"/></svg></i>The same signed record</li></ul></div>
-<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s4"><img src="img/cm/cm-4.webp" alt="" loading="lazy" decoding="async"><img class="vp" src="img/cm/cm-voice.webp" alt="" loading="lazy" decoding="async"></figure></div>
+<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s4"><picture><source media="(max-width:767px)" srcset="img/cm/m-4.webp"><img src="img/cm/cm-4.webp" alt="" loading="lazy" decoding="async"></picture><img class="vp" src="img/cm/cm-voice.webp" alt="" loading="lazy" decoding="async"></figure></div>
 <span class="czbar" aria-hidden="true"><i></i></span>
 </article></div></div>
 </div>
