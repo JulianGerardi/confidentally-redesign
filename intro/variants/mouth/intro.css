@@ -73,3 +73,12 @@ html[data-intro="done"] .mx-intro__cue,html[data-intro="done"] .mx-intro__skip,.
 
 /* sin globo "Tooth 30" ni sombra elíptica bajo el diente */
 .mx-intro__chip{display:none!important}
+
+/* r28: video de entrada — el diente se vuelve la marca, se escribe el nombre y un círculo abre el hero (sin diente en el hero) */
+.mx-intro__cue{display:none!important}
+.mx-logo{position:absolute;width:var(--lw);height:var(--lh);pointer-events:none;will-change:transform,opacity}
+.mx-logo img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mx-logo__marca{clip-path:inset(0 83.9% 0 0);transform-origin:8% 50%;opacity:0}
+.mx-logo__nombre{clip-path:inset(0 100% 0 16.5%);opacity:0}
+.mx-anillo{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid rgba(29,86,188,.55);box-shadow:0 0 60px 8px rgba(58,160,224,.25);pointer-events:none;opacity:0}
+.mx-intro__stage{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}

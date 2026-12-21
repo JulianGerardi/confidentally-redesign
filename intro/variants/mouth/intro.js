@@ -11,9 +11,10 @@ const GIRO = Math.PI * 2;
 const ARCO = { w: 640, h: 740, corte: 368, molar: { x: 182, y: 489, w: 108 } };
 const MOLAR = { y0: -0.934, y1: 0.8, alto: 1.734, centro: -0.067, cuello: 0.08 };
 // Tramos del progreso: sale del alvéolo → arriba (gira 360°) → la boca se va y vuela al hero → entrega el canvas al hueco.
-const P = { sale: 0.06, arriba: 0.42, va: 0.54, llega: 0.88, listo: 0.92, entrega: 0.95 };
+// r28: reloj propio (como un video). Tramos: el diente sube y gira → la boca se va → el diente se vuelve la marca (marca) → se escribe el nombre (palabra) → círculo que abre el hero (iris).
+const P = { sale: 0.06, arriba: 0.42, va: 0.54, llega: 0.66, marca: 0.64, palabra: 0.7, iris: 0.84, listo: 0.97, entrega: 0.999 };
 // Reloj → progreso [segundos, p] (r17: ×1,43, de 4,9 a 7 s); ADELANTO: lo que tarda en terminar desde un clic, toque, Escape o Enter.
-const RELOJ = [[0, 0], [0.7, 0.02], [3.4, 0.42], [4.2, 0.54], [7, 1]], DURA = 7, ADELANTO = 0.8, PX = 360; // r19: el scroll maneja el reloj: PX px de rueda = 1 s de reloj (unos 2500 px la entrada completa)
+const RELOJ = [[0, 0], [0.7, 0.02], [3.4, 0.42], [4.2, 0.54], [5.0, 0.66], [6.2, 0.84], [7.6, 1]], DURA = 7.6, ADELANTO = 0.8, PX = 360; // r19: el scroll maneja el reloj: PX px de rueda = 1 s de reloj (unos 2500 px la entrada completa)
 const enReloj = (t) => { for (let i = 1; i < RELOJ.length; i++) { const [t1, p1] = RELOJ[i], [t0, p0] = RELOJ[i - 1]; if (t <= t1) return mix(p0, p1, clamp((t - t0) / (t1 - t0))); } return 1; };
 // Borde de los dientes de arriba (arcada, px CSS): x → y más bajo. La corona nunca lo cruza.
 const BORDE = [[120, 308], [160, 346], [200, 336], [240, 304], [280, 291], [400, 291], [440, 302], [480, 335], [520, 348], [560, 311]];
@@ -36,6 +37,8 @@ function armarDom(root, titulo) {
       <div class="mx-arco__sup"><img src="${aqui('arch-up.webp')}" width="${ARCO.w}" height="${ARCO.corte}" alt="" fetchpriority="high"></div>
       ${inf('arch-lo-azul.webp')}
     </div>
+    <div class="mx-anillo" aria-hidden="true"></div>
+    <div class="mx-logo" aria-hidden="true"><img class="mx-logo__marca" src="${recurso('logo-full.png')}" width="632" height="119" alt=""><img class="mx-logo__nombre" src="${recurso('logo-full.png')}" width="632" height="119" alt=""></div>
     <div class="mx-arco mx-frente" aria-hidden="true" hidden>${inf('arch-frente.webp')}</div>
     <div class="mx-intro__chip" aria-hidden="true"><span class="mx-intro__chip-txt"><i></i>Tooth 30</span><span class="mx-intro__chip-linea"></span></div>
     <button type="button" class="mx-intro__cue" tabindex="-1" aria-hidden="true">
@@ -47,7 +50,7 @@ function armarDom(root, titulo) {
   const u = (s) => root.querySelector(s);
   return {
     stage: u('.mx-intro__stage'), bg: u('.mx-intro__bg'), ui: u('.mx-intro__ui'), titulo: u('.mx-intro__titulo'), cue: u('.mx-intro__skip'),
-    arco: u('.mx-arco'), sup: u('.mx-arco__sup'), inf: u('.mx-arco__inf'), infImg: u('.mx-arco__inf img'),
+    logo: u('.mx-logo'), anillo: u('.mx-anillo'), marca: u('.mx-logo__marca'), nombre: u('.mx-logo__nombre'), arco: u('.mx-arco'), sup: u('.mx-arco__sup'), inf: u('.mx-arco__inf'), infImg: u('.mx-arco__inf img'),
     frente: u('.mx-frente'), frenteInf: u('.mx-frente .mx-arco__inf'), chip: u('.mx-intro__chip'), chipTxt: u('.mx-intro__chip-txt'),
   };
 }
@@ -162,12 +165,12 @@ export function mountIntro(rootEl, opciones = {}) {
 
   // Reloj: arranca cuando el diente 3D está listo; adelantar acelera lo que falta para que termine en ADELANTO s.
   let t = 0, ritmo = 1, corre = false, terminado = false, progreso = 0, destruido = false, revelado = false, salio = false;
-  const adelantar = () => { if (terminado) return; if (!corre) return terminar(); alvo = DURA; despertar(); };
+  const adelantar = () => { if (terminado) return; if (!corre) return terminar(); ritmo = 4.5; despertar(); };
   const terminar = () => { t = DURA; progreso = 1; corre = false; if (!tres) imagenQuieta(); despertar(); pintar(performance.now()); };
   on(dom.cue, 'click', adelantar);
   // r19: la entrada la maneja el scroll (rueda, dedo o teclas) y se puede volver atrás hasta que sale; "Skip intro", Escape o Enter la saltean.
   let alvo = 0;
-  const mueve = (d) => { if (terminado || !corre) return; alvo = clamp(alvo + d, 0, DURA); despertar(); };
+  const mueve = () => {}; // r28: el scroll no maneja la entrada; corre sola
   const frena = (e) => { if (!terminado && e.cancelable) e.preventDefault(); };
   const TECLAS = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '];
   on(window, 'wheel', (e) => { frena(e); mueve(e.deltaY * (e.deltaMode === 1 ? 16 : 1) / PX); }, { passive: false });
@@ -189,6 +192,26 @@ export function mountIntro(rootEl, opciones = {}) {
     const arriba = dom.titulo.offsetTop + dom.titulo.offsetHeight + (movil ? 16 : 24), abajo = H - (movil ? 88 : 92);
     z = Math.min((abajo - arriba) / ARCO.h, ((movil ? 0.96 : 0.58) * W) / ARCO.w);
     base = { x: W / 2, y: arriba + (abajo - arriba) / 2 };
+    const lw = movil ? Math.min(W * 0.74, 320) : clamp(W * 0.34, 300, 500), lh = lw * 119 / 632, ly = H * (movil ? 0.44 : 0.46);
+    logoPos = { lw, h: lh, y: ly, mx: W / 2 - lw / 2 + lw * 51 / 632 };
+    dom.logo.style.cssText = `--lw:${lw.toFixed(1)}px;--lh:${lh.toFixed(1)}px;left:${(W / 2 - lw / 2).toFixed(1)}px;top:${(ly - lh / 2).toFixed(1)}px`;
+  };
+  let logoPos = { lw: 300, h: 56, y: 0, mx: 0 };
+  // Marca (el diente se vuelve la C), nombre que se escribe y círculo que abre el hero desde ahí.
+  const pintarLogo = (p) => {
+    const m = tramo(P.marca, P.marca + 0.05, p), n = tramo(P.palabra, P.palabra + 0.09, p), ir = tramo(P.iris, P.listo, p);
+    dom.marca.style.opacity = String(m);
+    dom.marca.style.transform = `scale(${(0.82 + 0.18 * m).toFixed(3)})`;
+    dom.nombre.style.clipPath = `inset(0 ${((1 - n) * 83.5).toFixed(2)}% 0 16.5%)`;
+    dom.nombre.style.opacity = String(Math.min(1, n * 3));
+    dom.logo.style.opacity = String(1 - tramo(P.iris, P.iris + 0.07, p));
+    dom.logo.style.transform = `scale(${(1 + 0.05 * ir).toFixed(3)})`;
+    const R = ir * Math.hypot(W, H) * 0.62, cy = logoPos.y;
+    const mk = ir > 0 ? `radial-gradient(circle at ${(W / 2).toFixed(0)}px ${cy.toFixed(0)}px, transparent ${R.toFixed(0)}px, #000 ${(R + 70).toFixed(0)}px)` : 'none';
+    dom.stage.style.webkitMaskImage = dom.stage.style.maskImage = mk;
+    dom.anillo.style.opacity = String(ir > 0 && ir < 1 ? 0.55 * (1 - ir) : 0);
+    dom.anillo.style.width = dom.anillo.style.height = `${(R * 2 + 70).toFixed(0)}px`;
+    dom.anillo.style.left = `${(W / 2).toFixed(0)}px`; dom.anillo.style.top = `${cy.toFixed(0)}px`;
   };
 
   const raton = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -216,7 +239,7 @@ export function mountIntro(rootEl, opciones = {}) {
     const cue = tramo(P.va - 0.1, P.va, p);
     dom.cue.style.opacity = String(1 - cue);
     dom.cue.style.visibility = cue >= 1 ? 'hidden' : '';
-    dom.bg.style.opacity = String(1 - tramo(P.va + 0.08, P.va + 0.24, p));
+    dom.bg.style.opacity = '1';
     dom.stage.classList.toggle('is-clear', p > P.va + 0.16);
     // Chip "Tooth 30" sobre el molar, sólo al principio.
     const chip = 0; // sin globo "Tooth 30"
@@ -235,7 +258,7 @@ export function mountIntro(rootEl, opciones = {}) {
 
   // Destino del vuelo: el hueco del hero (en px del escenario). Sin hueco, sale por arriba.
   const destino = () => {
-    if (!slot) return { x: W / 2, y: -H * 0.3, k: alveolo.k };
+    if (!slot) return { x: logoPos.mx, y: logoPos.y, k: (logoPos.h * 1.04) / MOLAR.alto };
     const r = slot.getBoundingClientRect(), s = dom.stage.getBoundingClientRect();
     return { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height * 0.44, k: (r.height * 0.78) / MOLAR.alto };
   };
@@ -297,7 +320,8 @@ export function mountIntro(rootEl, opciones = {}) {
   // Eventos del contrato: intro:reveal cuando la boca empieza a irse; data-intro done / intro:exit al terminar (una sola vez).
   const pintarDom = (p) => {
     dom.stage.classList.toggle('is-gone', p >= 0.995);
-    if (p >= P.va + 0.08 && !revelado) { revelado = true; rootEl.dispatchEvent(new CustomEvent('intro:reveal', { bubbles: true })); }
+    pintarLogo(p);
+    if (p >= P.iris && !revelado) { revelado = true; rootEl.dispatchEvent(new CustomEvent('intro:reveal', { bubbles: true })); }
     if (p > P.listo && !salio) { salio = true; html.dataset.intro = 'done'; rootEl.dispatchEvent(new CustomEvent('intro:exit', { bubbles: true })); }
     if (p >= 1) terminado = true;
   };
@@ -305,8 +329,8 @@ export function mountIntro(rootEl, opciones = {}) {
   // reloj de la entrada en tiempo real (tope 200 ms por cuadro); vista: segundos visibles desde el primer cuadro, pasados DURA + 1 s cierra en ADELANTO
   let previo = performance.now(), reloj = 0, vista = 0;
   function pintar(ahora) {
-    const real = Math.max(0, ahora - previo) / 1000, dt = Math.min(0.064, real); previo = ahora;
-    if (corre) { if (progreso > P.listo - 0.02) alvo = DURA; const k = alvo === DURA && progreso > P.listo - 0.02 ? 1 - Math.exp(-dt / 0.25) : 1 - Math.exp(-dt / 0.14); t += (alvo - t) * k; if (Math.abs(alvo - t) < 0.003) t = alvo; progreso = enReloj(t); if (t >= DURA) { t = DURA; corre = false; } }
+    const real = Math.max(0, ahora - previo) / 1000, dt = Math.min(0.1, real); previo = ahora;
+    if (corre) { t += dt * ritmo; progreso = enReloj(t); if (t >= DURA) { t = DURA; corre = false; } }
     const kr = 1 - Math.exp(-dt / 0.3);
     raton.x += (raton.tx - raton.x) * kr; raton.y += (raton.ty - raton.y) * kr;
     const p = progreso;
@@ -321,6 +345,7 @@ export function mountIntro(rootEl, opciones = {}) {
       dom.frente.hidden = !q.frente || enHueco;
       if (enHueco) { const r = hueco.getBoundingClientRect(), s = dom.stage.getBoundingClientRect(); q.x -= r.left - s.left; q.y -= r.top - s.top; }
       tres.pintar(q);
+      tres.canvas.style.opacity = String(1 - tramo(P.marca, P.marca + 0.05, p));
     }
   }
 
