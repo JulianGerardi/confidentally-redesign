@@ -70,3 +70,6 @@
 @media (hover:hover) and (pointer:fine){.mx-intro__skip:hover{background:#fff;color:#09090b}}
 @media (max-width:767px){.mx-intro__skip{right:14px;top:14px}}
 html[data-intro="done"] .mx-intro__cue,html[data-intro="done"] .mx-intro__skip,.mx-intro__stage.is-gone .mx-intro__cue,.mx-intro__stage.is-gone .mx-intro__skip{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+
+/* sin globo "Tooth 30" ni sombra elíptica bajo el diente */
+.mx-intro__chip{display:none!important}

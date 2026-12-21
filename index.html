@@ -2161,9 +2161,277 @@ html.has-cur :is(p,h1,h2,h3,li):not(:is(a,button,label,summary,[role=button],[da
 }
 @media (max-width:767px){.tp-pan .sa .toast{display:none!important}}
 @media (max-width:767px){.hpill .hdot{display:none!important}}
+
+/* r27 · capturas recreadas en HTML (fieles a la app, estética del sitio) */
+.ux{--ub:#1d56bc;font:500 12px/1.35 Inter,"Inter Fallback",ui-sans-serif,system-ui,sans-serif;color:#18181b;text-align:left;position:relative;-webkit-font-smoothing:antialiased;letter-spacing:0}
+.ux *{box-sizing:border-box}
+.ux .i{width:12px;height:12px;stroke-width:2}
+.ux b{font-weight:600}
+.ux small{display:block;font-size:10.5px;line-height:1.3;color:#71717a;font-weight:500}
+.ux em{font-style:normal;color:var(--ub)}
+.ux i{font-style:normal}
+.ux p{margin:0}
+.ux h4,.ux h5{margin:0;font-weight:600}
+
+/* entrada escalonada: sube y aparece, una pieza tras otra */
+.js .ux:not(.ux-go) [data-a]{opacity:0}
+.ux-go [data-a]{animation:uxIn .65s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms + 120ms)}
+@keyframes uxIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+
+/* piezas */
+.ux-av{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none;background:#1d56bc;color:#fff;font:600 10px/1 Inter,"Inter Fallback",system-ui,sans-serif}
+.ux-av.t1{background:#2f74f5}.ux-av.t2{background:#0e7490}
+.ux-pill{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:10.5px;font-weight:600;white-space:nowrap;flex:none}
+.ux-pill.ok{background:#e6f6ec;color:#157a45}.ux-pill.wait{background:#fff3d6;color:#9a5b05}.ux-pill.bad{background:#fdecec;color:#b42318}.ux-pill.info{background:#e6efff;color:#1d56bc}.ux-pill.mut{background:#f1f2f5;color:#52525b}
+.ux-pill.o{background:#fff;box-shadow:inset 0 0 0 1.2px currentColor}
+.ux-btn{display:inline-grid;place-items:center;height:22px;padding:0 9px;border-radius:7px;background:#1d56bc;color:#fff;font-size:10.5px;font-weight:600;white-space:nowrap;flex:none}
+.ux-btn.g{background:#1a804d}
+.ux-chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1px #dfe3ec;font-size:10.5px;font-weight:600;color:#27272a;white-space:nowrap;flex:none}
+.ux-chip em{font-weight:600}
+.ux-dt{display:inline-flex;border-radius:8px;overflow:hidden;font-size:10.5px;flex:none}
+.ux-dt b{padding:5px 10px;background:#1d56bc;color:#fff}.ux-dt b+b{background:#3a74d6}
+.ux-seg,.ux .useg{display:inline-flex;border-radius:8px;background:#f1f3f8;padding:2px;font-size:10.5px}
+.ux-seg i,.ux .useg b{padding:4px 9px;border-radius:6px;color:#52525b;font-weight:600}
+.ux-seg i.on,.ux .useg b.on{background:#1d56bc;color:#fff}
+.ux-cur{position:absolute;width:20px;height:20px;z-index:7;pointer-events:none;opacity:0;filter:drop-shadow(0 2px 3px rgb(11 27 68/.3))}
+.ux-cur svg{display:block;width:100%;height:100%}
+.ux-toast{position:absolute;right:12px;bottom:12px;z-index:6;display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 8px;border-radius:999px;background:#fff;font-size:11px;font-weight:600;box-shadow:0 0 0 1px rgb(15 30 60/.06),0 10px 24px -8px rgb(16 40 110/.35);opacity:0;transform:translateY(8px)}
+.ux-toast .i{width:16px;height:16px;padding:3px;border-radius:50%;background:#1a804d;color:#fff;stroke-width:3}
+
+/* dashboard */
+.ux-dash{display:grid;grid-template-columns:1fr;height:100%;background:#fff;min-width:0}
+.ux-dash.full{grid-template-columns:54px 1fr}
+.ux-rail{background:#f7faff;box-shadow:inset -1px 0 #f1f1f4;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0}
+.ux-rail i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#71717a}
+.ux-rail i .i{width:15px;height:15px}
+.ux-rail i.lg{background:#1d56bc;margin-bottom:6px}.ux-rail i.lg svg{width:18px;height:18px}
+.ux-rail i:nth-child(2){background:#e3edff;color:#1d56bc}
+.ux-mn{padding:0 18px 12px;min-width:0;overflow:hidden}
+.ux-dash:not(.full) .ux-mn{padding-top:14px}
+.ux-tb{display:flex;justify-content:space-between;align-items:center;margin:0 -18px 12px;padding:10px 18px;border-bottom:1px solid #f1f1f4}
+.ux-tb b{font-size:11.5px}.ux-tb .r{display:flex;align-items:center;gap:14px}
+.ux-ib{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #e4e4e7;color:#52525b}
+.ux-me{display:flex;align-items:center;gap:7px}.ux-me i{width:24px;height:24px;border-radius:7px;background:#1d56bc;color:#fff;display:grid;place-items:center;font-size:9px;font-weight:600}
+.ux-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ux-ttl{display:flex;align-items:center;gap:12px}
+.ux-ttl h4{font-size:17px;letter-spacing:-.01em}
+.ux-kp{display:flex;gap:16px;font-size:10.5px;color:#52525b}
+.ux-kp span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ux-kp b{color:#1d56bc;font-size:12px}
+.ux-kp .i{color:#8eaadd}
+.ux-cols{display:grid;grid-template-columns:1fr 1.25fr .92fr;gap:14px;align-items:start}
+.ux-pn{min-width:0}
+.ux-pn h5{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:2px 0 8px}
+.ux-fl{font-size:10px;font-weight:600;color:#52525b;border-radius:6px;padding:3px 8px;box-shadow:inset 0 0 0 1px #e4e4e7}
+.ux-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #f1f1f4;position:relative}
+.ux-t{display:flex;align-items:center;gap:3px;font-size:10px;color:#71717a;width:42px;flex:none;font-weight:600}
+.ux-t .i{width:10px;height:10px}
+.ux-tx{flex:1;min-width:0}.ux-tx b{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ux-tx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:9.5px}
+.ux-tg{display:flex;gap:3px;flex:none}.ux-tg i{font-size:8.5px;font-weight:700;padding:2px 4px;border-radius:5px;background:#fdecec;color:#b42318}.ux-tg i.ok{background:#e6f6ec;color:#157a45}
+.ux-pn.p2 .ux-t,.ux-pn.p2 .ux-tg{display:none}
+.ux-pn.p2 .ux-pill{font-size:9.5px;padding:0 7px;height:19px}
+.ux-rm{display:grid;grid-template-columns:1fr auto;gap:1px 6px;padding:8px 9px;border-radius:9px;background:#f6f9ff;box-shadow:inset 0 0 0 1px #dbe6fb;margin-bottom:6px;min-width:0}
+.ux-rm b{font-size:11px;font-weight:600}.ux-rm b em{font-weight:500;color:#71717a}
+.ux-rm small{grid-column:1/-1;font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ux-rm .ux-pill{height:18px;font-size:9.5px}
+.ux-rm.em{background:#fafafa;box-shadow:inset 0 0 0 1px #ececf0;align-items:center}
+.ux-rm.em b{grid-row:1}
+
+/* hero: el panel carga y aparece (usa --l del scroll) */
+.hdash>.ux-dash{grid-column:1/-1;width:100%;height:100%;opacity:calc(.4 + var(--l,0) * .6);filter:blur(calc((1 - var(--l,0)) * 5px))}
+
+/* odontograma */
+.ux-chart{padding:14px 14px 16px;background:#fff;border-radius:11px}
+.ux-ch-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.ux-ch-h b{font-size:13px}.ux-ch-h small{margin-top:1px;font-size:10px}
+.ux-tg5{display:flex;gap:4px;flex:none}.ux-tg5 i{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:#71717a;box-shadow:inset 0 0 0 1px #dfe3ec}
+.ux-tg5 i.on{background:#e6efff;color:#1d56bc;box-shadow:inset 0 0 0 1.4px #8eaadd}.ux-tg5 .i{width:14px;height:14px}
+.ux-teeth{display:grid;gap:12px}
+.ux-ar{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+.ux-teeth .t{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 2px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1px #e8ebf2;min-width:0}
+.ux-teeth .t b{font-size:9.5px;color:#52525b;line-height:1.3}
+.ux-teeth .t svg{display:block;width:100%;height:auto}
+.ux-teeth .t svg.r{aspect-ratio:32/44}.ux-teeth .t svg.o{aspect-ratio:1}
+.ux-teeth .t.lo svg.r{transform:scaleY(-1)}
+.ux-teeth .t.sel{background:#e6efff;box-shadow:inset 0 0 0 1.4px #5b8def}
+.ux-teeth .t.sel b{color:#1d56bc}
+.ux-teeth .t.tg{transition:none}
+.ux-pop{position:absolute;left:50%;top:calc(100% - 8px);z-index:5;display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:10px;background:#fff;white-space:nowrap;box-shadow:0 0 0 1px rgb(15 30 60/.06),0 12px 28px -8px rgb(16 40 110/.4);opacity:0;transform:translate(-30%,6px) scale(.94);transform-origin:20% 0}
+.ux-pop b{font-size:11px}
+
+/* agenda */
+.ux-sch{--n:6;--o:0;--hh:42px;padding:12px 14px 0;background:#fff;border-radius:11px;overflow:hidden}
+.ux-sh-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}.ux-sh-h>b{font-size:14px}.ux-sh-h .ux-seg{margin-left:auto}
+.ux-grid .gh{display:grid;grid-template-columns:36px repeat(var(--n),minmax(0,1fr))}
+.ux-grid .gh::before{content:""}
+.ux-grid .d{text-align:center;padding:2px 0 6px}.ux-grid .d small{font-size:9px;letter-spacing:.08em;font-weight:600}
+.ux-grid .d b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:600}
+.ux-grid .d.on b{background:#1d56bc;color:#fff}
+.ux-grid .gb{display:grid;grid-template-columns:36px minmax(0,1fr)}
+.ux-grid .hr{position:relative}.ux-grid .hr span{position:absolute;top:calc(var(--h) * var(--hh));transform:translateY(-6px);font-size:9px;color:#71717a;font-weight:600}
+.ux-grid .cl{position:relative;height:calc(5.2 * var(--hh));background:repeating-linear-gradient(to bottom,#e9ecf3 0 1px,transparent 1px var(--hh)),repeating-linear-gradient(to right,#e9ecf3 0 1px,transparent 1px calc(100% / var(--n)));border-top:1px solid #e9ecf3}
+.ux-grid .bl{position:absolute;left:calc((var(--c) - var(--o)) * 100% / var(--n) + 2px);width:calc(100% / var(--n) - 4px);top:calc(var(--t) * var(--hh) + 2px);height:calc(var(--du) * var(--hh) - 4px);border-radius:6px;padding:3px 5px;overflow:hidden;border-left:3px solid;font-size:9px;white-space:nowrap}
+.ux-grid .bl b{display:block;font-size:9px;line-height:1.25}.ux-grid .bl small{font-size:9px;color:inherit;opacity:.85;overflow:hidden;text-overflow:ellipsis}
+.ux-grid .bl.b{background:#e6efff;border-color:#1d56bc;color:#1d3f8a}.ux-grid .bl.g{background:#dcf4e5;border-color:#1a804d;color:#145c38}.ux-grid .bl.a{background:#fff0cc;border-color:#d97706;color:#8a520a}
+.ux-grid .bl.nw{background:#1d56bc;border-color:#0f3d8f;color:#fff;opacity:0;z-index:3;box-shadow:0 8px 18px -6px rgb(29 86 188/.6)}
+.ux-grid .bl.nw .ux-cur{right:6px;bottom:-4px;left:auto}
+
+/* ---- bucles de interacción (se ven cuando la pieza está activa) ---- */
+.ux-go .ux-chart .t.tg,.ux-go.ux-chart .t.tg{animation:uxTg 8s ease-in-out 1.6s infinite}
+.ux-go.ux-chart .t.tg .ux-cur{animation:uxCur1 8s ease-in-out 1.6s infinite}
+.ux-go.ux-chart .t.tg .ux-pop{animation:uxPop 8s var(--ease) 1.6s infinite}
+.ux-go.ux-chart .t.tg .o{animation:uxCar 8s ease-in-out 1.6s infinite}
+.ux-go.ux-chart .ux-toast{animation:uxToast 8s var(--ease) 1.6s infinite}
+.ux-chart .t.tg .ux-cur{left:48%;top:56%}
+@keyframes uxTg{0%,28%{box-shadow:inset 0 0 0 1px #e8ebf2;background:#fff}34%,82%{box-shadow:inset 0 0 0 1.4px #5b8def;background:#e6efff}92%,100%{box-shadow:inset 0 0 0 1px #e8ebf2;background:#fff}}
+@keyframes uxCur1{0%{opacity:0;transform:translate(-120px,60px)}8%{opacity:1;transform:translate(-110px,52px)}28%{opacity:1;transform:translate(0,0)}33%{transform:translate(0,0) scale(.82)}38%{opacity:1;transform:translate(0,0) scale(1)}74%{opacity:1;transform:translate(0,0)}86%,100%{opacity:0;transform:translate(30px,20px)}}
+@keyframes uxPop{0%,34%{opacity:0;transform:translate(-30%,6px) scale(.94)}42%,72%{opacity:1;transform:translate(-30%,0) scale(1)}82%,100%{opacity:0;transform:translate(-30%,4px) scale(.96)}}
+@keyframes uxCar{0%,54%{filter:none}60%,84%{filter:drop-shadow(0 0 0 transparent) saturate(1)}}
+@keyframes uxToast{0%,60%{opacity:0;transform:translateY(8px)}68%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(4px)}}
+
+.ux-btn.chk .a,.ux-btn.chk .b2{grid-area:1/1}
+.ux-btn.chk .b2{opacity:0}
+.ux-go.ux-dash .ux-btn.chk{animation:uxChk 9s ease-in-out 1.8s infinite}
+.ux-go.ux-dash .ux-btn.chk .a{animation:uxA 9s ease-in-out 1.8s infinite}
+.ux-go.ux-dash .ux-btn.chk .b2{animation:uxB 9s ease-in-out 1.8s infinite}
+.ux-go.ux-dash .ux-row .ux-cur{right:14px;top:55%;animation:uxCur2 9s ease-in-out 1.8s infinite}
+.ux-go.ux-dash .ux-toast{animation:uxToast 9s var(--ease) 1.8s infinite}
+@keyframes uxChk{0%,30%{background:#1a804d;transform:none}34%{transform:scale(.9)}38%,80%{background:#0f6b3d;transform:none}90%,100%{background:#1a804d}}
+@keyframes uxA{0%,34%{opacity:1}38%,84%{opacity:0}92%,100%{opacity:1}}
+@keyframes uxB{0%,34%{opacity:0}38%,84%{opacity:1}92%,100%{opacity:0}}
+@keyframes uxCur2{0%{opacity:0;transform:translate(-90px,70px)}8%{opacity:1;transform:translate(-84px,60px)}28%{opacity:1;transform:translate(0,0)}32%{transform:scale(.82)}37%{transform:scale(1)}72%{opacity:1}84%,100%{opacity:0;transform:translate(20px,10px)}}
+
+.ux-go.ux-sch .bl.nw{animation:uxNw 9s var(--ease) 2s infinite}
+.ux-go.ux-sch .bl.nw .ux-cur{animation:uxCur3 9s ease-in-out 2s infinite}
+.ux-go.ux-sch .ux-toast{animation:uxToast 9s var(--ease) 2s infinite}
+@keyframes uxNw{0%,30%{opacity:0;transform:scale(.8)}38%{opacity:1;transform:scale(1.03)}42%,84%{opacity:1;transform:none}94%,100%{opacity:0;transform:scale(.96)}}
+@keyframes uxCur3{0%{opacity:0;transform:translate(-70px,-60px)}8%{opacity:1;transform:translate(-64px,-54px)}26%{opacity:1;transform:translate(0,0)}34%{transform:translate(0,0) scale(.84)}40%{transform:none}74%{opacity:1}86%,100%{opacity:0;transform:translate(24px,14px)}}
+
+/* ---- tarjetas "Built for the chair" ---- */
+.mk.shot .ux{width:100%;height:100%;background:#fff}
+.ux-c1{padding:14px 16px;display:flex;flex-direction:column;gap:11px;background:#f7f9fd!important}
+.ux-c1 .top{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:1px solid #e9ecf3;overflow:hidden}
+.ux-c1 .ex{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}.ux-c1 .ex .l{transform:scaleX(-1);width:13px;height:13px}
+.ux-c1 .kv small{font-size:8.5px;letter-spacing:.08em}.ux-c1 .kv b{font-size:11.5px;white-space:nowrap}
+.ux-c1 .tabs{display:flex;align-items:center;gap:8px;overflow:hidden}
+.ux-c1 .plan{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 0 0 1px #e9ecf3}
+.ux-c1 .plan h5{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}.ux-c1 .plan h5 a{font-size:10.5px;font-weight:600;color:#1d56bc}
+.ux-c1 .pr{display:flex;align-items:center;gap:9px;margin-bottom:8px}.ux-c1 .pr>span:nth-child(2){flex:1}.ux-c1 .pr b{font-size:12px}
+.ux-c1 .plan p{font-size:10.5px;color:#71717a;margin-top:3px}.ux-c1 .plan p.bl{color:#1d56bc;font-weight:600;font-size:11.5px}
+.ux-c1 .pg{height:4px;border-radius:4px;background:#eceff5;margin:8px 0 6px}
+.ux-c1 .ft{display:flex;gap:26px;margin-top:10px;padding-top:9px;border-top:1px solid #f1f1f4}.ux-c1 .ft small{font-size:9.5px}.ux-c1 .ft b{font-size:11.5px}
+.ux-c2{padding:12px;display:flex;flex-direction:column;gap:8px;background:#f7f9fd!important}
+.ux-c2 .tb{display:inline-flex;align-self:flex-start;padding:3px;border-radius:9px;background:#e9edf6}.ux-c2 .tb b{padding:6px 11px;border-radius:7px;color:#52525b;font-size:11px}.ux-c2 .tb b.on{background:#1d56bc;color:#fff}
+.ux-c2 .ufd{background:#fff;border-radius:9px;padding:9px 11px 9px 13px;position:relative;box-shadow:0 0 0 1px #e9ecf3}
+.ux-c2 .ufd::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:9px 0 0 9px;background:var(--k,#1d56bc)}
+.ux-c2 .ufd.r{--k:#dc2626}.ux-c2 .ufd.g{--k:#1a804d}.ux-c2 .ufd.b{--k:#1d56bc}
+.ux-c2 .ufd>div{display:flex;align-items:center;gap:8px;margin-bottom:6px}.ux-c2 .ufd small{display:inline-flex;align-items:center;gap:4px}
+.ux-c2 .ufd b{font-size:11.5px}.ux-c2 .ufd p{font-size:10.5px;color:#27272a;margin-top:2px}.ux-c2 .ufd p span{color:#71717a}
+.ux-c3{padding:14px;display:flex;flex-direction:column;gap:9px;background:#fff!important;overflow:hidden}
+.ux-c3 .bar{display:flex;gap:6px;overflow:hidden}
+.ux-c3 .uct{font-size:11px;color:#71717a;text-align:right}.ux-c3 .uct b{color:#18181b}
+.ux-c3 .ux-ar{grid-template-columns:repeat(11,minmax(0,1fr))}
+.ux-c3 .ux-teeth{gap:6px}
+.ux-c3 .ux-ar.lo{display:none}
+.ux-teeth .t.sel{animation:none}
+.ux-go.ux-c3 .t.sel{animation:uxSel 5s ease-in-out 1.2s infinite}
+@keyframes uxSel{0%,12%{background:#fff;box-shadow:inset 0 0 0 1px #e8ebf2}24%,86%{background:#e6efff;box-shadow:inset 0 0 0 1.4px #5b8def}96%,100%{background:#fff;box-shadow:inset 0 0 0 1px #e8ebf2}}
+.ux-c4{padding:12px 14px 0;background:#eef1f7!important;display:flex;flex-direction:column;align-items:center}
+.ux-c4 .doc{width:100%;background:#fff;border-radius:10px 10px 0 0;padding:12px 14px;box-shadow:0 0 0 1px #e4e8f0,0 10px 24px -14px rgb(16 40 110/.35);min-height:210px}
+.ux-c4 .dh{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1.5px solid #18181b;margin-bottom:8px}.ux-c4 .dh b{font-size:11px}.ux-c4 .dh small{font-size:8.5px}.ux-c4 .dh .ux-av{width:22px;height:22px;font-size:8.5px}
+.ux-c4 .k{font-size:8px;letter-spacing:.08em;color:#1d56bc;font-weight:700}.ux-c4 h5{font-size:13px;margin:2px 0 7px}
+.ux-c4 .tbl{display:grid;grid-template-columns:repeat(3,1fr);border-radius:6px;box-shadow:inset 0 0 0 1px #e4e4e7;margin-bottom:8px}.ux-c4 .tbl span{padding:5px 7px;font-size:9.5px;font-weight:600}.ux-c4 .tbl span+span{box-shadow:inset 1px 0 #e4e4e7}.ux-c4 .tbl small{font-size:7.5px;letter-spacing:.05em}
+.ux-c4 .doc p{font-size:9.5px;color:#52525b;margin-bottom:5px}.ux-c4 .doc p.h{display:flex;align-items:center;gap:6px;font-weight:700;color:#18181b;margin-top:6px}.ux-c4 .doc p.h i{color:#1d56bc}
+.ux-c4 .ux-btn.usg{position:absolute;right:12px;top:12px;height:24px;font-size:10px;z-index:3}
+.ux-c4 .ux-btn.usg .a,.ux-c4 .ux-btn.usg .b2{grid-area:1/1;display:inline-flex;align-items:center;gap:4px}.ux-c4 .ux-btn.usg .b2{opacity:0}
+.ux-go.ux-c4 .ux-btn.usg{animation:uxChk2 7s ease-in-out 1.6s infinite}
+.ux-go.ux-c4 .ux-btn.usg .a{animation:uxA 7s ease-in-out 1.6s infinite}.ux-go.ux-c4 .ux-btn.usg .b2{animation:uxB 7s ease-in-out 1.6s infinite}
+@keyframes uxChk2{0%,30%{background:#1d56bc;transform:none}34%{transform:scale(.92)}38%,80%{background:#1a804d;transform:none}92%,100%{background:#1d56bc}}
+.mk.s4 .lis{position:absolute;left:50%;bottom:14px;translate:-50% 0;display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 6px;border-radius:999px;background:#fff;font-size:11.5px;font-weight:600;white-space:nowrap;box-shadow:0 0 0 1px rgb(29 86 188/.18),0 10px 26px -8px rgb(29 86 188/.5);z-index:5}
+.mk.s4 .lis .mic{width:22px;height:22px;border-radius:50%;background:#1d56bc;position:relative}
+.mk.s4 .lis .mic::after{content:"";position:absolute;left:8px;top:5px;width:6px;height:9px;border-radius:3px;background:#fff}
+.mk.s4 .lis .wv{display:inline-flex;align-items:center;gap:2px;height:14px}.mk.s4 .lis .wv i{width:2px;height:4px;border-radius:2px;background:#1d56bc;animation:uxWv .9s ease-in-out infinite}
+.mk.s4 .lis .wv i:nth-child(2n){animation-delay:-.3s}.mk.s4 .lis .wv i:nth-child(3n){animation-delay:-.6s}.mk.s4 .lis .wv i:nth-child(5){animation-delay:-.15s}
+@keyframes uxWv{50%{height:13px}}
+
+/* ---- tamaños en los pasos y las tarjetas ---- */
+@media (min-width:768px){.sv .tab{width:min(100% - 150px,560px)!important;padding:10px!important}}
+.sv .tab>.ux{border-radius:12px;overflow:hidden;background:#fff}
+
+/* ---- escala tipográfica (referencia: Calendly) ---- */
+@media (min-width:1024px){
+.h2{font-size:56px;line-height:1.06;letter-spacing:-.034em}
+.h3{font-size:40px;line-height:1.1;letter-spacing:-.03em}
+.lead{font-size:19px;line-height:1.6}
+}
+@media (max-width:767px){
+.h2{font-size:34px;line-height:1.1;letter-spacing:-.03em}
+.h3{font-size:28px;line-height:1.15;letter-spacing:-.026em}
+.lead{font-size:17px}
+/* teléfono: la misma UI, más corta y con texto legible (nada de la pantalla entera achicada) */
+.ux-dash.full{grid-template-columns:1fr}
+.ux-rail{display:none}
+.ux-mn{padding:0 12px 10px}.ux-tb{margin:0 -12px 10px;padding:9px 12px}
+.ux-tb .ux-loc,.ux-tb .ux-ib{display:none}
+.ux-hd{flex-direction:column;align-items:stretch;gap:8px}
+.ux-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ux-kp span{flex-direction:column;align-items:flex-start;gap:1px;padding:7px 8px;border-radius:9px;background:#f6f9ff;box-shadow:inset 0 0 0 1px #e3ecfb;white-space:normal;font-size:10px;line-height:1.2}
+.ux-kp .i{display:none}.ux-kp b{order:-1;font-size:15px}
+.ux-cols{grid-template-columns:1fr;gap:10px}
+.ux-pn.p3{display:none}
+.ux-pn .ux-row:nth-of-type(n+4){display:none}
+.ux-pn.p2 .ux-row:nth-of-type(n+3){display:none}
+.ux-row{padding:7px 0}.ux-t{width:38px}
+.ux-tx small{font-size:10px}
+.ux-teeth .ux-ar{grid-template-columns:repeat(8,minmax(0,1fr))}
+.ux-teeth .ux-ar .t:nth-child(n+9){display:none}
+.ux-c3 .ux-ar{grid-template-columns:repeat(8,minmax(0,1fr))}
+.ux-c3 .ux-ar .t:nth-child(n+9){display:none}
+.ux-chart{padding:12px}.ux-ch-h small{display:none}
+.ux-teeth .t b{font-size:10px}
+.ux-sch{--n:3;--o:1;--hh:46px}
+.ux-sch .gh .d:nth-of-type(1),.ux-sch .gh .d:nth-of-type(n+5){display:none}
+.ux-sch .bl[style*="--c:0;"],.ux-sch .bl[style*="--c:4;"],.ux-sch .bl[style*="--c:5;"]{display:none}
+.ux-sch .ux-seg i:not(.on),.ux-sch .ux-dt b:first-child{display:none}
+.ux-grid .bl,.ux-grid .bl b,.ux-grid .bl small{font-size:9.5px}
+.ux-c1 .top .kv:nth-of-type(n+4){display:none}.ux-c1 .top .ux-chip{display:none}
+.ux-c1 .tabs .ux-chip:nth-of-type(n+3){display:none}
+.ux-c3 .bar .ux-chip:nth-child(n+5){display:none}
+.sv .tab{width:100%!important;padding:8px!important}
+.hdash>.ux-dash{filter:none}
+}
+@media (prefers-reduced-motion:reduce){
+.ux [data-a]{opacity:1!important;animation:none!important}
+.ux-go .t.tg,.ux-go .ux-cur,.ux-go .ux-pop,.ux-go .ux-toast,.ux-go .bl.nw,.ux-go .ux-btn,.ux-go .ux-btn *,.mk.s4 .lis .wv i,.ux-go .t.sel{animation:none!important}
+.ux-grid .bl.nw{opacity:1}
+}
+
+.ux-pn.p2 .ux-tx small{display:none}
+.ux-pn.p2 .ux-tx b{font-size:11.5px}
+.ux-rm b{white-space:nowrap;font-size:10.5px}.ux-rm b em{font-size:10px}
+.ux-rm small{font-size:9px}
+.ux-pn.p1 .ux-t{width:38px}
+/* paso: la pieza centrada en el panel */
+@media (min-width:768px){.sv{display:grid;place-items:center}.sv .tab{margin:0}}
+@media (min-width:768px){.sv .tab{width:min(100% - 120px,600px)!important}}
+/* tarjeta 1: cabecera sin recortes */
+.ux-c1 .top{padding-top:4px;gap:14px;align-items:flex-end;overflow:hidden}
+.ux-c1 .top .kv small{margin-bottom:1px}
+.ux-c1 .tabs .useg{flex:none}
+.ux-c1 .tabs .useg b{padding:5px 9px;white-space:nowrap}
+
+.ux-dash:not(.full) .ux-pn.p1 .ux-t{display:none}
+.hd-fl.f1{right:auto!important;left:50%;top:9px!important;translate:-50% 0}
+.ux-c3 .ux-ar.up .t{padding-bottom:4px}
 </style>
 </head>
-<body>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="uxr" viewBox="0 0 32 44"><rect x="1" y="5" width="30" height="17" rx="3" fill="#fbe7bd"/><path d="M8.5 6c-1.2 10-.6 18 1.6 30 .6 3.3 3.1 3.3 3.7 0L16 25.5l2.2 10.5c.6 3.3 3.1 3.3 3.7 0 2.2-12 2.8-20 1.6-30" fill="#fff" stroke="#9aa3b2" stroke-width="1.1"/><path d="M6 7.5c3 2.6 6 3.3 10 3.3s7-.7 10-3.3" fill="none" stroke="#ec8c8c" stroke-width="2.2" stroke-linecap="round"/><path d="M12.2 13c.9 4 1.2 8 1.4 12M19.8 13c-.9 4-1.2 8-1.4 12" stroke="#f4aaaa" stroke-width="1.7" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="uxo" viewBox="0 0 32 32"><rect x="1" y="3" width="30" height="26" rx="3" fill="#fbe7bd"/><circle cx="16" cy="16" r="10.5" fill="#fff" stroke="#9aa3b2" stroke-width="1.1"/><path d="M16 6.5v19M6.5 16h19M9.5 9.5l13 13M22.5 9.5l-13 13" stroke="#d3d8e2" stroke-width="1" fill="none"/></symbol>
+<symbol id="uxcar" viewBox="0 0 32 32"><rect x="1" y="3" width="30" height="26" rx="3" fill="#fbe7bd"/><circle cx="16" cy="16" r="10.5" fill="#fff" stroke="#9aa3b2" stroke-width="1.1"/><path d="M12 12l8 8M20 12l-8 8" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="16" r="3.2" fill="#ef4444" opacity=".35"/></symbol>
+<symbol id="uxcur" viewBox="0 0 24 24"><path d="M5 3l14 7.5-6 1.8-2.6 5.7z" fill="#fff" stroke="#0b1b44" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+</defs></svg>
 <div id="intro-root"></div>
 <script type="module">
 const root = document.getElementById('intro-root');
@@ -2262,7 +2530,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <div class="hscr" aria-hidden="true">
 <div class="hdash" id="hdash">
 <div class="hd-load"><i></i></div>
-<picture style="display:contents"><source media="(max-width:767px)" srcset="img/m/hero-m.jpg"><img src="img/hero-dashboard.jpg" width="2304" height="1440" alt="" decoding="async"></picture>
+<div class="ux ux-dash full" aria-hidden="true"><aside class="ux-rail"><i class="lg"><svg viewBox="0 0 24 24"><path d="M17 6.5A7.5 7.5 0 1 0 17 17.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#user"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#cal"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#lines"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#clip"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#phone"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#pulse"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#shield"/></svg></i></aside><div class="ux-mn"><div class="ux-tb"><span><b>Hi! Dentist Sarah</b><small>Saturday, February 28, 2026</small></span><span class="r"><span class="ux-loc"><b>Abril</b><small>Los Angeles</small></span><i class="ux-ib"><svg class="i " aria-hidden="true"><use href="#user"/></svg></i><span class="ux-me"><i>SS</i><b>Sarah Stone</b></span></span></div><div class="ux-hd"><div class="ux-ttl" data-a style="--i:0"><h4>Dashboard</h4><span class="ux-dt"><b>Today</b><b>Feb 28, 2026</b></span></div><div class="ux-kp" data-a style="--i:1"><span><svg class="i " aria-hidden="true"><use href="#cal"/></svg>Appointments <b>160</b></span><span><svg class="i " aria-hidden="true"><use href="#clock"/></svg>Waiting room <b>40</b></span><span><svg class="i " aria-hidden="true"><use href="#pulse"/></svg>Open encounters <b>24</b></span></div></div><div class="ux-cols"><section class="ux-pn p1"><h5><span>To check in <em>· 80</em></span><i class="ux-fl">Filter</i></h5><div class="ux-row" data-a style="--i:2"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t0">EC</i><span class="ux-tx"><b>Elias Calvo</b><small>Dr. Salgado · Operatory 2</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:3"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t1">SC</i><span class="ux-tx"><b>Sofia Clark</b><small>Dr. Salgado · Operatory 5</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:4"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t2">TW</i><span class="ux-tx"><b>Thomas Wilson</b><small>Dr. Emily Chen · Operatory 6</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:5"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:15</span><i class="ux-av t0">ID</i><span class="ux-tx"><b>Ines Duarte</b><small>Dr. Emily Chen · Operatory 3</small></span><span class="ux-btn g">Check in</span></div></section><section class="ux-pn p2"><h5><span>Waiting room <em>· 40</em></span><i class="ux-fl">Filter</i></h5><div class="ux-row" data-a style="--i:4"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t1">JV</i><span class="ux-tx"><b>Julian Viola</b><small>Dr. Salgado · Operatory 10</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 41 min</span></div><div class="ux-row" data-a style="--i:5"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t2">MO</i><span class="ux-tx"><b>Martina Ortiz</b><small>Dr. Elena Martinez · Operatory 7</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 38 min</span></div><div class="ux-row" data-a style="--i:6"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t0">SB</i><span class="ux-tx"><b>Samuel Bermudez</b><small>Dr. Elena Martinez · Operatory 4</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 34 min</span></div><div class="ux-row" data-a style="--i:7"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t1">EV</i><span class="ux-tx"><b>Emma Vega</b><small>Dr. Elena Martinez · Operatory 1</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 27 min</span></div></section><section class="ux-pn p3"><h5><span>Rooms <em>· 11</em></span><i class="ux-fl">Filter</i></h5><div class="ux-rm em" data-a style="--i:6"><b>Emergency</b><span class="ux-pill mut">No bookings</span></div><div class="ux-rm" data-a style="--i:7"><b>Operatory 1 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Emma Turner · Dr. Elena Martinez</small><small>Next: 11:15 Mara Ortiz</small></div><div class="ux-rm" data-a style="--i:8"><b>Operatory 2 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Mateo Bianchi · Dr. Salgado</small><small>Next: 12:45 Marco Moreno</small></div><div class="ux-rm" data-a style="--i:9"><b>Operatory 3 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Chloe Paz · Dr. Emily Chen</small><small>Next: 12:00 Bruno Wilson</small></div></section></div></div></div>
 <div class="hd-sh"></div>
 <div class="hd-fl f1"><svg class="i" aria-hidden="true"><use href="#check"/></svg>Note signed</div>
 </div>
@@ -2347,7 +2615,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <p class="lead">Clinical Mode is a full-screen workspace with only the patient in the chair. Mark conditions and procedures on a 32-tooth odontogram by tap, keep each finding Active, In treatment or Discarded, and go from vitals to radiographs in one place.</p>
 <ul class="chips stg"><li>Dental assessment</li><li>Periodontal exam</li><li>Findings panel</li><li>Real time or post-visit</li></ul>
 </div>
-<div class="sv g1"><div class="tab"><picture><source media="(max-width:767px)" srcset="img/seq2-chart-m.jpg"><img src="img/seq2-chart.jpg" width="1992" height="1278" alt="Clinical Mode dental chart with all 32 teeth and the chart view toggles" loading="lazy"></picture></div></div>
+<div class="sv g1"><div class="tab"><div class="ux ux-chart" aria-hidden="true"><div class="ux-ch-h" data-a style="--i:0"><span><b>Dental chart</b><small>Click a tooth to add a finding, or select several teeth</small></span><span class="ux-tg5"><i class="on"><svg class="i " aria-hidden="true"><use href="#tooth"/></svg></i><i class=""><svg class="i " aria-hidden="true"><use href="#tooth"/></svg></i><i class=""><svg class="i " aria-hidden="true"><use href="#tooth"/></svg></i><i class=""><svg class="i " aria-hidden="true"><use href="#tooth"/></svg></i><i class=""><svg class="i " aria-hidden="true"><use href="#tooth"/></svg></i></span></div><div class="ux-teeth" data-a style="--i:1"><div class="ux-ar up"><div class="t"><b>1</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>2</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t sel"><b>3</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxcar"/></svg></div><div class="t"><b>4</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>5</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>6</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>7</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t tg"><b>8</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg><span class="ux-pop"><b>Tooth 8</b><span class="ux-pill bad">Caries</span></span><span class="ux-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#uxcur"/></svg></span></div><div class="t"><b>9</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>10</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>11</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>12</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>13</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>14</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>15</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>16</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div></div><div class="ux-ar lo"><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>32</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>31</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>30</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>29</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>28</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>27</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>26</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>25</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>24</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>23</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>22</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>21</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>20</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>19</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>18</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>17</b></div></div></div><span class="ux-toast"><svg class="i " aria-hidden="true"><use href="#check"/></svg>Finding added · Tooth 8</span></div></div></div>
 </article>
 <article class="step">
 <div class="stxt">
@@ -2355,7 +2623,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <p class="lead">The dashboard opens on today: appointments, the waiting room and open encounters, with who is still to check in and which patient is in each room.</p>
 <ul class="chips stg"><li>Appointments</li><li>Waiting room</li><li>Open encounters</li></ul>
 </div>
-<div class="sv g2"><div class="tab"><picture><source media="(max-width:767px)" srcset="img/m/dash-wait-m.jpg"><img src="img/hero-dashboard.jpg" width="2304" height="1440" alt="Confidentally dashboard with the To check in, Waiting room and Rooms panels for the day" loading="lazy"></picture></div></div>
+<div class="sv g2"><div class="tab"><div class="ux ux-dash" aria-hidden="true"><div class="ux-mn"><div class="ux-hd"><div class="ux-ttl" data-a style="--i:0"><h4>Dashboard</h4><span class="ux-dt"><b>Today</b><b>Feb 28, 2026</b></span></div><div class="ux-kp" data-a style="--i:1"><span><svg class="i " aria-hidden="true"><use href="#cal"/></svg>Appointments <b>160</b></span><span><svg class="i " aria-hidden="true"><use href="#clock"/></svg>Waiting room <b>40</b></span><span><svg class="i " aria-hidden="true"><use href="#pulse"/></svg>Open encounters <b>24</b></span></div></div><div class="ux-cols"><section class="ux-pn p1"><h5><span>To check in <em>· 80</em></span><i class="ux-fl">Filter</i></h5><div class="ux-row" data-a style="--i:2"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t0">EC</i><span class="ux-tx"><b>Elias Calvo</b><small>Dr. Salgado · Operatory 2</small></span><span class="ux-btn g chk"><span class="a">Check in</span><span class="b2">Checked in</span></span><span class="ux-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#uxcur"/></svg></span></div><div class="ux-row" data-a style="--i:3"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t1">SC</i><span class="ux-tx"><b>Sofia Clark</b><small>Dr. Salgado · Operatory 5</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:4"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t2">TW</i><span class="ux-tx"><b>Thomas Wilson</b><small>Dr. Emily Chen · Operatory 6</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:5"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:15</span><i class="ux-av t0">ID</i><span class="ux-tx"><b>Ines Duarte</b><small>Dr. Emily Chen · Operatory 3</small></span><span class="ux-btn g">Check in</span></div></section><section class="ux-pn p2"><h5><span>Waiting room <em>· 40</em></span><i class="ux-fl">Filter</i></h5><div class="ux-row" data-a style="--i:4"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t1">JV</i><span class="ux-tx"><b>Julian Viola</b><small>Dr. Salgado · Operatory 10</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 41 min</span></div><div class="ux-row" data-a style="--i:5"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t2">MO</i><span class="ux-tx"><b>Martina Ortiz</b><small>Dr. Elena Martinez · Operatory 7</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 38 min</span></div><div class="ux-row" data-a style="--i:6"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t0">SB</i><span class="ux-tx"><b>Samuel Bermudez</b><small>Dr. Elena Martinez · Operatory 4</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 34 min</span></div><div class="ux-row" data-a style="--i:7"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t1">EV</i><span class="ux-tx"><b>Emma Vega</b><small>Dr. Elena Martinez · Operatory 1</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 27 min</span></div></section><section class="ux-pn p3"><h5><span>Rooms <em>· 11</em></span><i class="ux-fl">Filter</i></h5><div class="ux-rm em" data-a style="--i:6"><b>Emergency</b><span class="ux-pill mut">No bookings</span></div><div class="ux-rm" data-a style="--i:7"><b>Operatory 1 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Emma Turner · Dr. Elena Martinez</small><small>Next: 11:15 Mara Ortiz</small></div><div class="ux-rm" data-a style="--i:8"><b>Operatory 2 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Mateo Bianchi · Dr. Salgado</small><small>Next: 12:45 Marco Moreno</small></div><div class="ux-rm" data-a style="--i:9"><b>Operatory 3 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Chloe Paz · Dr. Emily Chen</small><small>Next: 12:00 Bruno Wilson</small></div></section></div></div><span class="ux-toast"><svg class="i " aria-hidden="true"><use href="#check"/></svg>Elias Calvo checked in</span></div></div></div>
 </article>
 <article class="step">
 <div class="stxt">
@@ -2363,7 +2631,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <p class="lead">See a week of every operatory at a glance and set roles and permissions per location.</p>
 <ul class="chips stg"><li>Scheduling</li><li>Roles and permissions</li><li>Locations</li></ul>
 </div>
-<div class="sv g3"><div class="tab"><picture><source media="(max-width:767px)" srcset="img/seq2-scheduling-m.jpg"><img src="img/seq2-scheduling.jpg" width="1804" height="1060" style="object-fit:contain" alt="Scheduling week of Feb 22 to 28, 2026 with appointments by hour" loading="lazy"></picture></div></div>
+<div class="sv g3"><div class="tab"><div class="ux ux-sch" aria-hidden="true"><div class="ux-sh-h" data-a style="--i:0"><b>Scheduling</b><span class="ux-dt"><b>Today</b><b>Feb 22 – 28, 2026</b></span><span class="ux-seg"><i>Day</i><i class="on">Week</i><i>Month</i></span></div><div class="ux-grid" data-a style="--i:1"><div class="gh"><div class="d"><small>SUN</small><b>22</b></div><div class="d"><small>MON</small><b>23</b></div><div class="d on"><small>TUE</small><b>24</b></div><div class="d"><small>WED</small><b>25</b></div><div class="d"><small>THU</small><b>26</b></div><div class="d"><small>FRI</small><b>27</b></div></div><div class="gb"><div class="hr"><span style="--h:0">8 AM</span><span style="--h:1">9 AM</span><span style="--h:2">10 AM</span><span style="--h:3">11 AM</span><span style="--h:4">12 PM</span><span style="--h:5">1 PM</span></div><div class="cl"><i class="bl b" style="--c:1;--t:0.0;--du:1.0;--i:2" data-a><b>08:00 AM</b><small>Leo Smith</small></i><i class="bl g" style="--c:1;--t:1.25;--du:1.0;--i:3" data-a><b>09:15 AM</b><small>Cora Davis</small></i><i class="bl a" style="--c:1;--t:2.5;--du:1.0;--i:4" data-a><b>10:30 AM</b><small>Luis Pardo</small></i><i class="bl b" style="--c:1;--t:4.0;--du:1.0;--i:5" data-a><b>12:00 PM</b><small>Ana Ruiz</small></i><i class="bl g" style="--c:2;--t:0.5;--du:1.0;--i:6" data-a><b>08:30 AM</b><small>Tomas Diaz</small></i><i class="bl b" style="--c:2;--t:1.75;--du:1.0;--i:7" data-a><b>09:45 AM</b><small>Marco Silva</small></i><i class="bl a" style="--c:2;--t:3.0;--du:1.0;--i:8" data-a><b>11:00 AM</b><small>Dana Cole</small></i><i class="bl g" style="--c:2;--t:4.25;--du:1.0;--i:9" data-a><b>12:15 PM</b><small>Eli Brook</small></i><i class="bl g" style="--c:3;--t:0.0;--du:1.0;--i:10" data-a><b>08:00 AM</b><small>Nora Vidal</small></i><i class="bl b" style="--c:3;--t:1.0;--du:1.0;--i:2" data-a><b>09:00 AM</b><small>Pia Lopez</small></i><i class="bl b" style="--c:3;--t:2.25;--du:1.0;--i:3" data-a><b>10:15 AM</b><small>Hugo Reyes</small></i><i class="bl a" style="--c:3;--t:3.5;--du:1.0;--i:4" data-a><b>11:30 AM</b><small>Ivy Chen</small></i><i class="bl b" style="--c:4;--t:0.5;--du:1.0;--i:5" data-a><b>08:30 AM</b><small>Sol Ortega</small></i><i class="bl g" style="--c:4;--t:1.5;--du:1.0;--i:6" data-a><b>09:30 AM</b><small>Gael Marin</small></i><i class="bl b" style="--c:4;--t:3.0;--du:1.0;--i:7" data-a><b>11:00 AM</b><small>Ruth Kim</small></i><i class="bl a" style="--c:4;--t:4.25;--du:1.0;--i:8" data-a><b>12:15 PM</b><small>Omar Paz</small></i><i class="bl a" style="--c:5;--t:0.0;--du:1.0;--i:9" data-a><b>08:00 AM</b><small>Vera Lund</small></i><i class="bl b" style="--c:5;--t:1.25;--du:1.0;--i:10" data-a><b>09:15 AM</b><small>Alba Cruz</small></i><i class="bl g" style="--c:5;--t:2.5;--du:1.0;--i:2" data-a><b>10:30 AM</b><small>Jon Reed</small></i><i class="bl b" style="--c:5;--t:3.75;--du:1.0;--i:3" data-a><b>11:45 AM</b><small>Mia Ford</small></i><i class="bl g" style="--c:0;--t:1.0;--du:1.0;--i:4" data-a><b>09:00 AM</b><small>Kai Moon</small></i><i class="bl b" style="--c:0;--t:3.0;--du:1.0;--i:5" data-a><b>11:00 AM</b><small>Eva Lane</small></i><i class="bl nw" style="--c:3;--t:4.75;--du:1"><b>01:15 PM</b><small>New · Rosa Vega</small><span class="ux-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#uxcur"/></svg></span></i></div></div></div><span class="ux-toast"><svg class="i " aria-hidden="true"><use href="#check"/></svg>Appointment booked · Rosa Vega</span></div></div></div>
 </article>
 </div>
 </div>
@@ -2439,19 +2707,19 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 </div>
 <div class="czp"><div class="cz" data-cz><article class="czc on" data-i="0" tabindex="0" role="button" aria-expanded="true">
 <div class="czt"><h3>Built for the chair</h3><p>A full-screen workspace with only the patient in the chair.</p><ul class="czb"><li><i class="ci c0"><svg class="i" aria-hidden="true"><use href="#monitor"/></svg></i>Desktop and iPad</li><li><i class="ci c1"><svg class="i" aria-hidden="true"><use href="#pulse"/></svg></i>From vitals to radiographs</li><li><i class="ci c2"><svg class="i" aria-hidden="true"><use href="#user"/></svg></i>Only the patient in view</li></ul></div>
-<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s1"><picture><source media="(max-width:767px)" srcset="img/cm/m-1.webp"><img src="img/cm/cm-1.webp" alt="" loading="lazy" decoding="async"></picture></figure></div>
+<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s1"><div class="ux ux-c1" aria-hidden="true"><div class="top" data-a style="--i:0"><span class="ex"><svg class="i l" aria-hidden="true"><use href="#chev"/></svg>Exit Clinical Mode</span><span class="kv"><small>PATIENT</small><b>Mara Otero</b></span><span class="kv"><small>AGE</small><b>34 yrs</b></span><span class="kv"><small>SEX</small><b>Male</b></span><span class="kv"><small>HEIGHT</small><b>1.68 m</b></span><span class="kv"><small>WEIGHT</small><b>85 kg</b></span><span class="ux-chip">Referrals</span></div><div class="tabs" data-a style="--i:1"><span class="useg"><b class="on">Overview</b><b>Exams</b><b>Records</b></span><span class="ux-chip">Vitals</span><span class="ux-chip">ROS</span><span class="ux-chip">Physical</span></div><div class="plan" data-a style="--i:2"><h5>Treatment plan<a>All treatment ›</a></h5><div class="pr"><i class="ux-av t0">DA</i><span><b>Daniel Anderson</b><small>Dentist</small></span><span class="ux-pill wait o">Planning</span></div><p>Periodontal · 8 procedures</p><p class="bl">Periodontists Recommended</p><div class="pg"><i></i></div><p>Overall completion: 0% · 0 of 8 completed</p><div class="ft"><span><small>Created on</small><b>08/27/2026</b></span><span><small>Total amount</small><b>$1,872.00</b></span></div></div></div></figure></div>
 <span class="czbar" aria-hidden="true"><i></i></span>
 </article><article class="czc" data-i="1" tabindex="0" role="button" aria-expanded="false">
 <div class="czt"><h3>Findings in one panel</h3><p>Every finding from every exam, in one list.</p><ul class="czb"><li><i class="ci c0"><svg class="i" aria-hidden="true"><use href="#clip"/></svg></i>Findings from every exam</li><li><i class="ci c1"><svg class="i" aria-hidden="true"><use href="#check"/></svg></i>Active, In treatment or Discarded</li><li><i class="ci c2"><svg class="i" aria-hidden="true"><use href="#lines"/></svg></i>One list for the whole visit</li></ul></div>
-<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s2"><picture><source media="(max-width:767px)" srcset="img/cm/m-2.webp"><img src="img/cm/cm-2.webp" alt="" loading="lazy" decoding="async"></picture></figure></div>
+<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s2"><div class="ux ux-c2" aria-hidden="true"><div class="tb" data-a style="--i:0"><b class="on">Findings</b><b>Review exam</b></div><div class="ufd r" data-a style="--i:1"><div><span class="ux-pill bad o">Discarded</span><small><svg class="i " aria-hidden="true"><use href="#cal"/></svg>05/14/2026</small></div><b>Tooth 3</b><p><span>Condition:</span> chronic enamel dental caries</p><p><span>Descriptors:</span> Deep</p></div><div class="ufd g" data-a style="--i:2"><div><span class="ux-pill ok o">Active</span><small><svg class="i " aria-hidden="true"><use href="#cal"/></svg>05/14/2026</small></div><b>Tooth 20</b><p><span>Condition:</span> localized periodontal pocketing</p><p><span>Descriptors:</span> Moderate</p></div><div class="ufd b" data-a style="--i:3"><div><span class="ux-pill info o">In treatment</span><small><svg class="i " aria-hidden="true"><use href="#cal"/></svg>05/14/2026</small></div><b>Tooth 30</b><p><span>Condition:</span> fractured crown</p><p><span>Descriptors:</span> Mesial</p></div></div></figure></div>
 <span class="czbar" aria-hidden="true"><i></i></span>
 </article><article class="czc" data-i="2" tabindex="0" role="button" aria-expanded="false">
 <div class="czt"><h3>Tap a tooth, any tooth</h3><p>Chart one tooth, or select several at once.</p><ul class="czb"><li><i class="ci c0"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg></i>32 teeth, Universal numbering</li><li><i class="ci c1"><svg class="i" aria-hidden="true"><use href="#plus"/></svg></i>Select several at once</li><li><i class="ci c2"><svg class="i" aria-hidden="true"><use href="#pen"/></svg></i>Chart them together</li></ul></div>
-<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s3"><picture><source media="(max-width:767px)" srcset="img/cm/m-3.webp"><img src="img/cm/cm-3.webp" alt="" loading="lazy" decoding="async"></picture></figure></div>
+<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s3"><div class="ux ux-c3" aria-hidden="true"><div class="bar" data-a style="--i:0"><span class="ux-chip">Lower arch</span><span class="ux-chip">Q1</span><span class="ux-chip">Q2</span><span class="ux-chip">Q3</span><span class="ux-chip">Q4</span><span class="ux-chip">Mouth</span><span class="ux-chip">Clear</span></div><p class="uct" data-a style="--i:1"><b>2 teeth selected</b> · Teeth 14, 15</p><div class="ux-teeth" data-a style="--i:2"><div class="ux-ar up"><div class="t"><b>6</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>7</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>8</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>9</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>10</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>11</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>12</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>13</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t sel"><b>14</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t sel"><b>15</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>16</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div></div></div></div></figure></div>
 <span class="czbar" aria-hidden="true"><i></i></span>
 </article><article class="czc" data-i="3" tabindex="0" role="button" aria-expanded="false">
 <div class="czt"><h3>Real time, or after</h3><p>Chart in the chair or finish at the end of the day.</p><ul class="czb"><li><i class="ci c0"><svg class="i" aria-hidden="true"><use href="#clock"/></svg></i>Chart during the visit</li><li><i class="ci c1"><svg class="i" aria-hidden="true"><use href="#cal"/></svg></i>Finish after the visit</li><li><i class="ci c2"><svg class="i" aria-hidden="true"><use href="#sign"/></svg></i>The same signed record</li></ul></div>
-<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s4"><picture><source media="(max-width:767px)" srcset="img/cm/m-4.webp"><img src="img/cm/cm-4.webp" alt="" loading="lazy" decoding="async"></picture><img class="vp" src="img/cm/cm-voice.webp" alt="" loading="lazy" decoding="async"></figure></div>
+<div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s4"><div class="ux ux-c4" aria-hidden="true"><div class="doc" data-a style="--i:0"><div class="dh"><i class="ux-av t0">RD</i><span><b>Red Dental Studio</b><small>Aroser Allee 97, Berlin · (555) 234-5678</small></span></div><small class="k">DENTAL CLINICAL NOTE</small><h5>John Smith</h5><div class="tbl"><span><small>PATIENT NAME</small>John Smith</span><span><small>DATE OF BIRTH</small>Jan 28, 1999</span><span><small>DATE OF VISIT</small>Oct 2, 2026 · 09:00 AM</span></div><p class="h"><i>1</i>Medical History</p><p>Patient reports no known medical conditions.</p><p class="h"><i>2</i>Additional Notes</p><p>Daily care and routine examination of the oral tissues were discussed.</p></div><span class="ux-btn usg"><span class="a">Sign clinical note</span><span class="b2"><svg class="i " aria-hidden="true"><use href="#check"/></svg>Signed</span></span></div><span class="lis" aria-hidden="true"><i class="mic"></i>Listening<span class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></figure></div>
 <span class="czbar" aria-hidden="true"><i></i></span>
 </article></div></div>
 </div>
@@ -3399,6 +3667,25 @@ document.querySelectorAll('[data-pp]').forEach((sec) => {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2, rootMargin: '0px 0px -10% 0px' });
 document.querySelectorAll('.czc').forEach((c) => reduce ? c.classList.add('in') : io.observe(c));
+})();
+
+/* r27 · las piezas de UI arrancan al verse (y las de pasos/tarjetas, al activarse) */
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bind=(host,u)=>{
+  let vis=false,act=host===u||host.classList.contains('on'),t=0;
+  const upd=()=>{const g=vis&&act;clearTimeout(t);
+    if(g){if(!u.classList.contains('ux-go'))u.classList.add('ux-go');}
+    else t=setTimeout(()=>u.classList.remove('ux-go'),host===u?400:800);};
+  new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;upd()},{threshold:.3}).observe(u);
+  if(host!==u)new MutationObserver(()=>{const a=host.classList.contains('on');if(a!==act){act=a;upd()}}).observe(host,{attributes:true,attributeFilter:['class']});
+  upd();
+};
+document.querySelectorAll('.ux').forEach(u=>{
+  const host=u.closest('.step,.czc');
+  if(reduce){u.classList.add('ux-go');return}
+  bind(host||u,u);
+});
 })();
 </script>
 </body>

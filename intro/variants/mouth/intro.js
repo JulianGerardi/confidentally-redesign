@@ -219,7 +219,7 @@ export function mountIntro(rootEl, opciones = {}) {
     dom.bg.style.opacity = String(1 - tramo(P.va + 0.08, P.va + 0.24, p));
     dom.stage.classList.toggle('is-clear', p > P.va + 0.16);
     // Chip "Tooth 30" sobre el molar, sólo al principio.
-    const chip = quieto ? 0 : 1 - tramo(0.02, 0.06, p);
+    const chip = 0; // sin globo "Tooth 30"
     dom.chip.style.opacity = String(chip);
     if (chip > 0) {
       const mw = (anchoChip ||= dom.chipTxt.offsetWidth) / 2, cy = alveolo.y - alveolo.k * 0.8;
@@ -254,7 +254,7 @@ export function mountIntro(rootEl, opciones = {}) {
     x = mix(x, T.x, f); y = mix(y, T.y, f) - Math.sin(Math.PI * f) * H * 0.06; k = mix(k, T.k, tramo(P.va, P.llega - 0.1, p)); // se achica antes de llegar al texto
     ry += GIRO * 0.5 * f; rx = mix(rx, 0.12, f);
     y += flota * (3 + k * 0.03);
-    return { x, y, k, rx, ry, rz, s: slot ? tramo(P.llega - 0.06, P.llega, p) : 0, frente: u < 0.34 };
+    return { x, y, k, rx, ry, rz, s: 0, frente: u < 0.34 };
   };
 
   // three.js: se carga aparte; mientras tanto queda la arcada con el 30 de vidrio de la imagen. Si tarda o falla, estado final.
