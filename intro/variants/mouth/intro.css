@@ -82,3 +82,7 @@ html[data-intro="done"] .mx-intro__cue,html[data-intro="done"] .mx-intro__skip,.
 .mx-logo__nombre{clip-path:inset(0 100% 0 16.5%);opacity:0}
 .mx-anillo{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid rgba(29,86,188,.55);box-shadow:0 0 60px 8px rgba(58,160,224,.25);pointer-events:none;opacity:0}
 .mx-intro__stage{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+
+/* r29: el logo vuela al logo del header (origen arriba a la izquierda) y el fondo se levanta como telón */
+.mx-logo{transform-origin:0 0}
+.mx-intro__bg{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}

@@ -11,10 +11,10 @@ const GIRO = Math.PI * 2;
 const ARCO = { w: 640, h: 740, corte: 368, molar: { x: 182, y: 489, w: 108 } };
 const MOLAR = { y0: -0.934, y1: 0.8, alto: 1.734, centro: -0.067, cuello: 0.08 };
 // Tramos del progreso: sale del alvéolo → arriba (gira 360°) → la boca se va y vuela al hero → entrega el canvas al hueco.
-// r28: reloj propio (como un video). Tramos: el diente sube y gira → la boca se va → el diente se vuelve la marca (marca) → se escribe el nombre (palabra) → círculo que abre el hero (iris).
+// r29: reloj propio (como un video). Tramos: el diente sube y gira → la boca se va → el diente se vuelve la marca (marca) → se escribe el nombre (palabra) → el logo vuela a su lugar en el header mientras el fondo se levanta como un telón (iris → listo).
 const P = { sale: 0.06, arriba: 0.42, va: 0.54, llega: 0.66, marca: 0.64, palabra: 0.7, iris: 0.84, listo: 0.97, entrega: 0.999 };
 // Reloj → progreso [segundos, p] (r17: ×1,43, de 4,9 a 7 s); ADELANTO: lo que tarda en terminar desde un clic, toque, Escape o Enter.
-const RELOJ = [[0, 0], [0.7, 0.02], [3.4, 0.42], [4.2, 0.54], [5.0, 0.66], [6.2, 0.84], [7.6, 1]], DURA = 7.6, ADELANTO = 0.8, PX = 360; // r19: el scroll maneja el reloj: PX px de rueda = 1 s de reloj (unos 2500 px la entrada completa)
+const RELOJ = [[0, 0], [0.7, 0.02], [3.4, 0.42], [4.2, 0.54], [5.0, 0.66], [6.5, 0.84], [7.8, 1]], DURA = 7.8, ADELANTO = 0.8, PX = 360; // r19: el scroll maneja el reloj: PX px de rueda = 1 s de reloj (unos 2500 px la entrada completa)
 const enReloj = (t) => { for (let i = 1; i < RELOJ.length; i++) { const [t1, p1] = RELOJ[i], [t0, p0] = RELOJ[i - 1]; if (t <= t1) return mix(p0, p1, clamp((t - t0) / (t1 - t0))); } return 1; };
 // Borde de los dientes de arriba (arcada, px CSS): x → y más bajo. La corona nunca lo cruza.
 const BORDE = [[120, 308], [160, 346], [200, 336], [240, 304], [280, 291], [400, 291], [440, 302], [480, 335], [520, 348], [560, 311]];
@@ -147,7 +147,7 @@ export function mountIntro(rootEl, opciones = {}) {
   const reducido = !opciones.animar && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const quieto = reducido || !soportaGL; // sin entrada: estado final directo y el diente quieto en el hueco
   const punteroFino = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const slot = opciones.heroSlot || null;
+  const slot = opciones.heroSlot || null, logoDestino = opciones.logoDestino || null;
   const limpiezas = [];
   const on = (el, ev, fn, o) => { el.addEventListener(ev, fn, o); limpiezas.push(() => el.removeEventListener(ev, fn, o)); };
   const html = document.documentElement;
@@ -193,25 +193,33 @@ export function mountIntro(rootEl, opciones = {}) {
     z = Math.min((abajo - arriba) / ARCO.h, ((movil ? 0.96 : 0.58) * W) / ARCO.w);
     base = { x: W / 2, y: arriba + (abajo - arriba) / 2 };
     const lw = movil ? Math.min(W * 0.74, 320) : clamp(W * 0.34, 300, 500), lh = lw * 119 / 632, ly = H * (movil ? 0.44 : 0.46);
-    logoPos = { lw, h: lh, y: ly, mx: W / 2 - lw / 2 + lw * 51 / 632 };
+    logoPos = { lw, h: lh, y: ly, x0: W / 2 - lw / 2, y0: ly - lh / 2, mx: W / 2 - lw / 2 + lw * 51 / 632 };
+    if (aterriza) medirDestino();
     dom.logo.style.cssText = `--lw:${lw.toFixed(1)}px;--lh:${lh.toFixed(1)}px;left:${(W / 2 - lw / 2).toFixed(1)}px;top:${(ly - lh / 2).toFixed(1)}px`;
   };
-  let logoPos = { lw: 300, h: 56, y: 0, mx: 0 };
-  // Marca (el diente se vuelve la C), nombre que se escribe y círculo que abre el hero desde ahí.
+  let logoPos = { lw: 300, h: 56, y: 0, x0: 0, y0: 0, mx: 0 }, aterriza = false, dest = null;
+  const medirDestino = () => { if (!logoDestino) return; const r = logoDestino.getBoundingClientRect(), s = dom.stage.getBoundingClientRect(); dest = r.width ? { x: r.left - s.left, y: r.top - s.top, w: r.width } : null; };
+  // Marca (el diente se vuelve la C), nombre que se escribe; después el logo vuela al logo del header y el fondo se levanta de abajo hacia arriba.
   const pintarLogo = (p) => {
-    const m = tramo(P.marca, P.marca + 0.05, p), n = tramo(P.palabra, P.palabra + 0.09, p), ir = tramo(P.iris, P.listo, p);
+    const m = tramo(P.marca, P.marca + 0.05, p), n = tramo(P.palabra, P.palabra + 0.09, p);
+    const f0 = clamp((p - P.iris) / (P.listo - P.iris)), f = f0 < 0.5 ? 4 * f0 * f0 * f0 : 1 - Math.pow(-2 * f0 + 2, 3) / 2;
     dom.marca.style.opacity = String(m);
     dom.marca.style.transform = `scale(${(0.82 + 0.18 * m).toFixed(3)})`;
     dom.nombre.style.clipPath = `inset(0 ${((1 - n) * 83.5).toFixed(2)}% 0 16.5%)`;
     dom.nombre.style.opacity = String(Math.min(1, n * 3));
-    dom.logo.style.opacity = String(1 - tramo(P.iris, P.iris + 0.07, p));
-    dom.logo.style.transform = `scale(${(1 + 0.05 * ir).toFixed(3)})`;
-    const R = ir * Math.hypot(W, H) * 0.62, cy = logoPos.y;
-    const mk = ir > 0 ? `radial-gradient(circle at ${(W / 2).toFixed(0)}px ${cy.toFixed(0)}px, transparent ${R.toFixed(0)}px, #000 ${(R + 70).toFixed(0)}px)` : 'none';
-    dom.stage.style.webkitMaskImage = dom.stage.style.maskImage = mk;
-    dom.anillo.style.opacity = String(ir > 0 && ir < 1 ? 0.55 * (1 - ir) : 0);
-    dom.anillo.style.width = dom.anillo.style.height = `${(R * 2 + 70).toFixed(0)}px`;
-    dom.anillo.style.left = `${(W / 2).toFixed(0)}px`; dom.anillo.style.top = `${cy.toFixed(0)}px`;
+    if (f0 > 0 && !aterriza) { aterriza = true; html.classList.add('intro-land'); medirDestino(); }
+    if (dest) {
+      const k = mix(1, dest.w / logoPos.lw, f), x = mix(0, dest.x - logoPos.x0, f), y = mix(0, dest.y - logoPos.y0, f);
+      dom.logo.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${k.toFixed(4)})`;
+      dom.logo.style.opacity = p > P.listo ? '0' : '1';
+    } else { // sin logo de destino: el logo sube un poco y se apaga
+      dom.logo.style.transform = `translate3d(0,${(-f * 40).toFixed(1)}px,0)`;
+      dom.logo.style.opacity = String(1 - tramo(P.iris, P.listo - 0.03, p));
+    }
+    // telón: sube detrás del logo (el logo viaja siempre sobre blanco) y despeja la franja del header justo cuando aterriza
+    const w = clamp((p - P.iris - 0.012) / (P.listo - P.iris - 0.012)), e = w < 0.5 ? 4 * w * w * w : 1 - Math.pow(-2 * w + 2, 3) / 2;
+    const mk = f0 > 0 ? `linear-gradient(to top, transparent ${(e * 124 - 24).toFixed(1)}%, #000 ${(e * 124).toFixed(1)}%)` : 'none';
+    dom.bg.style.webkitMaskImage = dom.bg.style.maskImage = mk;
   };
 
   const raton = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -322,7 +330,7 @@ export function mountIntro(rootEl, opciones = {}) {
     dom.stage.classList.toggle('is-gone', p >= 0.995);
     pintarLogo(p);
     if (p >= P.iris && !revelado) { revelado = true; rootEl.dispatchEvent(new CustomEvent('intro:reveal', { bubbles: true })); }
-    if (p > P.listo && !salio) { salio = true; html.dataset.intro = 'done'; rootEl.dispatchEvent(new CustomEvent('intro:exit', { bubbles: true })); }
+    if (p > P.listo && !salio) { salio = true; html.dataset.intro = 'done'; html.classList.remove('intro-land'); rootEl.dispatchEvent(new CustomEvent('intro:exit', { bubbles: true })); }
     if (p >= 1) terminado = true;
   };
 
@@ -386,7 +394,7 @@ export function mountIntro(rootEl, opciones = {}) {
     limpiezas.forEach((f) => f());
     tres?.destruir();
     hueco?.remove(); slot?.classList.remove('mx-slot');
-    delete html.dataset.intro;
+    delete html.dataset.intro; html.classList.remove('intro-land');
     rootEl.style.height = '';
     rootEl.classList.remove('mx-intro', 'is-ready', 'is-3d');
     rootEl.innerHTML = '';
