@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Confidentally · Every visit documented. Every decision defended.</title>
+<link rel="icon" href="img/favicon/favicon.ico" sizes="32x32">
+<link rel="icon" href="img/favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png">
 <meta name="description" content="Cloud-based clinical records for dental practices. Chart in real time or after the visit, get consents signed on screen and close every visit with a signed note. HIPAA compliant.">
 <script>document.documentElement.classList.add('js','intro-wait')</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -3010,6 +3013,37 @@ html.js .gx-ht>*,html.js .gx-col>*{transition:opacity .8s cubic-bezier(.23,1,.32
 .ck{left:12px;right:12px;bottom:12px;width:auto;padding:18px}.ck .btn{flex:1 1 auto;height:44px}
 }
 @media (prefers-reduced-motion:reduce){.gx-app *,.sg-st *,.px *,.ck,.sec.pp .mph{transition:none!important;animation:none!important}.gx-app .cu{display:none}}
+/* ================= r36 ================= */
+/* C del tamaño de la card, con el degradé vertical de Calendly */
+.rt .czc:nth-of-type(1) .czg g{stroke:url(#gc0)!important}.rt .czc:nth-of-type(2) .czg g{stroke:url(#gc1)!important}.rt .czc:nth-of-type(3) .czg g{stroke:url(#gc2)!important}.rt .czc:nth-of-type(4) .czg g{stroke:url(#gc3)!important}
+.rt .czg g{stroke-width:11.5!important}
+@media (min-width:1100px){.rt .cz{--G:2.25!important}}
+@media (min-width:768px){.rt .czg,.rt .czc:not(.on) .czg{left:14px!important;bottom:16px!important;width:calc(var(--wi) - 24px)!important}
+.rt .czc.on .czi::before{content:"";position:absolute;inset:44% 0 0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#fff,transparent 70%),linear-gradient(90deg,#a4ece6,#cfe3ff 30%,#e5dafb 66%,#ffd9b5)}.rt .czi>*{position:relative;z-index:1}}
+@media (max-width:767px){.rt .czg{display:none!important}}
+/* app del paciente: el celular no se mueve; para firmar y aceptar se desliza la pantalla de adentro */
+.sec.pp .mph-bar{z-index:2;background:var(--sb)}
+.sec.pp .mph-view{transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.sec.pp .pp-in:not([data-s="0"]) .mph-view{transform:translateY(calc(var(--v) + var(--w)*.0342 - var(--w)*2.0939))}
+@media (min-width:768px){.sec.pp .pp-in .mph,.sec.pp .pp-in:not([data-s="0"]) .mph{top:calc(100% - var(--v))}.sec.pp .pp-rec,.sec.pp .pp-in:not([data-s="0"]) .pp-rec{top:118px!important}}
+/* cookies a la izquierda */
+.ck{left:24px;right:auto}
+/* hero: foto entera arriba y dashboard grande */
+@media (min-width:1200px){
+.gx-hero{min-height:972px}.gx-ht{align-self:start;margin-top:18px}
+.gx-col .p1{height:452px}.gx-col .p1 img{object-position:50% 22%}.gx-col .gx-win{left:40px;top:384px;bottom:16px;--iw:1230px}.gx-col .p2{width:220px;top:470px;bottom:0}
+}
+@media (max-width:1199px) and (min-width:768px){.gx-hero{min-height:800px}.gx-ht{align-self:start;margin-top:8px}.gx-col .p1{height:330px}.gx-col .p1 img{object-position:50% 25%}.gx-col .gx-win{top:276px;--iw:1010px}}
+@media (max-width:767px){
+.gx-col{height:660px}.gx-col .p1{height:292px}.gx-col .gx-win{top:250px;--iw:960px}.gx-col .p2{top:420px}
+.sec.pp .pp-in{height:476px}.sec.pp .pp-in .mph,.sec.pp .pp-in:not([data-s="0"]) .mph{--v:340px;top:calc(100% - var(--v))}
+.sec.pp .pp-rec{display:block!important;left:50%;right:auto!important;top:66px!important;bottom:auto!important;width:280px!important;transform:translate(-50%,-50%)!important;padding:14px}
+.ck{left:12px;right:12px}
+}
+@media (prefers-reduced-motion:reduce){.sec.pp .mph-view{transition:none}}
+.rt .ux-c1 .top .kv:nth-child(6){display:none}
+@media (min-width:768px) and (max-width:1199px){.ck{left:16px;bottom:14px;width:500px;padding:16px 18px}.ck .bs{margin-top:12px}}
+@media (max-width:767px){.sec.pp .pp-in{height:500px}}
 /* r34 · botón de idioma */
 .idi{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 8px;border-radius:8px;font:500 14px/1 Inter,sans-serif;color:var(--ink-soft);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .idi .i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}
@@ -3121,7 +3155,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <div class="gx-cta"><a class="btn btn-primary xl" href="mailto:info@confidentally.com?subject=Demo%20request">Book a demo<svg class="i i-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
 <a class="btn btn-secondary xl" href="tel:+19543106351"><svg class="i" aria-hidden="true"><use href="#phone"/></svg>Call +1 (954) 310-6351</a></div>
 </div>
-<div class="gx-col" aria-hidden="true"><i class="p1"><img src="img/fotos/consulta.jpg" alt="" width="2016" height="1134"></i><i class="p2"><img src="img/fotos/agua.jpg" alt="" width="1920" height="1440"></i>
+<div class="gx-col" aria-hidden="true"><i class="p1"><img src="img/fotos/consulta.jpg" alt="" width="2880" height="2160"></i><i class="p2"><img src="img/fotos/agua.jpg" alt="" width="1920" height="1440"></i>
 <div class="gx-win"><span class="gx-dots"><i></i><i></i><i></i></span><div class="gx-app" data-app="h" aria-hidden="true"><div class="cam" style="aspect-ratio:1920/1200"><img src="img/app/h0.webp" alt="" width="1920" height="1200" decoding="async" class=on><img src="img/app/h1.webp" alt="" width="1920" height="1200" decoding="async"><img src="img/app/h2.webp" alt="" width="1920" height="1200" decoding="async"><img src="img/app/h3.webp" alt="" width="1920" height="1200" decoding="async"><svg class="cu" viewBox="0 0 24 24"><use href="#uxcur"/></svg><i class="tp"></i></div></div></div>
 </div>
 </div>
@@ -3241,7 +3275,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <h2 class="h2" id="s5h">Real time, or after the visit.</h2>
 <p class="lead">Chart in the chair as the visit happens, or finish the record at the end of the day. Every part of Clinical Mode is designed to keep your attention on the patient, not the paperwork.</p>
 </div>
-<div class="czp"><div class="cz" data-cz><article class="czc on" data-i="0" tabindex="0" role="button" aria-expanded="true">
+<div class="czp"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="gc0" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="120"><stop offset="0" stop-color="#cfe59b"/><stop offset="1" stop-color="#8fc6f5"/></linearGradient><linearGradient id="gc1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="120"><stop offset="0" stop-color="#d5e8a2"/><stop offset="1" stop-color="#ffc79a"/></linearGradient><linearGradient id="gc2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="120"><stop offset="0" stop-color="#d5e8a2"/><stop offset="1" stop-color="#c3b1f6"/></linearGradient><linearGradient id="gc3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="120"><stop offset="0" stop-color="#d5e8a2"/><stop offset="1" stop-color="#8edfe8"/></linearGradient></svg><div class="cz" data-cz><article class="czc on" data-i="0" tabindex="0" role="button" aria-expanded="true">
 <div class="czi"><div class="czt"><h3>Built for the chair</h3><p>A full-screen workspace with only the patient in the chair.</p><ul class="czb"><li><i class="ci c0"><svg class="i" aria-hidden="true"><use href="#monitor"/></svg></i>Desktop and iPad</li><li><i class="ci c1"><svg class="i" aria-hidden="true"><use href="#pulse"/></svg></i>From vitals to radiographs</li><li><i class="ci c2"><svg class="i" aria-hidden="true"><use href="#user"/></svg></i>Only the patient in view</li></ul></div>
 <div class="czv" aria-hidden="true"><svg class="czg" viewBox="0 0 120 120"><g><path d="M100.1 23.9A54 54 0 1 0 100.1 96.1"/><path d="M87.5 35.2A37 37 0 1 0 87.5 84.8"/><path d="M74.9 46.6A20 20 0 1 0 74.9 73.4"/></g></svg><figure class="mk shot s1"><div class="ux ux-c1" aria-hidden="true"><div class="top" data-a style="--i:0"><span class="ex"><svg class="i l" aria-hidden="true"><use href="#chev"/></svg>Exit Clinical Mode</span><span class="kv"><small>PATIENT</small><b>Mara Otero</b></span><span class="kv"><small>AGE</small><b>34 yrs</b></span><span class="kv"><small>SEX</small><b>Male</b></span><span class="kv"><small>HEIGHT</small><b>1.68 m</b></span><span class="kv"><small>WEIGHT</small><b>85 kg</b></span><span class="ux-chip">Referrals</span></div><div class="tabs" data-a style="--i:1"><span class="useg"><b class="on">Overview</b><b>Exams</b><b>Records</b></span><span class="ux-chip">Vitals</span><span class="ux-chip">ROS</span><span class="ux-chip">Physical</span></div><div class="plan" data-a style="--i:2"><h5>Treatment plan<a>All treatment ›</a></h5><div class="pr"><i class="ux-av t0">DA</i><span><b>Daniel Anderson</b><small>Dentist</small></span><span class="ux-pill wait o">Planning</span></div><p>Periodontal · 8 procedures</p><p class="bl">Periodontists Recommended</p><div class="pg"><i></i></div><p>Overall completion: 0% · 0 of 8 completed</p><div class="ft"><span><small>Created on</small><b>08/27/2026</b></span><span><small>Total amount</small><b>$1,872.00</b></span></div></div></div></figure></div>
 <span class="czbar" aria-hidden="true"><i></i></span>
