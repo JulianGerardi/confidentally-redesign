@@ -47,7 +47,7 @@ export async function mount(root, { logoDestino } = {}, cual) {
 
   if (cual === 'lente') {
     const k = (mob ? Math.min(W * .8, 340) : Math.min(W * .56, 820)) / 632, x0 = (W - 632 * k) / 2, y0 = H / 2 - 59.5 * k, zoom0 = 1500, zd = 1500, lleno = zoom0 + zd, sale = lleno + 1250;
-    const full = { x: 0, y: 0, w: W, h: H }, o = ph(foto.hero, full), a = ph(foto.agua, P2); a.style.zIndex = 2; o.style.zIndex = 1;
+    const full = { x: 0, y: 0, w: W, h: H }, o = ph(foto.hero, full), a = ph(foto.agua, P2); const hp = getComputedStyle($('.gx-col .p1 img')).objectPosition; Object.assign(o.firstChild.style, { top: 0, height: '100%', objectPosition: hp }); if (mob) an(o.firstChild, [{ objectPosition: '76% 50%' }, { objectPosition: hp }], sale, 1150, IO); a.style.zIndex = 2; o.style.zIndex = 1;
     an(o.firstChild, [{ transform: 'scale(1.3)' }, { transform: 'scale(1)' }], 0, sale + 900, 'cubic-bezier(.3,.4,.2,1)');
     const sc = el('div', 'fi-scrim'), ti = el('div', 'fi-tinta'); o.append(ti, sc); an(ti, [{ opacity: 1 }, { opacity: 0 }], zoom0 + zd * .45, zd * .6, 'linear'); // el logo se lee azul; al entrar la foto toma su color
     // tapa blanca con el logo calado: por los huecos se ve el mar
