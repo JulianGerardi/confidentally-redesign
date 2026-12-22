@@ -1,0 +1,26 @@
+/* Intros con fotos (nombre · lente · papeles). Todas terminan en el collage del hero: mismas fotos, mismo lugar. Ver kit.js */
+#intro-root{position:absolute!important;height:0!important;min-height:0!important;margin:0!important}
+.fi{pointer-events:auto;position:fixed;inset:0;z-index:60;overflow:hidden;contain:strict;cursor:default;--serif:"Roboto Serif","Iowan Old Style",Georgia,serif;color:#09090b;-webkit-font-smoothing:antialiased}
+.fi *{box-sizing:border-box}
+.fi-bg{position:absolute;inset:0;background:#fafbfe}
+.fi-ph{position:absolute;overflow:hidden;background:#dfe8f5}
+.fi-ph img{position:absolute;left:0;top:-7%;width:100%;height:114%;max-width:none;object-fit:cover}
+.fi-lg{position:absolute;overflow:visible;transform-origin:0 0}
+.fi path{transform-box:fill-box}
+.fi-clip{position:absolute;overflow:hidden}
+.fi-skip{all:unset;position:absolute;z-index:9;right:28px;bottom:24px;padding:9px 16px;border-radius:99px;background:rgb(255 255 255/.86);box-shadow:0 0 0 1px rgb(15 30 60/.1);font:500 13px/1.3 Inter,sans-serif;color:#3f3f46;cursor:pointer}
+.fi-skip:focus-visible{outline:2px solid #1d56bc;outline-offset:3px}
+.fi-h1{position:absolute;margin:0;transform-origin:0 0;font-family:var(--serif);font-weight:350;font-optical-sizing:auto;text-wrap:balance}
+.fi-h1 span{color:inherit}
+.fi-tinta{position:absolute;inset:0;background:linear-gradient(120deg,#1d56bc,#2f86d6);mix-blend-mode:multiply}
+.fi-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgb(6 20 60/.86),rgb(6 20 60/.62) 38%,rgb(6 20 60/.05) 78%)}
+.fi-big{position:absolute;left:0;right:0;top:50%;margin:-.55em 0 0;text-align:center;font-family:var(--serif);font-weight:350;font-size:min(18vw,300px);line-height:1;letter-spacing:-.05em;color:#1d56bc}
+.fi-s{will-change:transform;position:absolute;overflow:hidden;padding:18px 16px;background:#fff;border-radius:6px;box-shadow:0 0 0 1px rgb(15 30 60/.08),0 26px 44px -22px rgb(6 20 60/.45);font:400 9px/1.5 Inter,sans-serif;color:#71717a}
+.fi-s b{display:block;margin:14px 0 12px;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.08;letter-spacing:-.02em;color:#18181b}
+.fi-s .c{display:flex;align-items:center;gap:7px;padding-bottom:9px;border-bottom:1.5px solid #18181b;font-weight:600;color:#18181b}.fi-s .c i{display:grid;place-items:center;width:20px;height:20px;border-radius:5px;background:#1d56bc;color:#fff;font:700 8px Inter,sans-serif}
+.fi-s u{display:block;height:5px;margin:7px 0;border-radius:3px;background:#e9ecf2}.fi-s svg{position:absolute;left:16px;bottom:16px;width:38%;fill:none;stroke:#1d3f8a;stroke-width:1.8;stroke-linecap:round}
+/* relevo: en el instante en que las piezas llegan, el hero real ocupa su lugar sin animar */
+html.fi-fotos .gx-col>i,html.fi-win .gx-col>.gx-win{opacity:1!important;transform:none!important;transition:none!important}
+@media (max-width:767px){.fi-s{padding:13px 12px}.fi-s b{font-size:16px;margin:10px 0 8px}.fi-s u{height:4px;margin:5px 0}.fi-s svg{left:12px;bottom:12px}}
+html.fi-tit .gx-ht>h1{opacity:1!important;transform:none!important;transition:none!important}
+@media (max-width:767px){.fi-scrim{background:linear-gradient(180deg,rgb(6 20 60/.35),rgb(6 20 60/.78) 45%,rgb(6 20 60/.7))}}

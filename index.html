@@ -7,16 +7,11 @@
 <meta name="description" content="Cloud-based clinical records for dental practices. Chart in real time or after the visit, get consents signed on screen and close every visit with a signed note. HIPAA compliant.">
 <script>document.documentElement.classList.add('js','intro-wait')</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lines/Line2.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lines/LineMaterial.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lines/LineGeometry.js" crossorigin>
 <!-- default intro: intro/variants/mouth/; ?intro=<key> loads another variant, ?intro=current the previous intro/ (gallery: intro-variants.html) -->
-<script>{const k=new URLSearchParams(location.search).get('intro'),v=k=='current'?'':['medilens','dentalo','oravieo','smilix','vista','mouth','logo','ia','ib','ic'].includes(k)?k:'mouth',d=v?`intro/variants/${v}/`:'intro/';document.documentElement.dataset.introKey=v||'current';window.__introDir=d;document.write(`<link rel="modulepreload" href="${d}intro.js">${['logo','ia','ib','ic'].includes(v)?'<link rel="preload" href="intro/logo-white.png" as="image">':`<link rel="preload" href="${v=='smilix'?d+'tooth':'intro/molar'}.bin" as="fetch" crossorigin>`}<link rel="preload" href="intro/logo-${v=='oravieo'?'white':'full'}.png" as="image"><link rel="stylesheet" href="${d}intro.css">`)}</script>
+<script>{const k=new URLSearchParams(location.search).get('intro'),v=k=='current'?'':['medilens','dentalo','oravieo','smilix','vista','mouth','logo','ia','ib','ic','nombre','lente','papeles'].includes(k)?k:'lente',d=v?`intro/variants/${v}/`:'intro/';document.documentElement.dataset.introKey=v||'current';window.__introDir=d;document.write(`<link rel="modulepreload" href="${d}intro.js">${['nombre','lente','papeles'].includes(v)?'<link rel="preload" href="img/fotos/clinica.jpg" as="image">':['logo','ia','ib','ic'].includes(v)?'<link rel="preload" href="intro/logo-white.png" as="image">':`<link rel="preload" href="${v=='smilix'?d+'tooth':'intro/molar'}.bin" as="fetch" crossorigin>`}<link rel="preload" href="intro/logo-${v=='oravieo'?'white':'full'}.png" as="image"><link rel="stylesheet" href="${d}intro.css">`)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Serif:opsz,wght@8..144,300..500&display=swap" rel="stylesheet">
 <style>
 /* Tokens: 09-final/PLATFORM-TOKENS.md (red-dental-studio src/index.css) */
 /* metric-matched fallback so the Inter swap does not move text */
@@ -2055,7 +2050,6 @@ html.has-cur :is(p,h1,h2,h3,li):not(:is(a,button,label,summary,[role=button],[da
 .sec .head,.an2-head,.whead,.head{text-align:left;align-items:flex-start}
 .h2,.sec .h2,.an2-head .h2,.tp-left .h2,.whead .h2{font-size:30px;line-height:1.1;letter-spacing:-.025em;text-align:left;max-width:none}
 .lead,.sec .lead{font-size:16px;line-height:1.55;text-align:left;max-width:none;text-wrap:pretty}
-.ldiv:not(.ft){display:none}
 .nav-menu{width:44px;height:44px;border-radius:12px}
 /* hero */
 .hero{text-align:left;align-items:flex-start}
@@ -2430,53 +2424,12 @@ html.has-cur :is(p,h1,h2,h3,li):not(:is(a,button,label,summary,[role=button],[da
 .hd-fl.f1{display:none!important}
 
 /* ===== Real time, or after the visit: sección en modo oscuro ===== */
-.rt{position:relative;background:#050a17!important;box-shadow:none!important;padding-block:clamp(72px,9vw,128px)!important;overflow:hidden}
-.rt::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 0,rgb(29 86 188/.38),transparent 70%),radial-gradient(40% 35% at 90% 100%,rgb(58 160 225/.16),transparent 70%)}
-.rt>.wrap{position:relative}
-.rt .h2{color:#fff}.rt .lead{color:rgb(255 255 255/.62)}
 .czp{margin-top:56px}
-.czc{background:linear-gradient(180deg,#0f1a36,#0a1228);box-shadow:inset 0 0 0 1px rgb(255 255 255/.08)}
-.czc.on{box-shadow:inset 0 0 0 1px rgb(110 160 255/.28),0 40px 90px -40px rgb(29 86 188/.7)}
-.czc:focus-visible{box-shadow:0 0 0 3px #050a17,0 0 0 5px #5b8def}
-.czt h3{color:#fff}.czt p{color:rgb(255 255 255/.58)}
-.czb li{color:rgb(255 255 255/.82)}
-.czb li+li::before{background:rgb(255 255 255/.14)}
-.czv::before{background:radial-gradient(55% 50% at 10% 100%,rgb(58 160 225/.28),transparent 72%),radial-gradient(50% 50% at 92% 100%,rgb(110 90 230/.26),transparent 72%)!important}
-.czg g{stroke:rgb(120 170 255/.1)!important}
-.czbar{background:rgb(255 255 255/.14)}
-.czbar i{background:#7fb0ff}
 .czc.on .czv{padding:6px 18px 0!important}
 .czc.on .mk.shot{max-width:470px!important}
 .czc.on .mk.s2{max-width:330px!important}
 .czc.on .mk.s4,.czc.on .mk.s3{max-width:470px!important}
 
-/* UI oscura dentro de la sección */
-.rt .ux{color:#e8eeff}
-.rt .ux small{color:#8c9ab8}
-.rt .ux em{color:#8db4ff}
-.rt .mk.shot .ux{background:#0b1430}
-.rt .ux-pill.ok{background:rgb(34 197 94/.16);color:#5fe39a}.rt .ux-pill.wait{background:rgb(245 166 35/.16);color:#ffc566}
-.rt .ux-pill.bad{background:rgb(239 68 68/.16);color:#ff9a9a}.rt .ux-pill.info{background:rgb(91 141 239/.2);color:#9dbdff}.rt .ux-pill.mut{background:rgb(255 255 255/.08);color:#aab4cc}
-.rt .ux-pill.o{background:transparent}
-.rt .ux-chip{background:#121e3f;box-shadow:inset 0 0 0 1px rgb(255 255 255/.1);color:#dbe5ff}
-.rt .useg,.rt .ux-seg{background:#121e3f}.rt .useg b{color:#9fb0d4}.rt .useg b.on{background:#1d56bc;color:#fff}
-.rt .ux-c1,.rt .ux-c2{background:#0b1430!important}
-.rt .ux-c1 .top{border-bottom-color:rgb(255 255 255/.08)}
-.rt .ux-c1 .plan,.rt .ux-c2 .ufd{background:#101c3e;box-shadow:0 0 0 1px rgb(255 255 255/.08)}
-.rt .ux-c1 .plan p{color:#8c9ab8}.rt .ux-c1 .plan p.bl,.rt .ux-c1 .plan h5 a{color:#8db4ff}
-.rt .ux-c1 .pg{background:#1b2b57}.rt .ux-c1 .ft{border-top-color:rgb(255 255 255/.08)}
-.rt .ux-c2 .tb{background:#121e3f}.rt .ux-c2 .tb b{color:#9fb0d4}.rt .ux-c2 .tb b.on{background:#1d56bc;color:#fff}
-.rt .ux-c2 .ufd p{color:#cdd7f2}.rt .ux-c2 .ufd p span{color:#8c9ab8}
-.rt .ux-c3{background:#0b1430!important}
-.rt .ux-c3 .uct{color:#8c9ab8}.rt .ux-c3 .uct b{color:#fff}
-.rt .ux-teeth .t{background:#101c3e;box-shadow:inset 0 0 0 1px rgb(255 255 255/.09)}
-.rt .ux-teeth .t b{color:#9fb0d4}
-.rt .ux-teeth .t.sel,.rt .ux-go.ux-c3 .t.sel{background:#183166;box-shadow:inset 0 0 0 1.4px #5b8def}
-.rt .ux-teeth .t.sel b{color:#bcd2ff}
-@keyframes uxSelD{0%,12%{background:#101c3e;box-shadow:inset 0 0 0 1px rgb(255 255 255/.09)}24%,86%{background:#183166;box-shadow:inset 0 0 0 1.4px #5b8def}96%,100%{background:#101c3e;box-shadow:inset 0 0 0 1px rgb(255 255 255/.09)}}
-.rt .ux-go.ux-c3 .t.sel{animation-name:uxSelD}
-.rt .ux-c4{background:#0b1430!important}
-.rt .ux-c4 .doc{background:#f4f7ff;color:#18181b;box-shadow:0 0 0 1px rgb(255 255 255/.1),0 14px 34px -16px rgb(0 0 0/.6)}
 .rt .ux-c4 .doc small{color:#71717a}.rt .ux-c4 .doc em{color:#1d56bc}
 .rt .ux-c4 .sgn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:8px;border-top:1px dashed #c9d3ea}
 .rt .ux-c4 .sgn svg{width:64px;height:22px;fill:none;stroke:#1d56bc;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:140;stroke-dashoffset:140}
@@ -2485,10 +2438,6 @@ html.has-cur :is(p,h1,h2,h3,li):not(:is(a,button,label,summary,[role=button],[da
 .rt .ux-c4 .sgn .ux-pill{background:#e6f6ec;color:#157a45}
 .rt .ux-go.ux-c4 .sgn .ux-pill{animation:uxSignP 7s ease-in-out 1.6s infinite}
 @keyframes uxSignP{0%,38%{opacity:0;transform:scale(.92)}48%,86%{opacity:1;transform:none}96%,100%{opacity:0}}
-.rt .mk.s4 .lis{background:#101c3e;color:#e8eeff;box-shadow:0 0 0 1px rgb(110 160 255/.3),0 10px 28px -8px rgb(29 86 188/.7)}
-.rt .mk.s4 .lis .wv i{background:#8db4ff}
-.rt .czp{background:none!important;padding:0!important;border-radius:0!important}
-.rt .czc.on .mk.shot{background:#0b1430!important;box-shadow:0 0 0 1px rgb(255 255 255/.12),0 -10px 40px -12px rgb(29 86 188/.55)!important}
 @media (max-width:767px){.rt .czc.on .mk.shot{max-width:none!important}.rt .czp{margin-top:32px}}
 .rt .czc:not(:last-child)::after{display:none!important}
 .rt .ux-c1 .top .ux-chip{display:none}
@@ -2679,153 +2628,10 @@ html.has-cur :is(p,h1,h2,h3,li):not(:is(a,button,label,summary,[role=button],[da
 .ux-b4{grid-template-columns:minmax(0,1fr)}
 .ux-b4 .rm small{white-space:normal}
 .ux-b4 .wt .tm{display:none}
-/* ===== Say it once: una escena (visita → IA → nota) y cuatro pasos ===== */
-.sy-pan{position:relative;margin-top:56px;border-radius:36px;overflow:hidden;background:radial-gradient(50% 60% at 100% 100%,rgb(47 116 245/.16),transparent 70%),radial-gradient(45% 55% at 0 0,#fff,transparent 70%),linear-gradient(180deg,#f3f7fe,#e6effc);box-shadow:inset 0 0 0 1px rgb(29 86 188/.08)}
-.sy-pan::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgb(29 86 188/.16) 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent 100%)}
-.sy-stage{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) clamp(96px,13vw,168px) minmax(0,1.08fr);align-items:center;padding:52px 52px 44px}
-.sy-pan b,.sy-pan em,.sy-pan i{font-style:normal}
-/* la visita */
-.sy-visit{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:22px;background:#fff;border:1px solid transparent;box-shadow:0 0 0 1px rgb(15 30 60/.06),0 24px 48px -28px rgb(16 40 110/.35)}
-.sy-vh{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.sy-vh .rec{display:inline-grid;grid-template-columns:auto auto;align-items:center;gap:8px;height:26px;padding:0 12px 0 10px;border-radius:999px;background:#fdecec;color:#b42318;font-size:12.5px;transition:background-color .4s,color .4s}
-.sy-vh .rec i{width:8px;height:8px;border-radius:50%;background:currentColor}
-.sy-vh .rec b{grid-area:1/2;font-weight:600;white-space:nowrap;transition:opacity .3s}
-.sy-vh .rec .b{opacity:0}
-.sy-vh .smp{font-size:12px;color:#71717a}
-.sy-wv{display:flex;align-items:center;gap:3px;height:44px}
-.sy-wv i{flex:1;height:calc(var(--h) * 100%);border-radius:3px;background:#2f74f5;transform:scaleY(.2);transition:transform .5s cubic-bezier(.23,1,.32,1),background-color .5s}
-.sy-bub{margin:0;max-width:90%;padding:10px 13px 11px;border-radius:14px;font-size:14px;line-height:1.4;color:#18181b;opacity:0}
-.sy-bub small{display:block;margin-bottom:2px;font-size:11px;font-weight:600}
-.sy-bub.d{align-self:flex-start;background:#eef4ff;border-bottom-left-radius:5px}.sy-bub.d small{color:#1d56bc}
-.sy-bub.p{align-self:flex-end;background:#f4f4f6;border-bottom-right-radius:5px}.sy-bub.p small{color:#52525b}
-/* el puente */
-.sy-link{position:relative;align-self:stretch;display:grid;place-items:center}
-.sy-link .ln{position:absolute;left:-4px;top:50%;width:calc(100% + 8px);height:8px;margin-top:-4px;overflow:visible}
-.sy-link .ln path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.sy-link .ln .bg{stroke:#bccdee;stroke-width:2;stroke-dasharray:1 9}
-.sy-link .ln .fl{stroke:#1d56bc;stroke-width:2.5;stroke-dasharray:16 34;opacity:0;transition:opacity .4s}
-.sy-ai{position:relative;z-index:1;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1d56bc;box-shadow:0 0 0 1px rgb(29 86 188/.14),0 14px 30px -12px rgb(29 86 188/.5);transition:background-color .5s,color .5s,transform .6s cubic-bezier(.23,1,.32,1)}
-.sy-ai .i{width:26px;height:26px;stroke-width:1.7}
-.sy-ai i{position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgb(29 86 188/.4);opacity:0}
-.sy-ail{position:absolute;left:50%;top:calc(50% + 46px);transform:translateX(-50%);display:grid;justify-items:center;font-size:11.5px;font-weight:600;color:#52525b;white-space:nowrap}
-.sy-ail span{grid-area:1/1;opacity:0;transition:opacity .35s}
-/* la nota */
-.sy-doc{position:relative;display:flex;flex-direction:column;gap:14px;padding:22px 24px 20px;border-radius:22px;background:#fff;border:1px solid transparent;box-shadow:0 0 0 1px rgb(15 30 60/.06),0 30px 60px -30px rgb(16 40 110/.4);transition:box-shadow .6s}
-.sy-dh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #eef0f5}
-.sy-dh b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em;color:#09090b}
-.sy-dh small{display:block;margin-top:2px;font-size:12px;color:#71717a}
-.sy-st4{display:grid;flex:none}
-.sy-st4 em{grid-area:1/1;justify-self:end;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap;opacity:0;transform:scale(.94)}
-.sy-st4 .i{width:12px;height:12px;stroke-width:2.2}
-.sy-st4 .s0{background:#f1f2f5;color:#71717a}.sy-st4 .s1{background:#fff3d6;color:#9a5b05}.sy-st4 .s2{background:#e6efff;color:#1d56bc}.sy-st4 .s3{background:#e6f6ec;color:#157a45}
-.sy-f{position:relative;display:grid;gap:4px}
-.sy-f small{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:#1d56bc}
-.sy-f p{margin:0;font-size:15px;line-height:1.45;color:#18181b;opacity:0}
-.sy-f .sk{position:absolute;left:0;right:0;top:22px;display:grid;gap:6px}
-.sy-f .sk i{display:block;height:8px;border-radius:5px;background:linear-gradient(90deg,#e6ecf7,#f3f6fc,#e6ecf7);background-size:200% 100%}
-.sy-f .sk i+i{width:55%}
-.sy-ed{background:none;color:inherit}
-.sy-ed span{display:inline-block;vertical-align:bottom;max-width:0;overflow:hidden;white-space:pre;border-radius:4px;transition:background-color .8s}
-.sy-sig{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px dashed #d5dcec}
-.sy-sig .ln2{display:grid;gap:2px}
-.sy-sig svg{display:block;width:112px;height:35px;overflow:visible}
-.sy-sig path{fill:none;stroke:#1d3f8a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:260;stroke-dashoffset:260}
-.sy-sig small{padding-top:4px;border-top:1px solid #d5dcec;font-size:11px;color:#71717a}
-.sy-stamp{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 13px 0 10px;border-radius:999px;background:#157a45;color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;opacity:0;transform:scale(.9)}
-.sy-stamp .i{width:14px;height:14px;stroke-width:2.6}
-.sy-cur{position:absolute;left:0;top:0;z-index:3;width:22px;height:22px;opacity:0;pointer-events:none;filter:drop-shadow(0 2px 3px rgb(11 27 68/.3))}
-.sy-cur svg{display:block;width:100%;height:100%}
-/* los cuatro pasos */
-.sy-steps{position:relative;list-style:none;margin:0;padding:0 52px 44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.sy-s{all:unset;box-sizing:border-box;position:relative;display:grid;gap:6px;width:100%;padding-top:16px;cursor:pointer;color:#71717a;-webkit-tap-highlight-color:transparent}
-.sy-s .bar{position:absolute;left:0;right:0;top:0;height:2px;border-radius:2px;background:#c9d8f3;overflow:hidden}
-.sy-s .bar i{display:block;height:100%;background:#1d56bc;transform:scaleX(0);transform-origin:0 50%}
-.sy-s b{display:flex;align-items:baseline;gap:8px;font-size:18px;font-weight:500;letter-spacing:-.015em;color:#52525b;transition:color .3s}
-.sy-s b em{font-size:12px;font-weight:600;color:#8aa0c8;font-variant-numeric:tabular-nums;transition:color .3s}
-.sy-s>span:last-child{font-size:14px;line-height:1.5;text-wrap:pretty;transition:color .3s}
-.sy-s.on{color:#3f3f46}.sy-s.on b{color:#09090b}.sy-s.on b em{color:#1d56bc}
-.sy-s.on .bar i{animation:syBar var(--dur,4.8s) linear both}
-.sy-s.past .bar i{transform:scaleX(1)}
-.sy-s:focus-visible{outline:2px solid #1d56bc;outline-offset:6px;border-radius:4px}
-@media (hover:hover) and (pointer:fine){.sy-s:hover b{color:#09090b}}
-/* estados por paso (data-k en .sy-pan) */
-.sy-pan:not([data-k]) .s0,[data-k="0"] .s0,[data-k="1"] .s1,[data-k="2"] .s1,[data-k="3"] .s2{opacity:1;transform:none}
-.sy-pan:not([data-k]) .sy-ail .a,[data-k="0"] .sy-ail .a,[data-k="1"] .sy-ail .b,[data-k="2"] .sy-ail .c,[data-k="3"] .sy-ail .d{opacity:1}
-[data-k="0"] .sy-wv i{animation:syWv 1s ease-in-out infinite;animation-delay:var(--d)}
-[data-k="0"] .sy-vh .rec i{animation:syBlink 1.1s ease-in-out infinite}
-[data-k="0"] .sy-bub{animation:syUp .55s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(.5s + var(--i) * 1.15s)}
-:is([data-k="1"],[data-k="2"],[data-k="3"]) .sy-bub{opacity:1}
-:is([data-k="1"],[data-k="2"],[data-k="3"]) .sy-wv i{transform:scaleY(.7);background:#c3d2ee}
-:is([data-k="1"],[data-k="2"],[data-k="3"]) .sy-vh .rec{background:#eef1f6;color:#52525b}
-:is([data-k="1"],[data-k="2"],[data-k="3"]) .sy-vh .rec .a{opacity:0}
-:is([data-k="1"],[data-k="2"],[data-k="3"]) .sy-vh .rec .b{opacity:1}
-[data-k="1"] .sy-link .fl{opacity:1;animation:syFlow .8s linear infinite}
-[data-k="1"] .sy-ai{background:#1d56bc;color:#fff;transform:scale(1.08)}
-[data-k="1"] .sy-ai i{animation:syRing 1.6s cubic-bezier(.23,1,.32,1) infinite}
-[data-k="1"] .sy-ai .r2{animation-delay:.8s}
-[data-k="1"] .sy-f .sk i{animation:sySh 1.1s linear infinite}
-[data-k="1"] .sy-f .sk{animation:syOut .3s ease both;animation-delay:calc(.8s + var(--k) * .7s)}
-[data-k="1"] .sy-f p{animation:syIn .5s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(1s + var(--k) * .7s)}
-:is([data-k="2"],[data-k="3"]) .sy-f p{opacity:1}
-:is([data-k="2"],[data-k="3"]) .sy-f .sk{opacity:0}
-[data-k="2"] .sy-cur{animation:syCur 3.4s cubic-bezier(.45,0,.2,1) .2s both}
-[data-k="2"] .sy-ed span{background:#dbe8ff;animation:syType 1.1s steps(20,end) 1.1s both}
-[data-k="3"] .sy-ed span{max-width:12em}
-[data-k="2"] .s1{animation:syOut .25s ease 2.4s both}
-[data-k="2"] .s2{animation:syPop .45s cubic-bezier(.23,1,.32,1) 2.5s both}
-[data-k="3"] .sy-sig path{animation:sySig 1.3s cubic-bezier(.65,0,.35,1) .5s both}
-[data-k="3"] .sy-stamp{animation:syPop .45s cubic-bezier(.23,1,.32,1) 1.9s both}
-[data-k="3"] .s2{animation:syOut .25s ease 1.9s both}
-[data-k="3"] .s3{animation:syPop .45s cubic-bezier(.23,1,.32,1) 2s both}
-[data-k="3"] .sy-doc{box-shadow:0 0 0 1.5px #1a804d,0 30px 60px -30px rgb(21 122 69/.45);transition-delay:1.9s}
-@keyframes syWv{50%{transform:scaleY(1)}}
-@keyframes syBlink{50%{opacity:.3}}
-@keyframes syUp{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes syFlow{to{stroke-dashoffset:-50}}
-@keyframes syRing{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
-@keyframes sySh{to{background-position:-200% 0}}
-@keyframes syOut{to{opacity:0}}
-@keyframes syIn{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
-@keyframes syPop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-@keyframes syType{from{max-width:0}to{max-width:12em}}
-@keyframes sySig{to{stroke-dashoffset:0}}
-@keyframes syBar{to{transform:scaleX(1)}}
-@keyframes syCur{0%{opacity:0;transform:translate(330px,90px)}18%{opacity:1}30%,82%{opacity:1;transform:translate(250px,40px)}100%{opacity:0;transform:translate(300px,70px)}}
-@media (max-width:1099px){
-.sy-stage{grid-template-columns:minmax(0,.85fr) 84px minmax(0,1.1fr);padding:28px 28px 30px}
-.sy-steps{padding:0 28px 30px;gap:16px}
-.sy-bub{font-size:13px}.sy-f p{font-size:13.5px}.sy-doc{padding:18px 18px 16px;gap:12px}.sy-visit{padding:16px}
-.sy-s b{font-size:16px}.sy-s>span:last-child{font-size:13px}
-.sy-ai{width:52px;height:52px}.sy-ai .i{width:22px;height:22px}.sy-ail{top:calc(50% + 38px);font-size:10.5px}
-@keyframes syCur{0%{opacity:0;transform:translate(260px,80px)}18%{opacity:1}30%,82%{opacity:1;transform:translate(200px,28px)}100%{opacity:0;transform:translate(240px,60px)}}
-}
-@media (max-width:767px){
-.sy-pan{margin-top:32px;border-radius:26px}
-.sy-stage{grid-template-columns:minmax(0,1fr);padding:14px 12px 6px}
-.sy-link{height:84px}
-.sy-link .ln{display:none}
-.sy-link::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;border-left:2px dotted #bccdee}
-.sy-ail{left:calc(50% + 40px);top:50%;transform:translateY(-50%)}
-.sy-bub{font-size:14px}.sy-f p{font-size:14.5px}
-.sy-steps{grid-template-columns:repeat(2,minmax(0,1fr));padding:22px 16px 22px;gap:18px 14px}
-.sy-sig{flex-wrap:wrap;row-gap:12px}.sy-stamp{height:28px;font-size:12px}.sy-doc{padding:18px 16px 16px}.sy-visit{padding:16px}
-.sy-cur{display:none}
-}
-@media (prefers-reduced-motion:reduce){
-.sy-pan *{animation:none!important;transition:none!important}
-.sy-bub,.sy-f p,.sy-stamp{opacity:1!important;transform:none!important}
-.sy-f .sk,.sy-cur{display:none}
-.sy-ed span{max-width:none!important}
-.sy-sig path{stroke-dashoffset:0!important}
-.sy-st4 em{opacity:0!important}.sy-st4 .s3{opacity:1!important;transform:none!important}
-.sy-s .bar i{transform:scaleX(1)}
-}
-
 /* ===== Portal ↔ Real time: aire entre las dos ===== */
 .sx-portal{padding-bottom:var(--section)}
 
 /* ===== Real time: mismo color y gradiente de r28 + puntitos blancos y acordeón fluido ===== */
-.rt::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgb(255 255 255/.26) 1px,transparent 1.5px);background-size:24px 24px;-webkit-mask-image:radial-gradient(85% 75% at 50% 45%,#000 25%,transparent 100%);mask-image:radial-gradient(85% 75% at 50% 45%,#000 25%,transparent 100%)}
 .rt>.wrap{z-index:1}
 @media (min-width:768px){
 .rt .czp{position:relative}
@@ -2847,16 +2653,25 @@ html.has-cur :is(p,h1,h2,h3,li):not(:is(a,button,label,summary,[role=button],[da
 }
 @media (min-width:768px) and (max-width:1099px){.rt .cz{--G:2.3;height:620px!important}.rt .czt{padding:24px 22px 0}.rt .czt h3{width:calc(var(--wi) - 44px);font-size:19px}.rt .czc .czt p,.rt .czc:not(.on) .czt p{width:calc(var(--won) - 44px)}.rt .czv,.rt .czc.on .czv{padding:0 14px!important}}
 @media (max-width:767px){
+/* celular: fila cerrada de 60px con + a la derecha; abierta, la pantalla entra entera con aire abajo para la barra */
+.rt .cz{gap:10px!important}
+.rt .czc{overflow:hidden;border-radius:22px;-webkit-tap-highlight-color:transparent}
+.rt .czc .czt,.rt .czc:not(.on) .czt{position:relative;padding:18px 20px!important;transition:padding .7s cubic-bezier(.32,.72,0,1)}
+.rt .czc.on .czt{padding-bottom:0!important}
+.rt .czt h3{font-size:19px;line-height:24px;padding-right:40px}
+.rt .czt::after{content:"";position:absolute;right:18px;top:18px;width:24px;height:24px;border-radius:50%;background:linear-gradient(#1d56bc,#1d56bc) 50% 50%/10px 1.5px no-repeat,linear-gradient(#1d56bc,#1d56bc) 50% 50%/1.5px 10px no-repeat,#eaf1fd;transition:transform .5s cubic-bezier(.32,.72,0,1),background-size .3s}
+.rt .czc.on .czt::after{transform:rotate(180deg);background-size:10px 1.5px,1.5px 0,auto}
 .rt .czc .czt p,.rt .czc:not(.on) .czt p{display:block!important}
 .rt .czc .czb,.rt .czc:not(.on) .czb{display:grid!important}
-.rt .czt p,.rt .czb,.rt .czv{max-height:0!important;opacity:0;overflow:hidden;margin-top:0!important;transition:max-height .7s cubic-bezier(.32,.72,0,1),margin-top .7s cubic-bezier(.32,.72,0,1),opacity .3s}
+.rt .czt p,.rt .czb,.rt .czv{max-height:0!important;opacity:0;overflow:hidden;margin-top:0!important;transition:max-height .7s cubic-bezier(.32,.72,0,1),margin-top .7s cubic-bezier(.32,.72,0,1),padding-bottom .7s cubic-bezier(.32,.72,0,1),opacity .3s}
 .rt .czc.on .czt p{max-height:90px!important;opacity:1;margin-top:10px!important;transition:max-height .7s cubic-bezier(.32,.72,0,1),margin-top .7s cubic-bezier(.32,.72,0,1),opacity .5s .15s}
 .rt .czc.on .czb{max-height:130px!important;opacity:1;margin-top:16px!important;transition:max-height .7s cubic-bezier(.32,.72,0,1),margin-top .7s cubic-bezier(.32,.72,0,1),opacity .5s .2s}
-.rt .czv,.rt .czc.on .czv{display:flex!important;min-height:0!important;height:auto!important;padding-top:0!important;padding-bottom:0!important}
-.rt .czc.on .czv{max-height:460px!important;opacity:1;margin-top:14px!important;transition:max-height .8s cubic-bezier(.32,.72,0,1),margin-top .7s cubic-bezier(.32,.72,0,1),opacity .5s .2s}
-.rt .czc:not(.on) .czt{padding-bottom:0}
-.rt .czc .czt{padding-bottom:20px}
-.rt .czc.on .czt{padding-bottom:0}
+.rt .czv,.rt .czc.on .czv{display:flex!important;min-height:0!important;height:auto!important;padding:0 14px!important;align-items:flex-start!important}
+.rt .czc.on .czv{max-height:520px!important;opacity:1;margin-top:18px!important;padding-bottom:34px!important;transition:max-height .8s cubic-bezier(.32,.72,0,1),margin-top .7s cubic-bezier(.32,.72,0,1),padding-bottom .7s cubic-bezier(.32,.72,0,1),opacity .5s .2s}
+.rt .czc.on .mk.shot{border-radius:14px!important;overflow:hidden}
+.rt .czbar{left:20px;right:20px;bottom:15px}
+.rt .ux-c3 .ux-teeth .ux-ar .t:nth-child(-n+3){display:none}
+.rt .ux-c3 .ux-teeth .ux-ar .t:nth-child(n+9){display:flex}
 }
 @media (prefers-reduced-motion:reduce){.rt .czc,.rt .czc *,.rt .czp::before{transition:none!important}}
 
@@ -2865,6 +2680,273 @@ html.intro-land .hdr{opacity:1!important;transform:none!important;visibility:vis
 @keyframes hdrIn{from{opacity:0}}
 html.intro-land .nav-logo img{opacity:0}
 .rt .ux-teeth .t.sel{opacity:1!important}
+/* ================= r30 · Say it once: foto con la visita subtitulada + celular ================= */
+.nc-pan{--dr:cubic-bezier(.32,.72,0,1);--eo:cubic-bezier(.23,1,.32,1);position:relative;height:620px;margin-top:84px}
+.nc-pan i,.nc-pan small{font-style:normal}
+.nc-ph{position:absolute;inset:0;border-radius:36px;overflow:hidden;background:#0b1430}
+.nc-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;animation:ncKb 18s ease-in-out infinite alternate}
+@keyframes ncKb{to{transform:scale(1.05)}}
+.nc-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(8 18 48/.14),transparent 26%,transparent 44%,rgb(8 20 56/.82))}
+.nc-rec{position:absolute;z-index:2;left:28px;top:28px;display:flex;align-items:center;gap:9px;height:36px;padding:0 15px;border-radius:99px;background:rgb(255 255 255/.94);font-size:14px;color:#18181b}
+.nc-rec i{width:9px;height:9px;border-radius:50%;background:#1a804d}.nc-rec b{font-weight:600}.nc-rec .a{display:none}
+.nc-s0 .nc-rec .a{display:inline}.nc-s0 .nc-rec .b{display:none}.nc-s0 .nc-rec i{background:#1d56bc;animation:ncMic 1.5s ease-out infinite}
+@keyframes ncMic{0%{box-shadow:0 0 0 0 rgb(29 86 188/.45)}100%{box-shadow:0 0 0 11px rgb(29 86 188/0)}}
+.nc-sub{position:absolute;z-index:2;left:40px;bottom:42px;width:520px;margin:0;color:#fff;font-size:38px;line-height:1.24;letter-spacing:-.022em;font-weight:500;text-wrap:balance}
+.nc-sub small{display:block;margin-bottom:8px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:#a9ccff}
+.nc-w{opacity:.3;animation:ncW .3s ease both;animation-delay:calc(var(--w)*1ms)}@keyframes ncW{from{opacity:.3}to{opacity:1}}
+.nc-app{position:absolute;z-index:0;isolation:isolate;inset:0;zoom:var(--z);display:flex;flex-direction:column;overflow:hidden;background:#f1f2f5;color:#18181b;text-align:left}
+.nc-ah{position:relative;z-index:2;display:flex;align-items:center;gap:10px;flex:none;height:54px;padding:0 16px;background:#fff;border-bottom:1px solid #e8eaf0;font-size:15.5px}.nc-ah b{font-weight:600}.nc-ah svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nc-ab{flex:1;min-height:0;padding:14px 12px 0}
+.nc-af{position:relative;z-index:2;display:flex;justify-content:flex-end;flex:none;padding:12px 16px;background:#fff;border-top:1px solid #e8eaf0}.nc-af span{display:grid;place-items:center;height:42px;padding:0 18px;border-radius:8px;background:#1d56bc;color:#fff;font-size:15px;font-weight:500;transition:opacity .3s}
+.nc-sgd .nc-af span{opacity:.4}
+.nc-doc{padding:20px 20px 22px;border-radius:4px;background:#fff;box-shadow:0 0 0 1px #e4e6ee,0 12px 26px -18px rgb(15 30 60/.35);font-size:14.5px;line-height:1.45}
+.nc-doc p{margin:0}
+.nc-lh{display:flex;gap:12px;align-items:center;padding-bottom:13px;border-bottom:2px solid #18181b}
+.nc-lh .lg{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:8px;background:#1d56bc;color:#fff;font-size:13px;font-weight:700}
+.nc-lh b{display:block;font-size:16px;line-height:1.3;font-weight:600}.nc-lh small{display:block;font-size:12px;color:#71717a;white-space:nowrap}
+.nc-doc .nc-k{margin-top:14px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1d56bc}
+.nc-n{font-size:23px;line-height:1.3;letter-spacing:-.02em;font-weight:700}
+.nc-m{display:grid;grid-template-columns:1.2fr 1fr;margin-top:12px;border:1px solid #e4e4e7;border-radius:6px}.nc-m span{padding:8px 11px}.nc-m span+span{border-left:1px solid #e4e4e7}
+.nc-m small{display:block;font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:600;color:#71717a}.nc-m b{font-size:13px;font-weight:500;white-space:nowrap}
+.nc-doc .nc-h{margin-top:15px;font-size:15.5px;font-weight:700}.nc-h i{color:#1d56bc;margin-right:9px}
+.nc-l{position:relative;margin-top:6px;padding:1px 0}.nc-l>*{position:relative}.nc-l>b{display:block;font-size:13.5px;font-weight:600}
+.nc-l::before{content:"";position:absolute;inset:-3px -10px;border-radius:8px;background:#dbe8ff;opacity:0;transition:opacity .9s}
+.nc-l p{padding-left:16px;min-height:21px;opacity:0;transform:translateY(8px);filter:blur(4px);transition:opacity .5s,transform .7s var(--eo),filter .5s}
+.nc-l p::before{content:"";position:absolute;left:3px;top:9px;width:4px;height:4px;border-radius:50%;background:#18181b}
+.nc-l.in p{opacity:1;transform:none;filter:none}.nc-l.hot::before{opacity:1;transition:opacity .25s}
+.nc-sig{display:grid;justify-items:start;margin-top:12px}
+.nc-sig svg{width:130px;height:41px;overflow:visible;margin-bottom:4px}.nc-sig path{fill:none;stroke:#1d3f8a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.nc-sig b{min-width:190px;padding-top:6px;border-top:1.5px solid #18181b;font-size:13px;font-weight:600}.nc-sig small{display:grid;font-size:12px;color:#71717a}
+.nc-sig .q0,.nc-sig .q1{grid-area:1/1;transition:opacity .35s}.nc-sig .q1{opacity:0}
+.nc-sgd .nc-sig .q0{opacity:0}.nc-sgd .nc-sig .q1{opacity:1}.nc-sgd .nc-sig path{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.3s cubic-bezier(.65,0,.35,1)}
+/* el celular sobre la foto */
+.nc .mph{--w:316px;--z:.7323;position:absolute;z-index:3;left:auto;right:84px;top:-28px;transform:none;color:#18181b;box-shadow:inset 0 0 0 .14em rgb(255 255 255/.28),0 60px 90px -30px rgb(4 14 44/.85);transition:transform 1s var(--dr)}
+.nc .nc-s2 .mph{transform:translateY(-8px) scale(1.02)}
+.nc .mph-scr{background:#fff}.nc .mph-bar{z-index:2;color:#18181b}.nc .nc-home .mph-scr{background:#1d56bc}.nc .nc-home .mph-bar{color:#fff}
+.nc .mph-view img{z-index:1;scale:1;transition:opacity 0s .4s}.nc .mph-view img.on{scale:1;transition:opacity .35s}
+.nc-tap{position:absolute;z-index:4;width:12em;height:12em;margin:-6em 0 0 -6em;border-radius:50%;background:rgb(16 34 84/.2);box-shadow:inset 0 0 0 .5em rgb(255 255 255/.9),0 .5em 1.4em rgb(16 34 84/.25);opacity:0;pointer-events:none}
+.nc-tap.go{animation:ncTap .62s var(--eo) both}@keyframes ncTap{0%{opacity:0;transform:scale(1.5)}45%{opacity:1;transform:scale(.9)}100%{opacity:0;transform:scale(1.15)}}
+@media (max-width:1099px) and (min-width:768px){
+.nc-pan{height:560px}.nc-sub{width:380px;font-size:28px}.nc .mph{--w:276px;--z:.6396;right:44px;top:-10px}.nc-ph img{object-position:30% 50%}
+}
+@media (max-width:767px){
+.nc-pan{height:826px;margin-top:32px}
+.nc-ph{inset:0 0 auto;height:430px;border-radius:26px}.nc-ph img{object-position:42% 0}.nc-rec{left:16px;top:16px;height:32px;font-size:13px}
+.nc-sub{left:20px;right:20px;bottom:122px;width:auto;font-size:23px}
+.nc .mph{--w:238px;--z:.5515;right:50%;margin:0 -119px 0 0;top:326px}.nc .nc-s2 .mph{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.nc-pan *{animation:none!important;transition:none!important}.nc-w{opacity:1}}
+/* ================= r31 · estética editorial: títulos serif, fotos, líneas finas y bandas planas ================= */
+:root{--serif:"Roboto Serif","Iowan Old Style",Georgia,serif}
+.h2,.sec .h2,.whead .h2,.gx-hero h1,.gx-giant,.gx-list h3,.czt h3,.tcard blockquote p,.gstats .n{font-family:var(--serif);font-weight:350;font-optical-sizing:auto;text-wrap:balance}
+.h2,.sec .h2,.whead .h2{font-size:60px;line-height:1;letter-spacing:-.032em;text-align:left;max-width:17ch}
+.sec .head,.head,.head.rvg{display:block;text-align:left;margin:0}
+.sec .head .lead,.head .lead{margin:20px 0 0;max-width:560px;text-align:left}
+.lead,.sec .lead{font-size:18px;line-height:1.55;letter-spacing:-.006em}
+.gx-m,.gx-col i{overflow:hidden}
+.gx-bg,.gx-col i img{position:absolute;inset:-7% 0;width:100%;height:114%;max-width:none;object-fit:cover}
+@supports (animation-timeline:view()){.gx-bg{animation:gxPar linear both;animation-timeline:view()}@keyframes gxPar{from{transform:translateY(-6%)}to{transform:translateY(6%)}}}
+.gx-win{background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgb(15 30 60/.08),0 40px 70px -40px rgb(6 20 60/.55)}
+.gx-dots{display:flex;gap:7px;padding:15px 18px 11px}.gx-dots i{width:11px;height:11px;border-radius:50%;background:#dcdfe6}
+.gx-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* hero */
+.s1{background:none!important}.s1>.glow{display:none}
+.gx-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);width:min(var(--content),calc(100% - 2*var(--gut)));margin:0 auto;padding-top:var(--hdr);min-height:min(860px,100svh)}
+.gx-ht{position:relative;z-index:3;align-self:center;width:512px;padding:32px 0 48px}
+.gx-hero h1{margin:0;font-size:76px;line-height:.97;letter-spacing:-.04em;color:var(--ink)}
+.gx-hero h1 span{color:var(--blue)}
+.gx-ht .lead{margin:28px 0 0;max-width:450px;color:var(--ink-medium)}
+.gx-col{position:absolute;z-index:1;left:592px;right:calc((100vw - 100%)/-2);top:calc(var(--hdr) + 12px);bottom:24px}
+.gx-col>i{position:absolute;display:block}
+.gx-col .p1{left:120px;right:0;top:0;bottom:88px}.gx-col .p2{left:0;width:300px;top:132px;bottom:0}
+.gx-col .gx-win{position:absolute;left:56px;top:56px;width:1010px;bottom:52px;border-radius:14px 0 0 14px}
+.gx-col .gx-win .ux{width:960px;zoom:1.1}
+.gx-col .mph{--w:226px;position:absolute;z-index:3;left:auto;right:56px;top:auto;bottom:-8px;transform:none;box-shadow:inset 0 0 0 .14em rgb(255 255 255/.28),0 40px 60px -24px rgb(6 20 60/.7)}
+html.js .gx-ht>*,html.js .gx-col>*{transition:opacity .8s cubic-bezier(.23,1,.32,1),transform 1s cubic-bezier(.23,1,.32,1)}
+.gx-ht>:nth-child(2){transition-delay:.08s!important}.gx-ht>:nth-child(3){transition-delay:.16s!important}
+.gx-col>.gx-win{transition-delay:.18s!important}.gx-col>.mph{transition-delay:.34s!important}
+.intro-wait .gx-ht>*{opacity:0;transform:translateY(18px)}.intro-wait .gx-col>i{opacity:0}.intro-wait .gx-col>.gx-win{opacity:0;transform:translateY(48px)}.intro-wait .gx-col>.mph{opacity:0;transform:translateY(90px)}
+
+/* Paperwork */
+.gx-pw{padding-top:104px;overflow:clip}
+.gx-giant{margin:0 auto;padding:0 var(--gut);font-size:min(8.05vw,154px);line-height:1;letter-spacing:-.045em;text-align:center;white-space:nowrap;color:var(--ink)}
+.gx-band{margin-top:-.02em;padding:56px 0 64px;background:var(--blue);color:#fff}
+.gx-band .wrap{display:grid;grid-template-columns:7fr 5fr;gap:72px;align-items:end}
+.gx-band p{margin:0;font-size:27px;line-height:1.36;letter-spacing:-.018em;text-wrap:pretty}
+.gx-band ul{list-style:none;margin:0;padding:0;font-size:16px}.gx-band li{padding:14px 0;border-top:1px solid rgb(255 255 255/.28)}.gx-band li:last-child{border-bottom:1px solid rgb(255 255 255/.28)}
+.gx-m{position:relative;border-radius:12px;isolation:isolate}
+/* seis cards: mazo que se reparte con el scroll, con el gradiente del panel de pasos */
+.gx-deck{padding-top:72px}.gx-dh{display:block;height:0}
+.gx-deck .b9grid{margin-top:0;gap:14px}.gx-deck .brow{gap:14px}
+.gx-deck .deal.on .b9grid{top:calc(var(--hdr) + (100vh - var(--hdr) - var(--gh,0px))/2)}
+.gx-deck .b9{height:auto;border-radius:16px}
+.gx-deck .b9 .vis,.gx-deck .b9 .vis.ubv{flex:none;height:clamp(208px,31vh,300px)!important;border-radius:10px;background:radial-gradient(45% 55% at 96% 0,#fff,transparent 70%),radial-gradient(60% 70% at 100% 100%,rgb(55 169 225/.16),transparent 72%),linear-gradient(100deg,#f3f7fe,#eaf1fd 55%,#e1ecfb)!important;box-shadow:inset 0 0 0 1px rgb(29 86 188/.08)}
+.gx-deck .b9 .dots9{display:none}
+.gx-deck .b9 .txt{padding:16px 16px 20px}
+.gx-deck .b9 .ct{font-family:var(--serif);font-weight:350;font-size:22px;line-height:1.14;letter-spacing:-.03em}
+.gx-deck .b9 .cd{margin-top:6px;font-size:15.5px;line-height:1.45;color:var(--ink-medium)}
+.gx-deck .ux-b1 .rw.hit{left:0!important;right:0!important;width:auto!important;margin:0}
+.gx-deck .b9 .vis>.tiles{position:absolute!important;left:50%!important;top:50%!important;margin:0!important;translate:-50% -50%!important;scale:1!important;transform:none!important}
+.gx-deck .ux-b3 .sg{min-height:0!important;height:auto!important;padding:7px 0 0!important}
+
+/* índice fijo + ventanas */
+.gx-when{display:grid;grid-template-columns:212px minmax(0,1fr);column-gap:64px;padding-top:calc(var(--section)*.6)}
+.gx-when>.h2{grid-column:1/-1;margin:0 0 88px;max-width:16ch}
+.gx-ix{grid-column:1;grid-row:2;position:sticky;top:calc(var(--hdr) + 48px);align-self:start;display:grid;gap:4px}
+.gx-ix a{position:relative;display:block;padding:12px 0;color:var(--ink-muted);font-size:15px;text-decoration:none;transition:color .3s}
+.gx-ix i{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line);overflow:hidden}.gx-ix i b{display:block;height:100%;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:0 0}
+.gx-ix a.on{color:var(--ink);font-weight:500}
+.gx-list{grid-column:2;display:grid;gap:128px}.gx-list article{scroll-margin-top:calc(var(--hdr) + 40px)}
+.gx-eb{display:none;margin:0 0 8px;font-size:15px;color:var(--ink-muted)}
+.gx-list h3{margin:0;font-size:38px;line-height:1.06;letter-spacing:-.028em}
+.gx-list .lead{margin:14px 0 32px;max-width:580px;color:var(--ink-medium)}
+.gx-m.big{height:600px}
+.gx-m.big .gx-win{position:absolute;left:64px;top:56px;right:0;bottom:0;border-radius:14px 0 0 0}
+.gx-m.big .ux{width:760px;zoom:1.14}.gx-m.b1 .ux{width:640px;zoom:1.3}.gx-m.b2 .ux{width:700px;zoom:1.22}
+
+/* Say it once: cinta + foto + celular */
+.nc{position:relative;overflow:hidden}
+.nc .head .h2{max-width:14ch}
+.gx-rw{position:relative;height:0;z-index:0}
+.gx-rib{position:absolute;left:50%;width:max(1440px,100vw);transform:translateX(-50%);top:4px;height:420px;overflow:visible}
+.gx-rib use{fill:none;stroke-linecap:round}.gx-rib .g{stroke:#e4ecf9;stroke-width:40}.gx-rib .b{stroke:var(--blue);stroke-width:40}
+.gx-rib text{font:500 17px Inter,sans-serif}.gx-rib .ti{fill:#5d6f96}.gx-rib .to{fill:#fff}
+.nc-pan{z-index:1;margin-top:196px}.nc-ph{border-radius:14px}.nc .mph{top:-72px}
+.nc-sub{font-family:var(--serif);font-weight:350;letter-spacing:-.028em;line-height:1.12;font-size:42px}
+.nc-sub small{font-family:Inter,sans-serif;font-weight:600;letter-spacing:.02em;text-transform:none;font-size:15px;color:#fff;opacity:.8}
+
+/* portal */
+.sx-portal .tp{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.tp .tp-pan{width:100%!important;border-radius:12px;background:none;overflow:hidden;min-height:540px;display:grid;place-items:center}
+.tp-pan.cg::after{box-shadow:none}.tp-pan .cg-in{position:relative;z-index:1;width:min(100%,470px);margin:auto}
+
+/* app del paciente: banda partida */
+.sec.pp{padding:0!important;background:var(--blue)}
+.sec.pp .pp-grid{width:100%;max-width:none;grid-template-columns:1fr 1fr;column-gap:0;grid-template-rows:auto auto;align-content:center;align-items:start}
+.sec.pp .pp-head,.sec.pp .pp-steps{width:min(500px,calc(100% - 2*var(--gut)));margin-left:calc(max(var(--gut),(100vw - var(--content))/2))}
+.sec.pp .pp-head{align-self:end;padding-top:96px}.sec.pp .pp-steps{align-self:start;margin-bottom:96px;border-top-color:rgb(255 255 255/.24)}
+.sec.pp .h2{color:#fff}.sec.pp .lead{color:rgb(255 255 255/.82)}
+.pp-st{color:rgb(255 255 255/.66);border-bottom-color:rgb(255 255 255/.24)}.pp-st.on,.pp-st:not(.on):hover{color:#fff}.pp-st .n{color:#fff}.pp-st .tx>span{color:rgb(255 255 255/.8)}.pp-st .bar i{background:#fff}
+.sec.pp .pp-stage{align-self:stretch;height:auto;min-height:800px;border-radius:0;background:none;box-shadow:none}.pp-stage::before,.pp-stage::after{display:none}
+
+/* testimonios */
+.whead .h2{font-size:50px}
+.tcard figure{border-radius:12px;background:none;box-shadow:inset 0 0 0 1px var(--line-strong)}
+.tcard .qm{display:none}.tcard blockquote{margin-top:0}.tcard blockquote p{font-size:23px;line-height:1.28;letter-spacing:-.018em}
+.tcard figcaption{border-top:0}
+.gstats .n{letter-spacing:-.03em}
+
+/* cierre: footer anterior; sólo el título sigue la tipografía del resto */
+.foot .fbig{font-family:var(--serif);font-weight:350;font-optical-sizing:auto}
+
+@media (max-width:1199px) and (min-width:768px){
+.gx-deck .b9 .ct{font-size:20px}.gx-deck .b9 .cd{font-size:14.5px;line-height:1.4}.gx-deck .b9 .txt{padding:12px 12px 14px}
+.h2,.sec .h2,.whead .h2{font-size:48px}
+.gx-ht{width:420px}.gx-hero h1{font-size:58px}.gx-hero{min-height:700px}.gx-col{left:470px}.gx-col .mph{--w:190px;right:24px}
+.gx-when{grid-template-columns:150px minmax(0,1fr);column-gap:36px}.gx-m.big{height:500px}.gx-m.big .gx-win{left:36px;top:40px}.gx-list h3{font-size:32px}
+.gx-m.big .ux{zoom:.98}.gx-m.b1 .ux{zoom:1.08}.gx-m.b2 .ux{zoom:1.02}
+.gx-band .wrap{gap:40px}.gx-band p{font-size:22px}
+.sec.pp .pp-stage{min-height:720px}
+}
+@media (max-width:767px){
+.h2,.sec .h2,.whead .h2,.sec.pp .h2{font-size:40px;line-height:1.02;max-width:none}
+.lead,.sec .lead{font-size:17px}
+.gx-hero{display:block;min-height:0;width:auto;padding-top:var(--hdr)}
+.gx-ht{width:auto;padding:36px 36px 40px}.gx-hero h1{font-size:min(11.9vw,50px);line-height:1}.gx-ht .lead{margin-top:20px}.gx-cta{margin-top:26px}.gx-ht .btn{width:100%;justify-content:center}
+.gx-col{position:relative;left:0;right:0;top:0;height:560px}
+.gx-col .p1{left:42%;top:36px;bottom:60px}.gx-col .p2{left:0;width:46%;top:0;bottom:0}
+.gx-col .gx-win{left:16px;top:44px;right:0;width:auto;bottom:24px}.gx-col .gx-win .ux{width:auto;zoom:1}
+.gx-col .mph{--w:178px;right:18px;bottom:0}
+.gx-pw{padding-top:72px}.gx-giant{padding-left:36px;padding-right:20px;font-size:14.8vw;white-space:normal;text-align:left;line-height:.94;padding-bottom:20px}
+.gx-band{padding:36px 0 40px}.gx-band .wrap{grid-template-columns:1fr;gap:28px}.gx-band p{font-size:21px}
+.gx-deck{padding-top:48px}
+.js .gx-deck .b9{animation:none!important;opacity:1!important;transform:translateX(calc(var(--n,0)*(-100% - 12px + 9px))) translateY(calc(var(--n,0)*7px)) scale(calc(1 - var(--n,0)*.03));z-index:calc(10 - var(--n,0));transition:transform .95s cubic-bezier(.23,1,.32,1);transition-delay:calc(var(--n,0)*55ms)}
+.js .gx-deck .dealt .b9{transform:none}.gx-deck .b9 .vis,.gx-deck .b9 .vis.ubv{height:250px!important}
+.gx-when{display:block}.gx-when>.h2{margin-bottom:56px}.gx-ix{display:none}.gx-eb{display:block}.gx-list{gap:72px}.gx-list h3{font-size:31px}.gx-list .lead{margin:12px 0 24px}
+.gx-m.big{height:440px}.gx-m.big .gx-win{left:28px;top:32px}.gx-m.big .ux{width:560px;zoom:1}.gx-m.b1 .ux{width:520px;zoom:1}.gx-m.b2 .ux{width:600px;zoom:.95}
+.gx-rib{width:900px;left:0;transform:none;margin-left:-60px;top:14px;height:262px}.gx-rib text{font-size:24px}.gx-rib .g{stroke-width:52}.gx-rib .b{stroke-width:52}
+.nc-pan{margin-top:118px;overflow:visible;background:none}.nc .mph{top:326px}.nc-sub{font-size:27px;line-height:1.14}
+.tp .tp-pan{min-height:460px}
+.sec.pp .pp-grid{display:block;padding:0}.sec.pp .pp-head,.sec.pp .pp-steps{width:auto;margin-left:36px;margin-right:36px}.sec.pp .pp-head{padding-top:72px}.sec.pp .pp-steps{margin-bottom:48px}.sec.pp .pp-stage{min-height:0;margin:0;padding:44px 0 0}
+.tcard blockquote p{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){.js .gx-deck .b9{transform:none!important;transition:none!important}.gx-bg{animation:none!important}html.js .gx-ht>*,html.js .gx-col>*{transition:none}}
+/* ================= r33 ================= */
+.h2,.sec .h2,.whead .h2{line-height:1.06;letter-spacing:-.024em}
+.gx-hero h1{letter-spacing:-.034em;line-height:1}
+/* hero sin celular: se ve la clínica por encima de la ventana */
+.gx-col .p1{left:112px;right:0;top:0;bottom:auto;height:62%}
+.gx-col .p1 img{inset:0;height:100%;object-position:50% 16%}
+.gx-col .p2{left:0;width:250px;top:46%;bottom:0}
+.gx-col .gx-win{left:52px;top:222px;bottom:34px}
+/* Paperwork */
+.gx-giant{padding-bottom:.1em}
+.gx-lia{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 56px;margin-top:40px;padding:60px 56px 0;border-radius:20px;background:#1d56bc;color:#fff}
+.gx-lia .gx-bg{z-index:-2}
+.gx-lia::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgb(18 58 138/.95) 8%,rgb(29 86 188/.86) 50%,rgb(47 116 245/.5))}
+.gx-lia .l-st{align-self:center;margin:0;padding-bottom:44px;font-family:var(--serif);font-weight:350;font-size:39px;line-height:1.2;letter-spacing:-.02em;text-wrap:pretty}
+.gx-lia .l-st span{opacity:.34;transition:opacity .45s}.gx-lia .l-st span.on{opacity:1}
+.gx-lia .l-sh{position:relative;height:392px}
+.gx-lia .l-s{--q:calc(1 - var(--g,0));position:absolute;left:50%;top:50%;width:226px;height:296px;margin:-160px 0 0 -113px;padding:18px 17px;border-radius:8px;background:#fff;color:#71717a;box-shadow:0 0 0 1px rgb(15 30 60/.06),0 24px 40px -22px rgb(4 14 44/.6);transform:translate(calc(var(--x)*var(--q)),calc(var(--y)*var(--q))) rotate(calc(var(--r)*var(--q)));will-change:transform}
+.gx-lia .n0{margin-left:-119px;margin-top:-154px}.gx-lia .n1{margin-left:-117px;margin-top:-156px}
+.gx-lia .l-c{display:flex;align-items:center;gap:7px;padding-bottom:10px;border-bottom:1.5px solid #18181b;font-size:9.5px;font-weight:600;color:#18181b}.gx-lia .l-c i{display:grid;place-items:center;width:21px;height:21px;border-radius:5px;background:#1d56bc;color:#fff;font:700 8.5px Inter,sans-serif}
+.gx-lia .l-s b{display:block;margin:14px 0 12px;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.1;letter-spacing:-.02em;color:#18181b}
+.gx-lia .l-s u{display:block;height:5px;margin:8px 0;border-radius:3px;background:#e9edf4}
+.gx-lia .l-sg{position:absolute;left:17px;top:auto;bottom:20px;width:92px;height:29px;overflow:visible;fill:none;stroke:#1d3f8a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.65,0,.35,1)}
+.gx-lia .l-ok{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:6px;height:34px;margin:98px 0 0 38px;padding:0 14px 0 11px;border-radius:99px;background:#1a804d;color:#fff;font-size:13px;font-weight:600;opacity:0;transform:scale(.9);transition:opacity .3s .7s,transform .5s cubic-bezier(.23,1,.32,1) .7s}.gx-lia .l-ok .i{width:14px;height:14px}
+.gx-lia.fin .l-sg{stroke-dashoffset:0}.gx-lia.fin .l-ok{opacity:1;transform:none}
+.gx-lia ul{grid-column:1/-1;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin:0 -56px;padding:0 56px;border-top:1px solid rgb(255 255 255/.24);font-size:16px}
+.gx-lia li{padding:22px 0 24px}
+/* Say it once, sin cintas */
+.nc-pan{margin-top:132px}
+/* Real time: claro, sobre gris que se va al azul */
+.rt .czp{margin-top:56px;padding:40px;border-radius:24px;background:radial-gradient(52% 78% at 100% 100%,rgb(47 116 245/.5),transparent 72%),radial-gradient(46% 60% at 0 100%,rgb(55 169 225/.34),transparent 72%),linear-gradient(180deg,#f1f2f5,#e4e8f0)}
+.rt .czc{background:#fff;border-radius:16px;box-shadow:0 0 0 1px rgb(15 30 60/.05)}
+.rt .czc.on{box-shadow:0 0 0 1px rgb(15 30 60/.05),0 34px 60px -38px rgb(16 40 110/.5)}
+.rt .czv::before{background:none!important}
+.rt .czc.on .mk.shot{background:#fff!important;box-shadow:0 0 0 1px rgb(15 30 60/.08),0 -8px 36px -18px rgb(29 86 188/.35)!important}
+/* app del paciente: celular al centro de su mitad */
+@media (min-width:768px){.sec.pp .pp-in .mph{left:50%;top:calc(50% + 70px);transform:translate(-50%,-50%)}.sec.pp .pp-rec{right:24px!important;top:40%;width:228px!important}}
+@media (min-width:768px) and (max-width:1279px){.sec.pp .pp-rec{right:14px!important;top:auto;bottom:12px;transform:none;width:252px!important}}
+.nb{display:inline-block}
+#reach .h2{max-width:none;text-wrap:wrap}
+@media (min-width:768px){.rt .czt h3{font-size:20px;letter-spacing:-.02em}}
+@media (min-width:1280px){.rt .czp{padding:28px}.rt .cz{--gp:14px}}
+@media (max-width:1199px) and (min-width:768px){
+.gx-col .p1{left:70px}.gx-col .p2{width:180px}.gx-col .gx-win{left:36px;top:196px}
+.gx-lia{padding:44px 36px 0;gap:0 28px}.gx-lia .l-st{font-size:29px}.gx-lia .l-s{scale:.86}.gx-lia .l-sh{height:350px}.gx-lia ul{margin:0 -36px;padding:0 36px;gap:0 24px;font-size:14.5px}
+.rt .czp{padding:24px}
+}
+@media (max-width:767px){
+/* un solo margen de 20 px para todo */
+:root{--gut:0px}
+.mnav-sheet{padding-inline:20px!important}
+.gx-ht{padding:32px 20px 36px}
+.gx-col{height:520px}.gx-col .p1{left:20%;top:0;height:300px}.gx-col .p2{width:42%;top:240px;bottom:0}.gx-col .gx-win{left:20px;top:176px;bottom:28px}
+.gx-giant{padding:0 20px .1em;font-size:16vw;line-height:.96}
+.gx-lia{display:block;margin-top:24px;padding:32px 22px 0;border-radius:18px}.gx-lia .l-st{padding:0;font-size:27px}.gx-lia .l-sh{height:350px;margin:0 -22px;overflow:hidden}.gx-lia .l-s{scale:.84}.gx-lia .n0,.gx-lia .n2{--x:-92px}.gx-lia .n1,.gx-lia .n3{--x:92px}
+.gx-lia ul{display:block;margin:0 -22px;padding:0 22px;font-size:15.5px}.gx-lia li{padding:14px 0}.gx-lia li+li{border-top:1px solid rgb(255 255 255/.2)}
+.gx-deck .b9grid{margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}
+.nc-pan{margin-top:36px}
+.rt .czp{margin-top:28px;padding:10px;border-radius:22px}.rt .czc{border-radius:15px}
+.sec.pp .pp-head,.sec.pp .pp-steps{margin-left:20px;margin-right:20px}
+.wvp{margin-inline:-20px!important;padding-inline:0!important}.tlist{padding-inline:20px!important}.tcard{width:calc(100vw - 64px)!important}
+.gglobe{margin:16px 0 0!important}.gtabs{margin:16px 0 0!important}.gtabs .gtl{padding-inline:0!important}.gtabs .gtl::after{display:none}
+.nb{display:inline}
+}
+@media (prefers-reduced-motion:reduce){.gx-lia .l-s{--q:0}.gx-lia .l-st span{opacity:1}.gx-lia .l-sg{stroke-dashoffset:0}.gx-lia .l-ok{opacity:1;transform:none}}
+/* r34 · botón de idioma */
+.idi{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 8px;border-radius:8px;font:500 14px/1 Inter,sans-serif;color:var(--ink-soft);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.idi .i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}
+.idi:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (hover:hover){.idi:hover{color:var(--blue)}}
+.nav-r>.idi{margin:0 -8px 0 -4px}
+@media (max-width:767px){.nav-r>.idi{height:44px;padding:0 10px;margin:0;font-size:15px}}
+html[lang=es] .gx-hero h1{font-size:70px}html[lang=es] .gx-giant{font-size:min(8.3vw,158px)}html[lang=es] .gx-lia .l-st{font-size:36px}
+html[lang=es] .fbig{font-size:64px}html[lang=es] .gx-deck .b9 .ct{font-size:21px}
+@media (max-width:1199px){html[lang=es] .gx-hero h1{font-size:52px}html[lang=es] .gx-lia .l-st{font-size:27px}html[lang=es] .fbig{font-size:52px}html[lang=es] .gx-deck .b9 .ct{font-size:19px}}
+@media (max-width:767px){html[lang=es] .gx-hero h1{font-size:min(11.4vw,48px)}html[lang=es] .gx-giant{font-size:15vw}html[lang=es] .gx-lia .l-st{font-size:25px}html[lang=es] .fbig{font-size:36px}html[lang=es] .h2,html[lang=es] .sec .h2,html[lang=es] .whead .h2{font-size:37px}}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -2943,6 +3025,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <li><a href="#clinical-mode">Clinical Mode</a></li>
 <li><a href="#patient-app">Patient app</a></li>
 </ul>
+<button type="button" class="idi" data-idioma><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z"/></svg><span></span></button>
 <a class="btn btn-secondary" href="https://juliangerardi.github.io/red-dental-studio/#/login">Log in</a>
 <a class="btn btn-primary" href="mailto:info@confidentally.com?subject=Demo%20request">Book a demo</a>
 <button class="nav-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg class="i" aria-hidden="true"><use href="#menu"/></svg></button>
@@ -2958,35 +3041,26 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <a class="btn btn-secondary xl" href="https://juliangerardi.github.io/red-dental-studio/#/login">Log in</a>
 </div>
 </div>
-<div class="lap" id="lap"><div class="lap-pin">
-<div class="hero col">
-<div class="hero-tooth" aria-hidden="true"></div>
-<h1 class="h1"><span class="ln">Every visit documented.</span> <span class="ln accent">Every decision <span class="hpill" aria-hidden="true"><span class="hv on" data-hv="0"><img class="hf" src="img/dentists/d1.jpg" alt="" width="64" height="64"><span class="hs"><img src="img/hero/hv-1.jpg" alt="" width="720" height="405" decoding="async"><span class="hc"><svg class="i" aria-hidden="true"><use href="#check"/></svg>Signed</span></span></span><span class="hv" data-hv="1"><img class="hf" src="img/dentists/d2.jpg" alt="" width="64" height="64"><span class="hs"><img src="img/hero/hv-2.jpg" alt="" width="720" height="405" decoding="async"><span class="hc wvc"><i></i><i></i><i></i><i></i><i></i>Note</span></span></span><span class="hv" data-hv="2"><img class="hf" src="img/dentists/d5.jpg" alt="" width="64" height="64"><span class="hs"><img src="img/hero/hv-3.jpg" alt="" width="720" height="405" decoding="async"><span class="hc"><svg class="i" aria-hidden="true"><use href="#check"/></svg>Plan</span></span></span><b class="hdot"></b></span> defended.</span></h1>
+<div class="gx-hero"><div class="gx-ht">
+<h1>Every visit documented. <span>Every decision defended.</span></h1>
 <p class="lead">Cloud-based clinical records for dental practices. Chart in real time or after the visit, get consents signed on screen, and close every visit with a signed note. HIPAA compliant.</p>
-<div class="hero-cta">
-<a class="btn btn-primary xl" href="mailto:info@confidentally.com?subject=Demo%20request">Book a demo<svg class="i i-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
-<a class="btn btn-secondary xl" href="tel:+19543106351"><svg class="i" aria-hidden="true"><use href="#phone"/></svg>Call +1 (954) 310-6351</a>
+<div class="gx-cta"><a class="btn btn-primary xl" href="mailto:info@confidentally.com?subject=Demo%20request">Book a demo<svg class="i i-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="btn btn-secondary xl" href="tel:+19543106351"><svg class="i" aria-hidden="true"><use href="#phone"/></svg>Call +1 (954) 310-6351</a></div>
+</div>
+<div class="gx-col" aria-hidden="true"><i class="p1"><img src="img/fotos/clinica.jpg" alt="" width="2016" height="1512"></i><i class="p2"><img src="img/fotos/agua.jpg" alt="" width="1920" height="1440"></i>
+<div class="gx-win"><span class="gx-dots"><i></i><i></i><i></i></span><div class="ux ux-dash full" aria-hidden="true"><aside class="ux-rail"><i class="lg"><svg viewBox="0 0 24 24"><path d="M17 6.5A7.5 7.5 0 1 0 17 17.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#user"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#cal"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#lines"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#clip"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#phone"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#pulse"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#shield"/></svg></i></aside><div class="ux-mn"><div class="ux-tb"><span><b>Hi! Dentist Sarah</b><small>Saturday, February 28, 2026</small></span><span class="r"><span class="ux-loc"><b>Abril</b><small>Los Angeles</small></span><i class="ux-ib"><svg class="i " aria-hidden="true"><use href="#user"/></svg></i><span class="ux-me"><i>SS</i><b>Sarah Stone</b></span></span></div><div class="ux-hd"><div class="ux-ttl" data-a style="--i:0"><h4>Dashboard</h4><span class="ux-dt"><b>Today</b><b>Feb 28, 2026</b></span></div><div class="ux-kp" data-a style="--i:1"><span><svg class="i " aria-hidden="true"><use href="#cal"/></svg>Appointments <b>160</b></span><span><svg class="i " aria-hidden="true"><use href="#clock"/></svg>Waiting room <b>40</b></span><span><svg class="i " aria-hidden="true"><use href="#pulse"/></svg>Open encounters <b>24</b></span></div></div><div class="ux-cols"><section class="ux-pn p1"><h5><span>To check in <em>· 80</em></span><i class="ux-fl">Filter</i></h5><div class="ux-row" data-a style="--i:2"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t0">EC</i><span class="ux-tx"><b>Elias Calvo</b><small>Dr. Salgado · Operatory 2</small></span><span class="ux-btn g chk"><span class="a">Check in</span><span class="b2">Checked in</span></span><span class="ux-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#uxcur"/></svg></span></div><div class="ux-row" data-a style="--i:3"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t1">SC</i><span class="ux-tx"><b>Sofia Clark</b><small>Dr. Salgado · Operatory 5</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:4"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t2">TW</i><span class="ux-tx"><b>Thomas Wilson</b><small>Dr. Emily Chen · Operatory 6</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:5"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:15</span><i class="ux-av t0">ID</i><span class="ux-tx"><b>Ines Duarte</b><small>Dr. Emily Chen · Operatory 3</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:6"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:15</span><i class="ux-av t1">DB</i><span class="ux-tx"><b>Daniel Brown</b><small>Dr. Salgado · Operatory 4</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:7"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:30</span><i class="ux-av t2">AR</i><span class="ux-tx"><b>Abril Rivera</b><small>Dr. Emily Chen · Operatory 8</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:8"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:30</span><i class="ux-av t0">MV</i><span class="ux-tx"><b>Marco Vidal</b><small>Dr. Salgado · Operatory 9</small></span><span class="ux-btn g">Check in</span></div></section><section class="ux-pn p2"><h5><span>Waiting room <em>· 40</em></span><i class="ux-fl">Filter</i></h5><div class="ux-row" data-a style="--i:3"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t1">JV</i><span class="ux-tx"><b>Julian Viola</b><small>Dr. Salgado · Operatory 10</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 41 min</span></div><div class="ux-row" data-a style="--i:4"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t2">MO</i><span class="ux-tx"><b>Martina Ortiz</b><small>Dr. Elena Martinez · Operatory 7</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 38 min</span></div><div class="ux-row" data-a style="--i:5"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t0">SB</i><span class="ux-tx"><b>Samuel Bermudez</b><small>Dr. Elena Martinez · Operatory 4</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 34 min</span></div><div class="ux-row" data-a style="--i:6"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t1">EV</i><span class="ux-tx"><b>Emma Vega</b><small>Dr. Elena Martinez · Operatory 1</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 27 min</span></div><div class="ux-row" data-a style="--i:7"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t2">HP</i><span class="ux-tx"><b>Hugo Paz</b><small>Dr. Emily Chen · Operatory 2</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 22 min</span></div><div class="ux-row" data-a style="--i:8"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t0">VM</i><span class="ux-tx"><b>Valentina Marin</b><small>Dr. Elena Martinez · Operatory 3</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 18 min</span></div><div class="ux-row" data-a style="--i:9"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t1">NB</i><span class="ux-tx"><b>Nico Blanco</b><small>Dr. Salgado · Operatory 5</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 12 min</span></div></section><section class="ux-pn p3"><h5><span>Rooms <em>· 11</em></span><i class="ux-fl">Filter</i></h5><div class="ux-rm em" data-a style="--i:4"><b>Emergency</b><span class="ux-pill mut">No bookings</span></div><div class="ux-rm" data-a style="--i:5"><b>Operatory 1 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Emma Turner · Dr. Elena Martinez</small><small>Next: 11:15 Mara Ortiz</small></div><div class="ux-rm" data-a style="--i:6"><b>Operatory 2 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Mateo Bianchi · Dr. Salgado</small><small>Next: 12:45 Marco Moreno</small></div><div class="ux-rm" data-a style="--i:7"><b>Operatory 3 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Chloe Paz · Dr. Emily Chen</small><small>Next: 12:00 Bruno Wilson</small></div><div class="ux-rm" data-a style="--i:8"><b>Operatory 4 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Samuel Ruiz · Dr. Elena Martinez</small><small>Next: 12:30 Lola Marin</small></div><div class="ux-rm" data-a style="--i:9"><b>Operatory 5 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Zoe Malagon · Dr. Salgado</small><small>Next: 12:45 Valentina Marin</small></div></section></div></div></div></div>
 </div>
 </div>
-<div class="hscr" aria-hidden="true">
-<div class="hdash" id="hdash">
-<div class="hd-load"><i></i></div>
-<div class="ux ux-dash full" aria-hidden="true"><aside class="ux-rail"><i class="lg"><svg viewBox="0 0 24 24"><path d="M17 6.5A7.5 7.5 0 1 0 17 17.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#user"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#cal"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#lines"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#clip"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#phone"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#pulse"/></svg></i><i><svg class="i " aria-hidden="true"><use href="#shield"/></svg></i></aside><div class="ux-mn"><div class="ux-tb"><span><b>Hi! Dentist Sarah</b><small>Saturday, February 28, 2026</small></span><span class="r"><span class="ux-loc"><b>Abril</b><small>Los Angeles</small></span><i class="ux-ib"><svg class="i " aria-hidden="true"><use href="#user"/></svg></i><span class="ux-me"><i>SS</i><b>Sarah Stone</b></span></span></div><div class="ux-hd"><div class="ux-ttl" data-a style="--i:0"><h4>Dashboard</h4><span class="ux-dt"><b>Today</b><b>Feb 28, 2026</b></span></div><div class="ux-kp" data-a style="--i:1"><span><svg class="i " aria-hidden="true"><use href="#cal"/></svg>Appointments <b>160</b></span><span><svg class="i " aria-hidden="true"><use href="#clock"/></svg>Waiting room <b>40</b></span><span><svg class="i " aria-hidden="true"><use href="#pulse"/></svg>Open encounters <b>24</b></span></div></div><div class="ux-cols"><section class="ux-pn p1"><h5><span>To check in <em>· 80</em></span><i class="ux-fl">Filter</i></h5><div class="ux-row" data-a style="--i:2"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t0">EC</i><span class="ux-tx"><b>Elias Calvo</b><small>Dr. Salgado · Operatory 2</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:3"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t1">SC</i><span class="ux-tx"><b>Sofia Clark</b><small>Dr. Salgado · Operatory 5</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:4"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t2">TW</i><span class="ux-tx"><b>Thomas Wilson</b><small>Dr. Emily Chen · Operatory 6</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:5"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:15</span><i class="ux-av t0">ID</i><span class="ux-tx"><b>Ines Duarte</b><small>Dr. Emily Chen · Operatory 3</small></span><span class="ux-btn g">Check in</span></div></section><section class="ux-pn p2"><h5><span>Waiting room <em>· 40</em></span><i class="ux-fl">Filter</i></h5><div class="ux-row" data-a style="--i:4"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t1">JV</i><span class="ux-tx"><b>Julian Viola</b><small>Dr. Salgado · Operatory 10</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 41 min</span></div><div class="ux-row" data-a style="--i:5"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t2">MO</i><span class="ux-tx"><b>Martina Ortiz</b><small>Dr. Elena Martinez · Operatory 7</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 38 min</span></div><div class="ux-row" data-a style="--i:6"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t0">SB</i><span class="ux-tx"><b>Samuel Bermudez</b><small>Dr. Elena Martinez · Operatory 4</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 34 min</span></div><div class="ux-row" data-a style="--i:7"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t1">EV</i><span class="ux-tx"><b>Emma Vega</b><small>Dr. Elena Martinez · Operatory 1</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 27 min</span></div></section><section class="ux-pn p3"><h5><span>Rooms <em>· 11</em></span><i class="ux-fl">Filter</i></h5><div class="ux-rm em" data-a style="--i:6"><b>Emergency</b><span class="ux-pill mut">No bookings</span></div><div class="ux-rm" data-a style="--i:7"><b>Operatory 1 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Emma Turner · Dr. Elena Martinez</small><small>Next: 11:15 Mara Ortiz</small></div><div class="ux-rm" data-a style="--i:8"><b>Operatory 2 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Mateo Bianchi · Dr. Salgado</small><small>Next: 12:45 Marco Moreno</small></div><div class="ux-rm" data-a style="--i:9"><b>Operatory 3 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Chloe Paz · Dr. Emily Chen</small><small>Next: 12:00 Bruno Wilson</small></div></section></div></div></div>
-<div class="hd-sh"></div>
-<div class="hd-fl f1"><svg class="i" aria-hidden="true"><use href="#check"/></svg>Note signed</div>
-</div>
-</div>
-</div></div>
 </header>
 
 <main id="main">
-<section class="uni" id="overview" aria-labelledby="s2h">
-<div class="wrap">
-<div class="head left rvg">
-<h2 class="h2" id="s2h">Paperwork is a liability.</h2>
-<p class="lead">Poor documentation leads to liability and litigation. Confidentally keeps the whole visit in one record, from the front desk to the signed note.</p>
-</div>
-<div class="deal"><div class="b9grid">
+<section class="gx-pw" id="overview" aria-labelledby="s2h">
+<h2 class="gx-giant" id="s2h">Paperwork is a liability.</h2>
+<div class="wrap"><div class="gx-lia" data-gx-lia><img class="gx-bg" src="img/fotos/ola.jpg" alt="" width="1920" height="1440" loading="lazy" decoding="async">
+<p class="l-st" data-frase data-i18n>Poor documentation leads to liability and litigation. Confidentally keeps the whole visit in one record, from the front desk to the signed note.</p>
+<div class="l-sh" data-ui aria-hidden="true"><div class="l-s n0" style="--x:-168px;--y:-46px;--r:-15deg"><div class="l-c"><i>RD</i>Red Dental Studio</div><b>Financial Policy</b><u style="width:94%"></u><u style="width:80%"></u><u style="width:88%"></u><u style="width:62%"></u><u style="width:84%"></u><u style="width:46%"></u></div><div class="l-s n1" style="--x:150px;--y:-74px;--r:12deg"><div class="l-c"><i>RD</i>Red Dental Studio</div><b>Periodontal Consent</b><u style="width:94%"></u><u style="width:80%"></u><u style="width:88%"></u><u style="width:62%"></u><u style="width:84%"></u><u style="width:46%"></u></div><div class="l-s n2" style="--x:-120px;--y:92px;--r:9deg"><div class="l-c"><i>RD</i>Red Dental Studio</div><b>Medical History Update</b><u style="width:94%"></u><u style="width:80%"></u><u style="width:88%"></u><u style="width:62%"></u><u style="width:84%"></u><u style="width:46%"></u></div><div class="l-s n3" style="--x:164px;--y:84px;--r:-8deg"><div class="l-c"><i>RD</i>Red Dental Studio</div><b>HIPAA Acknowledgement</b><u style="width:94%"></u><u style="width:80%"></u><u style="width:88%"></u><u style="width:62%"></u><u style="width:84%"></u><u style="width:46%"></u></div><div class="l-s n4" style="--x:6px;--y:4px;--r:-3deg"><div class="l-c"><i>RD</i>Red Dental Studio</div><b>Clinical Note</b><u style="width:94%"></u><u style="width:80%"></u><u style="width:88%"></u><u style="width:62%"></u><u style="width:84%"></u><u style="width:46%"></u><svg class="l-sg" viewBox="0 0 96 30"><path pathLength="1" d="M3 21c7-17 12-19 9-3-2 9 5 9 9-3 3-8 6-6 5 1-1 6 4 5 7-1 3-6 6-5 5 1 0 5 5 5 12-7 6-6 12-6 21-5 6 1 11 3 22 2"/></svg></div><span class="l-ok"><svg class="i"><use href="#check"/></svg>Signed</span></div>
+<ul><li>Consents linked to CDT codes</li><li>Notes signed with the date and a hash</li><li>HIPAA compliant</li></ul></div></div>
+<div class="wrap gx-deck"><span class="gx-dh" aria-hidden="true"></span><div class="deal"><div class="b9grid">
 <div class="brow">
 <article class="b9 w rv">
 <div class="vis ubv"><div class="ux ux-b ux-b1" aria-hidden="true"><h4 data-a style="--i:0">Recent patients <em>· 10</em></h4><div class="in" data-a style="--i:1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg><span class="ty"><i>Abril</i></span></div><div class="rw r1" data-a style="--i:2"><i class="ux-av t1">JV</i><span><b>Julian Viola</b><small>Dr. Salgado</small></span><span class="ux-pill ok o">Active</span></div><div class="rw r2" data-a style="--i:3"><i class="ux-av t2">MO</i><span><b>Martina Ortiz</b><small>Dr. Elena Martinez</small></span><span class="ux-pill ok o">Active</span></div><div class="rw hit" data-a style="--i:4"><i class="ux-av t0">AV</i><span><b>Abril Viola <span class="ux-pill ok o">Active</span></b><small><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>abril@gmail.com</small></span><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></div></div></div>
@@ -3022,77 +3096,31 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 </article>
 </div>
 </div>
-</div>
-</div>
+</div></div>
 </section>
 
 <div class="ldiv sp" aria-hidden="true"><i></i><b><img src="intro/logo-mark.png" alt="" width="102" height="119" loading="lazy" decoding="async"></b><i></i></div>
-<section class="sec wrap" id="features" aria-labelledby="s3h">
-<div class="seq" data-seq>
-<div class="pin">
-<div class="head rvg">
-<h2 class="h2" id="s3h">Confidentally is made for thorough, defensible records.</h2>
-</div>
-<ol class="snav" aria-label="Feature steps">
-<li><button type="button"><span class="bar"><i></i></span><span class="n">01</span>Chairside</button></li>
-<li><button type="button"><span class="bar"><i></i></span><span class="n">02</span>Dashboard</button></li>
-<li><button type="button"><span class="bar"><i></i></span><span class="n">03</span>Whole practice</button></li>
-</ol>
-<article class="step on">
-<div class="stxt">
-<h3 class="h3">Chart chairside, tooth by tooth.</h3>
-<p class="lead">Clinical Mode is a full-screen workspace with only the patient in the chair. Mark conditions and procedures on a 32-tooth odontogram by tap, keep each finding Active, In treatment or Discarded, and go from vitals to radiographs in one place.</p>
-<ul class="chips stg"><li>Dental assessment</li><li>Periodontal exam</li><li>Findings panel</li><li>Real time or post-visit</li></ul>
-</div>
-<div class="sv g1"><div class="tab"><div class="ux ux-chart ux-xl" aria-hidden="true"><div class="ux-ch-h" data-a style="--i:0"><span><b>Dental chart</b><small>Click a tooth to add a finding, or select several teeth</small></span><span class="ux-tg5"><i class="on"><svg class="i " aria-hidden="true"><use href="#tooth"/></svg></i><i class=""><svg class="i " aria-hidden="true"><use href="#tooth"/></svg></i><i class=""><svg class="i " aria-hidden="true"><use href="#tooth"/></svg></i><i class=""><svg class="i " aria-hidden="true"><use href="#tooth"/></svg></i><i class=""><svg class="i " aria-hidden="true"><use href="#tooth"/></svg></i></span></div><div class="ux-teeth" data-a style="--i:1"><div class="ux-ar up"><div class="t"><b>1</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>2</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t sel"><b>3</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxcar"/></svg></div><div class="t"><b>4</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>5</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>6</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>7</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t tg"><b>8</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg><span class="ux-pop"><b>Tooth 8</b><span class="ux-pill bad">Caries</span></span><span class="ux-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#uxcur"/></svg></span></div><div class="t"><b>9</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>10</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>11</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>12</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>13</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>14</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>15</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>16</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div></div><div class="ux-ar lo"><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>32</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>31</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>30</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>29</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>28</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>27</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>26</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>25</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>24</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>23</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>22</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>21</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>20</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>19</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>18</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>17</b></div></div></div><div class="ux-fnd"><h5 data-a style="--i:2">Findings <em>· 3</em><i class="ux-fl">Filter</i></h5><div class="g"><div class="uf" data-a style="--i:3"><span class="ux-pill ok o">Active</span><b>Tooth 3</b><p>Chronic enamel caries · Deep</p><small>05/14/2026</small></div><div class="uf" data-a style="--i:4"><span class="ux-pill info o">In treatment</span><b>Tooth 30</b><p>Fractured crown · Mesial</p><small>05/14/2026</small></div><div class="uf" data-a style="--i:5"><span class="ux-pill ok o">Active</span><b>Tooth 20</b><p>Periodontal pocketing · Moderate</p><small>05/14/2026</small></div><div class="uf" data-a style="--i:6"><span class="ux-pill bad o">Discarded</span><b>Tooth 14</b><p>Enamel fracture · Incisal</p><small>04/02/2026</small></div></div></div><span class="ux-toast"><svg class="i " aria-hidden="true"><use href="#check"/></svg>Finding added · Tooth 8</span></div></div></div>
-</article>
-<article class="step">
-<div class="stxt">
-<h3 class="h3">Your whole day, at a glance.</h3>
-<p class="lead">The dashboard opens on today: appointments, the waiting room and open encounters, with who is still to check in and which patient is in each room.</p>
-<ul class="chips stg"><li>Appointments</li><li>Waiting room</li><li>Open encounters</li></ul>
-</div>
-<div class="sv g2"><div class="tab"><div class="ux ux-dash ux-xl" aria-hidden="true"><div class="ux-mn"><div class="ux-hd"><div class="ux-ttl" data-a style="--i:0"><h4>Dashboard</h4><span class="ux-dt"><b>Today</b><b>Feb 28, 2026</b></span></div><div class="ux-kp" data-a style="--i:1"><span><svg class="i " aria-hidden="true"><use href="#cal"/></svg>Appointments <b>160</b></span><span><svg class="i " aria-hidden="true"><use href="#clock"/></svg>Waiting room <b>40</b></span><span><svg class="i " aria-hidden="true"><use href="#pulse"/></svg>Open encounters <b>24</b></span></div></div><div class="ux-cols"><section class="ux-pn p1"><h5><span>To check in <em>· 80</em></span><i class="ux-fl">Filter</i></h5><div class="ux-row" data-a style="--i:2"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t0">EC</i><span class="ux-tx"><b>Elias Calvo</b><small>Dr. Salgado · Operatory 2</small></span><span class="ux-btn g chk"><span class="a">Check in</span><span class="b2">Checked in</span></span><span class="ux-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#uxcur"/></svg></span></div><div class="ux-row" data-a style="--i:3"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t1">SC</i><span class="ux-tx"><b>Sofia Clark</b><small>Dr. Salgado · Operatory 5</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:4"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t2">TW</i><span class="ux-tx"><b>Thomas Wilson</b><small>Dr. Emily Chen · Operatory 6</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:5"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:15</span><i class="ux-av t0">ID</i><span class="ux-tx"><b>Ines Duarte</b><small>Dr. Emily Chen · Operatory 3</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:6"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:15</span><i class="ux-av t1">DB</i><span class="ux-tx"><b>Daniel Brown</b><small>Dr. Salgado · Operatory 4</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:7"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:30</span><i class="ux-av t2">AR</i><span class="ux-tx"><b>Abril Rivera</b><small>Dr. Emily Chen · Operatory 8</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:8"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:30</span><i class="ux-av t0">MV</i><span class="ux-tx"><b>Marco Vidal</b><small>Dr. Salgado · Operatory 9</small></span><span class="ux-btn g">Check in</span></div></section><section class="ux-pn p2"><h5><span>Waiting room <em>· 40</em></span><i class="ux-fl">Filter</i></h5><div class="ux-row" data-a style="--i:3"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t1">JV</i><span class="ux-tx"><b>Julian Viola</b><small>Dr. Salgado · Operatory 10</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 41 min</span></div><div class="ux-row" data-a style="--i:4"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t2">MO</i><span class="ux-tx"><b>Martina Ortiz</b><small>Dr. Elena Martinez · Operatory 7</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 38 min</span></div><div class="ux-row" data-a style="--i:5"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t0">SB</i><span class="ux-tx"><b>Samuel Bermudez</b><small>Dr. Elena Martinez · Operatory 4</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 34 min</span></div><div class="ux-row" data-a style="--i:6"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t1">EV</i><span class="ux-tx"><b>Emma Vega</b><small>Dr. Elena Martinez · Operatory 1</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 27 min</span></div><div class="ux-row" data-a style="--i:7"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t2">HP</i><span class="ux-tx"><b>Hugo Paz</b><small>Dr. Emily Chen · Operatory 2</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 22 min</span></div><div class="ux-row" data-a style="--i:8"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t0">VM</i><span class="ux-tx"><b>Valentina Marin</b><small>Dr. Elena Martinez · Operatory 3</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 18 min</span></div><div class="ux-row" data-a style="--i:9"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t1">NB</i><span class="ux-tx"><b>Nico Blanco</b><small>Dr. Salgado · Operatory 5</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 12 min</span></div></section><section class="ux-pn p3"><h5><span>Rooms <em>· 11</em></span><i class="ux-fl">Filter</i></h5><div class="ux-rm em" data-a style="--i:4"><b>Emergency</b><span class="ux-pill mut">No bookings</span></div><div class="ux-rm" data-a style="--i:5"><b>Operatory 1 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Emma Turner · Dr. Elena Martinez</small><small>Next: 11:15 Mara Ortiz</small></div><div class="ux-rm" data-a style="--i:6"><b>Operatory 2 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Mateo Bianchi · Dr. Salgado</small><small>Next: 12:45 Marco Moreno</small></div><div class="ux-rm" data-a style="--i:7"><b>Operatory 3 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Chloe Paz · Dr. Emily Chen</small><small>Next: 12:00 Bruno Wilson</small></div><div class="ux-rm" data-a style="--i:8"><b>Operatory 4 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Samuel Ruiz · Dr. Elena Martinez</small><small>Next: 12:30 Lola Marin</small></div><div class="ux-rm" data-a style="--i:9"><b>Operatory 5 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Zoe Malagon · Dr. Salgado</small><small>Next: 12:45 Valentina Marin</small></div></section></div></div><span class="ux-toast"><svg class="i " aria-hidden="true"><use href="#check"/></svg>Elias Calvo checked in</span></div></div></div>
-</article>
-<article class="step">
-<div class="stxt">
-<h3 class="h3">Built for the whole practice.</h3>
-<p class="lead">See a week of every operatory at a glance and set roles and permissions per location.</p>
-<ul class="chips stg"><li>Scheduling</li><li>Roles and permissions</li><li>Locations</li></ul>
-</div>
-<div class="sv g3"><div class="tab"><div class="ux ux-sch ux-xl" aria-hidden="true"><div class="ux-sh-h" data-a style="--i:0"><b>Scheduling</b><span class="ux-dt"><b>Today</b><b>Feb 22 – 28, 2026</b></span><span class="ux-seg"><i>Day</i><i class="on">Week</i><i>Month</i></span></div><div class="ux-grid" data-a style="--i:1"><div class="gh"><div class="d"><small>SUN</small><b>22</b></div><div class="d"><small>MON</small><b>23</b></div><div class="d on"><small>TUE</small><b>24</b></div><div class="d"><small>WED</small><b>25</b></div><div class="d"><small>THU</small><b>26</b></div><div class="d"><small>FRI</small><b>27</b></div></div><div class="gb"><div class="hr"><span style="--h:0">8 AM</span><span style="--h:1">9 AM</span><span style="--h:2">10 AM</span><span style="--h:3">11 AM</span><span style="--h:4">12 PM</span><span style="--h:5">1 PM</span><span class="xb" style="--h:6">2 PM</span><span class="xb" style="--h:7">3 PM</span></div><div class="cl"><i class="bl b" style="--c:1;--t:0.0;--du:1.0;--i:2" data-a><b>08:00 AM</b><small>Leo Smith</small></i><i class="bl g" style="--c:1;--t:1.25;--du:1.0;--i:3" data-a><b>09:15 AM</b><small>Cora Davis</small></i><i class="bl a" style="--c:1;--t:2.5;--du:1.0;--i:4" data-a><b>10:30 AM</b><small>Luis Pardo</small></i><i class="bl b" style="--c:1;--t:4.0;--du:1.0;--i:5" data-a><b>12:00 PM</b><small>Ana Ruiz</small></i><i class="bl g" style="--c:2;--t:0.5;--du:1.0;--i:6" data-a><b>08:30 AM</b><small>Tomas Diaz</small></i><i class="bl b" style="--c:2;--t:1.75;--du:1.0;--i:7" data-a><b>09:45 AM</b><small>Marco Silva</small></i><i class="bl a" style="--c:2;--t:3.0;--du:1.0;--i:8" data-a><b>11:00 AM</b><small>Dana Cole</small></i><i class="bl g" style="--c:2;--t:4.25;--du:1.0;--i:9" data-a><b>12:15 PM</b><small>Eli Brook</small></i><i class="bl g" style="--c:3;--t:0.0;--du:1.0;--i:10" data-a><b>08:00 AM</b><small>Nora Vidal</small></i><i class="bl b" style="--c:3;--t:1.0;--du:1.0;--i:2" data-a><b>09:00 AM</b><small>Pia Lopez</small></i><i class="bl b" style="--c:3;--t:2.25;--du:1.0;--i:3" data-a><b>10:15 AM</b><small>Hugo Reyes</small></i><i class="bl a" style="--c:3;--t:3.5;--du:1.0;--i:4" data-a><b>11:30 AM</b><small>Ivy Chen</small></i><i class="bl b" style="--c:4;--t:0.5;--du:1.0;--i:5" data-a><b>08:30 AM</b><small>Sol Ortega</small></i><i class="bl g" style="--c:4;--t:1.5;--du:1.0;--i:6" data-a><b>09:30 AM</b><small>Gael Marin</small></i><i class="bl b" style="--c:4;--t:3.0;--du:1.0;--i:7" data-a><b>11:00 AM</b><small>Ruth Kim</small></i><i class="bl a" style="--c:4;--t:4.25;--du:1.0;--i:8" data-a><b>12:15 PM</b><small>Omar Paz</small></i><i class="bl a" style="--c:5;--t:0.0;--du:1.0;--i:9" data-a><b>08:00 AM</b><small>Vera Lund</small></i><i class="bl b" style="--c:5;--t:1.25;--du:1.0;--i:10" data-a><b>09:15 AM</b><small>Alba Cruz</small></i><i class="bl g" style="--c:5;--t:2.5;--du:1.0;--i:2" data-a><b>10:30 AM</b><small>Jon Reed</small></i><i class="bl b" style="--c:5;--t:3.75;--du:1.0;--i:3" data-a><b>11:45 AM</b><small>Mia Ford</small></i><i class="bl g" style="--c:0;--t:1.0;--du:1.0;--i:4" data-a><b>09:00 AM</b><small>Kai Moon</small></i><i class="bl b" style="--c:0;--t:3.0;--du:1.0;--i:5" data-a><b>11:00 AM</b><small>Eva Lane</small></i><i class="bl a xb" style="--c:0;--t:5.0;--du:1.0;--i:6" data-a><b>01:00 PM</b><small>Ian Wolf</small></i><i class="bl g xb" style="--c:1;--t:5.25;--du:1.0;--i:7" data-a><b>01:15 PM</b><small>Mar Soto</small></i><i class="bl b xb" style="--c:2;--t:5.5;--du:1.0;--i:8" data-a><b>01:30 PM</b><small>Leo Ramos</small></i><i class="bl g xb" style="--c:4;--t:5.5;--du:1.0;--i:9" data-a><b>01:30 PM</b><small>Tess Vila</small></i><i class="bl b xb" style="--c:5;--t:5.0;--du:1.0;--i:10" data-a><b>01:00 PM</b><small>Noa Gil</small></i><i class="bl a xb" style="--c:3;--t:6.0;--du:1.0;--i:11" data-a><b>02:00 PM</b><small>Beto Luna</small></i><i class="bl b xb" style="--c:0;--t:6.25;--du:1.0;--i:6" data-a><b>02:15 PM</b><small>Uma Rey</small></i><i class="bl g xb" style="--c:5;--t:6.25;--du:1.0;--i:7" data-a><b>02:15 PM</b><small>Ada Pons</small></i><i class="bl g xb" style="--c:2;--t:6.75;--du:1.0;--i:8" data-a><b>02:45 PM</b><small>Rui Costa</small></i><i class="bl nw" style="--c:3;--t:4.75;--du:1"><b>01:15 PM</b><small>New · Rosa Vega</small><span class="ux-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#uxcur"/></svg></span></i></div></div></div><span class="ux-toast"><svg class="i " aria-hidden="true"><use href="#check"/></svg>Appointment booked · Rosa Vega</span></div></div></div>
-</article>
-</div>
-</div>
+<section class="gx-when wrap" id="features" aria-labelledby="s3h" data-gx-when>
+<h2 class="h2 rv" id="s3h">Confidentally is made for thorough, defensible records.</h2>
+<nav class="gx-ix" aria-label="Moments of the visit"><a href="#w0"><span>Before the visit</span><i><b></b></i></a><a href="#w1"><span>In the chair</span><i><b></b></i></a><a href="#w2"><span>Across the practice</span><i><b></b></i></a></nav>
+<div class="gx-list"><article id="w0"><p class="gx-eb">Before the visit</p><h3>Your whole day, at a glance.</h3><p class="lead">The dashboard opens on today: appointments, the waiting room and open encounters, with who is still to check in and which patient is in each room.</p><div class="gx-m big b0"><img class="gx-bg" src="img/fotos/costa.jpg" alt="" width="1920" height="1440" loading="lazy" decoding="async"><div class="gx-win"><span class="gx-dots"><i></i><i></i><i></i></span><div class="ux ux-dash ux-xl" aria-hidden="true"><div class="ux-mn"><div class="ux-hd"><div class="ux-ttl" data-a style="--i:0"><h4>Dashboard</h4><span class="ux-dt"><b>Today</b><b>Feb 28, 2026</b></span></div><div class="ux-kp" data-a style="--i:1"><span><svg class="i " aria-hidden="true"><use href="#cal"/></svg>Appointments <b>160</b></span><span><svg class="i " aria-hidden="true"><use href="#clock"/></svg>Waiting room <b>40</b></span><span><svg class="i " aria-hidden="true"><use href="#pulse"/></svg>Open encounters <b>24</b></span></div></div><div class="ux-cols"><section class="ux-pn p1"><h5><span>To check in <em>· 80</em></span><i class="ux-fl">Filter</i></h5><div class="ux-row" data-a style="--i:2"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t0">EC</i><span class="ux-tx"><b>Elias Calvo</b><small>Dr. Salgado · Operatory 2</small></span><span class="ux-btn g chk"><span class="a">Check in</span><span class="b2">Checked in</span></span><span class="ux-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#uxcur"/></svg></span></div><div class="ux-row" data-a style="--i:3"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t1">SC</i><span class="ux-tx"><b>Sofia Clark</b><small>Dr. Salgado · Operatory 5</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:4"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:00</span><i class="ux-av t2">TW</i><span class="ux-tx"><b>Thomas Wilson</b><small>Dr. Emily Chen · Operatory 6</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:5"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:15</span><i class="ux-av t0">ID</i><span class="ux-tx"><b>Ines Duarte</b><small>Dr. Emily Chen · Operatory 3</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:6"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:15</span><i class="ux-av t1">DB</i><span class="ux-tx"><b>Daniel Brown</b><small>Dr. Salgado · Operatory 4</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:7"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:30</span><i class="ux-av t2">AR</i><span class="ux-tx"><b>Abril Rivera</b><small>Dr. Emily Chen · Operatory 8</small></span><span class="ux-btn g">Check in</span></div><div class="ux-row" data-a style="--i:8"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>14:30</span><i class="ux-av t0">MV</i><span class="ux-tx"><b>Marco Vidal</b><small>Dr. Salgado · Operatory 9</small></span><span class="ux-btn g">Check in</span></div></section><section class="ux-pn p2"><h5><span>Waiting room <em>· 40</em></span><i class="ux-fl">Filter</i></h5><div class="ux-row" data-a style="--i:3"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t1">JV</i><span class="ux-tx"><b>Julian Viola</b><small>Dr. Salgado · Operatory 10</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 41 min</span></div><div class="ux-row" data-a style="--i:4"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t2">MO</i><span class="ux-tx"><b>Martina Ortiz</b><small>Dr. Elena Martinez · Operatory 7</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 38 min</span></div><div class="ux-row" data-a style="--i:5"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t0">SB</i><span class="ux-tx"><b>Samuel Bermudez</b><small>Dr. Elena Martinez · Operatory 4</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 34 min</span></div><div class="ux-row" data-a style="--i:6"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t1">EV</i><span class="ux-tx"><b>Emma Vega</b><small>Dr. Elena Martinez · Operatory 1</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 27 min</span></div><div class="ux-row" data-a style="--i:7"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t2">HP</i><span class="ux-tx"><b>Hugo Paz</b><small>Dr. Emily Chen · Operatory 2</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 22 min</span></div><div class="ux-row" data-a style="--i:8"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t0">VM</i><span class="ux-tx"><b>Valentina Marin</b><small>Dr. Elena Martinez · Operatory 3</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 18 min</span></div><div class="ux-row" data-a style="--i:9"><span class="ux-t"><svg class="i " aria-hidden="true"><use href="#clock"/></svg>13:30</span><i class="ux-av t1">NB</i><span class="ux-tx"><b>Nico Blanco</b><small>Dr. Salgado · Operatory 5</small></span><span class="ux-tg"><i>CC</i><i class="ok">TR</i></span><span class="ux-pill wait">Waiting · 12 min</span></div></section><section class="ux-pn p3"><h5><span>Rooms <em>· 11</em></span><i class="ux-fl">Filter</i></h5><div class="ux-rm em" data-a style="--i:4"><b>Emergency</b><span class="ux-pill mut">No bookings</span></div><div class="ux-rm" data-a style="--i:5"><b>Operatory 1 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Emma Turner · Dr. Elena Martinez</small><small>Next: 11:15 Mara Ortiz</small></div><div class="ux-rm" data-a style="--i:6"><b>Operatory 2 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Mateo Bianchi · Dr. Salgado</small><small>Next: 12:45 Marco Moreno</small></div><div class="ux-rm" data-a style="--i:7"><b>Operatory 3 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Chloe Paz · Dr. Emily Chen</small><small>Next: 12:00 Bruno Wilson</small></div><div class="ux-rm" data-a style="--i:8"><b>Operatory 4 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Samuel Ruiz · Dr. Elena Martinez</small><small>Next: 12:30 Lola Marin</small></div><div class="ux-rm" data-a style="--i:9"><b>Operatory 5 <em>· 16</em></b><span class="ux-pill info">Busy</span><small>Now: Zoe Malagon · Dr. Salgado</small><small>Next: 12:45 Valentina Marin</small></div></section></div></div><span class="ux-toast"><svg class="i " aria-hidden="true"><use href="#check"/></svg>Elias Calvo checked in</span></div></div></div></article><article id="w1"><p class="gx-eb">In the chair</p><h3>Chart chairside, tooth by tooth.</h3><p class="lead">Clinical Mode is a full-screen workspace with only the patient in the chair. Mark conditions and procedures on a 32-tooth odontogram by tap, and go from vitals to radiographs in one place.</p><div class="gx-m big b1"><img class="gx-bg" src="img/fotos/ola.jpg" alt="" width="1920" height="1440" loading="lazy" decoding="async"><div class="gx-win"><span class="gx-dots"><i></i><i></i><i></i></span><div class="ux ux-chart ux-xl" aria-hidden="true"><div class="ux-ch-h" data-a style="--i:0"><span><b>Dental chart</b><small>Click a tooth to add a finding, or select several teeth</small></span><span class="ux-tg5"><i class="on"><svg class="i " aria-hidden="true"><use href="#tooth"/></svg></i><i class=""><svg class="i " aria-hidden="true"><use href="#tooth"/></svg></i><i class=""><svg class="i " aria-hidden="true"><use href="#tooth"/></svg></i><i class=""><svg class="i " aria-hidden="true"><use href="#tooth"/></svg></i><i class=""><svg class="i " aria-hidden="true"><use href="#tooth"/></svg></i></span></div><div class="ux-teeth" data-a style="--i:1"><div class="ux-ar up"><div class="t"><b>1</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>2</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t sel"><b>3</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxcar"/></svg></div><div class="t"><b>4</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>5</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>6</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>7</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t tg"><b>8</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg><span class="ux-pop"><b>Tooth 8</b><span class="ux-pill bad">Caries</span></span><span class="ux-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#uxcur"/></svg></span></div><div class="t"><b>9</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>10</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>11</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>12</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>13</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>14</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>15</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div><div class="t"><b>16</b><svg class="r"><use href="#uxr"/></svg><svg class="o"><use href="#uxo"/></svg></div></div><div class="ux-ar lo"><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>32</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>31</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>30</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>29</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>28</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>27</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>26</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>25</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>24</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>23</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>22</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>21</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>20</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>19</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>18</b></div><div class="t lo"><svg class="o"><use href="#uxo"/></svg><svg class="r"><use href="#uxr"/></svg><b>17</b></div></div></div><div class="ux-fnd"><h5 data-a style="--i:2">Findings <em>· 3</em><i class="ux-fl">Filter</i></h5><div class="g"><div class="uf" data-a style="--i:3"><span class="ux-pill ok o">Active</span><b>Tooth 3</b><p>Chronic enamel caries · Deep</p><small>05/14/2026</small></div><div class="uf" data-a style="--i:4"><span class="ux-pill info o">In treatment</span><b>Tooth 30</b><p>Fractured crown · Mesial</p><small>05/14/2026</small></div><div class="uf" data-a style="--i:5"><span class="ux-pill ok o">Active</span><b>Tooth 20</b><p>Periodontal pocketing · Moderate</p><small>05/14/2026</small></div><div class="uf" data-a style="--i:6"><span class="ux-pill bad o">Discarded</span><b>Tooth 14</b><p>Enamel fracture · Incisal</p><small>04/02/2026</small></div></div></div><span class="ux-toast"><svg class="i " aria-hidden="true"><use href="#check"/></svg>Finding added · Tooth 8</span></div></div></div></article><article id="w2"><p class="gx-eb">Across the practice</p><h3>Built for the whole practice.</h3><p class="lead">See a week of every operatory at a glance and set roles and permissions per location.</p><div class="gx-m big b2"><img class="gx-bg" src="img/fotos/agua.jpg" alt="" width="1920" height="1440" loading="lazy" decoding="async"><div class="gx-win"><span class="gx-dots"><i></i><i></i><i></i></span><div class="ux ux-sch ux-xl" aria-hidden="true"><div class="ux-sh-h" data-a style="--i:0"><b>Scheduling</b><span class="ux-dt"><b>Today</b><b>Feb 22 – 28, 2026</b></span><span class="ux-seg"><i>Day</i><i class="on">Week</i><i>Month</i></span></div><div class="ux-grid" data-a style="--i:1"><div class="gh"><div class="d"><small>SUN</small><b>22</b></div><div class="d"><small>MON</small><b>23</b></div><div class="d on"><small>TUE</small><b>24</b></div><div class="d"><small>WED</small><b>25</b></div><div class="d"><small>THU</small><b>26</b></div><div class="d"><small>FRI</small><b>27</b></div></div><div class="gb"><div class="hr"><span style="--h:0">8 AM</span><span style="--h:1">9 AM</span><span style="--h:2">10 AM</span><span style="--h:3">11 AM</span><span style="--h:4">12 PM</span><span style="--h:5">1 PM</span><span class="xb" style="--h:6">2 PM</span><span class="xb" style="--h:7">3 PM</span></div><div class="cl"><i class="bl b" style="--c:1;--t:0.0;--du:1.0;--i:2" data-a><b>08:00 AM</b><small>Leo Smith</small></i><i class="bl g" style="--c:1;--t:1.25;--du:1.0;--i:3" data-a><b>09:15 AM</b><small>Cora Davis</small></i><i class="bl a" style="--c:1;--t:2.5;--du:1.0;--i:4" data-a><b>10:30 AM</b><small>Luis Pardo</small></i><i class="bl b" style="--c:1;--t:4.0;--du:1.0;--i:5" data-a><b>12:00 PM</b><small>Ana Ruiz</small></i><i class="bl g" style="--c:2;--t:0.5;--du:1.0;--i:6" data-a><b>08:30 AM</b><small>Tomas Diaz</small></i><i class="bl b" style="--c:2;--t:1.75;--du:1.0;--i:7" data-a><b>09:45 AM</b><small>Marco Silva</small></i><i class="bl a" style="--c:2;--t:3.0;--du:1.0;--i:8" data-a><b>11:00 AM</b><small>Dana Cole</small></i><i class="bl g" style="--c:2;--t:4.25;--du:1.0;--i:9" data-a><b>12:15 PM</b><small>Eli Brook</small></i><i class="bl g" style="--c:3;--t:0.0;--du:1.0;--i:10" data-a><b>08:00 AM</b><small>Nora Vidal</small></i><i class="bl b" style="--c:3;--t:1.0;--du:1.0;--i:2" data-a><b>09:00 AM</b><small>Pia Lopez</small></i><i class="bl b" style="--c:3;--t:2.25;--du:1.0;--i:3" data-a><b>10:15 AM</b><small>Hugo Reyes</small></i><i class="bl a" style="--c:3;--t:3.5;--du:1.0;--i:4" data-a><b>11:30 AM</b><small>Ivy Chen</small></i><i class="bl b" style="--c:4;--t:0.5;--du:1.0;--i:5" data-a><b>08:30 AM</b><small>Sol Ortega</small></i><i class="bl g" style="--c:4;--t:1.5;--du:1.0;--i:6" data-a><b>09:30 AM</b><small>Gael Marin</small></i><i class="bl b" style="--c:4;--t:3.0;--du:1.0;--i:7" data-a><b>11:00 AM</b><small>Ruth Kim</small></i><i class="bl a" style="--c:4;--t:4.25;--du:1.0;--i:8" data-a><b>12:15 PM</b><small>Omar Paz</small></i><i class="bl a" style="--c:5;--t:0.0;--du:1.0;--i:9" data-a><b>08:00 AM</b><small>Vera Lund</small></i><i class="bl b" style="--c:5;--t:1.25;--du:1.0;--i:10" data-a><b>09:15 AM</b><small>Alba Cruz</small></i><i class="bl g" style="--c:5;--t:2.5;--du:1.0;--i:2" data-a><b>10:30 AM</b><small>Jon Reed</small></i><i class="bl b" style="--c:5;--t:3.75;--du:1.0;--i:3" data-a><b>11:45 AM</b><small>Mia Ford</small></i><i class="bl g" style="--c:0;--t:1.0;--du:1.0;--i:4" data-a><b>09:00 AM</b><small>Kai Moon</small></i><i class="bl b" style="--c:0;--t:3.0;--du:1.0;--i:5" data-a><b>11:00 AM</b><small>Eva Lane</small></i><i class="bl a xb" style="--c:0;--t:5.0;--du:1.0;--i:6" data-a><b>01:00 PM</b><small>Ian Wolf</small></i><i class="bl g xb" style="--c:1;--t:5.25;--du:1.0;--i:7" data-a><b>01:15 PM</b><small>Mar Soto</small></i><i class="bl b xb" style="--c:2;--t:5.5;--du:1.0;--i:8" data-a><b>01:30 PM</b><small>Leo Ramos</small></i><i class="bl g xb" style="--c:4;--t:5.5;--du:1.0;--i:9" data-a><b>01:30 PM</b><small>Tess Vila</small></i><i class="bl b xb" style="--c:5;--t:5.0;--du:1.0;--i:10" data-a><b>01:00 PM</b><small>Noa Gil</small></i><i class="bl a xb" style="--c:3;--t:6.0;--du:1.0;--i:11" data-a><b>02:00 PM</b><small>Beto Luna</small></i><i class="bl b xb" style="--c:0;--t:6.25;--du:1.0;--i:6" data-a><b>02:15 PM</b><small>Uma Rey</small></i><i class="bl g xb" style="--c:5;--t:6.25;--du:1.0;--i:7" data-a><b>02:15 PM</b><small>Ada Pons</small></i><i class="bl g xb" style="--c:2;--t:6.75;--du:1.0;--i:8" data-a><b>02:45 PM</b><small>Rui Costa</small></i><i class="bl nw" style="--c:3;--t:4.75;--du:1"><b>01:15 PM</b><small>New · Rosa Vega</small><span class="ux-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#uxcur"/></svg></span></i></div></div></div><span class="ux-toast"><svg class="i " aria-hidden="true"><use href="#check"/></svg>Appointment booked · Rosa Vega</span></div></div></div></article></div>
 </section>
 
-
-<section class="sec sy" id="ai-note" aria-labelledby="anh">
+<section class="sec nc" id="ai-note" aria-labelledby="anh">
 <div class="wrap">
 <div class="head rvg"><h2 class="h2" id="anh">Say it once. The note writes itself.</h2>
 <p class="lead">Talk through the visit as you normally would. Confidentally turns the conversation into a structured clinical note you review and sign.</p></div>
-<div class="sy-pan rv" data-sy>
-<div class="sy-stage" role="img" aria-label="Animation: a recorded visit becomes a structured clinical note, which the provider reviews and signs. Sample data.">
-<div class="sy-visit">
-<div class="sy-vh"><span class="rec"><i></i><b class="a">Recording</b><b class="b">Recorded · 02:14</b></span><span class="smp">Sample visit</span></div>
-<div class="sy-wv"><i style="--h:0.35;--d:0.00s"></i><i style="--h:0.7;--d:-0.11s"></i><i style="--h:0.5;--d:-0.22s"></i><i style="--h:1;--d:-0.33s"></i><i style="--h:0.6;--d:-0.44s"></i><i style="--h:0.9;--d:-0.55s"></i><i style="--h:0.4;--d:-0.66s"></i><i style="--h:0.8;--d:-0.77s"></i><i style="--h:0.55;--d:-0.88s"></i><i style="--h:1;--d:-0.99s"></i><i style="--h:0.7;--d:-1.10s"></i><i style="--h:0.45;--d:-1.21s"></i><i style="--h:0.9;--d:-1.32s"></i><i style="--h:0.35;--d:-1.43s"></i><i style="--h:0.75;--d:-1.54s"></i><i style="--h:0.55;--d:-1.65s"></i><i style="--h:1;--d:-1.76s"></i><i style="--h:0.4;--d:-1.87s"></i><i style="--h:0.85;--d:-1.98s"></i><i style="--h:0.6;--d:-2.09s"></i><i style="--h:0.5;--d:-2.20s"></i><i style="--h:0.95;--d:-2.31s"></i><i style="--h:0.4;--d:-2.42s"></i><i style="--h:0.7;--d:-2.53s"></i><i style="--h:0.55;--d:-2.64s"></i><i style="--h:0.9;--d:-2.75s"></i><i style="--h:0.45;--d:-2.86s"></i><i style="--h:0.65;--d:-2.97s"></i><i style="--h:0.35;--d:-3.08s"></i><i style="--h:0.7;--d:-3.19s"></i><i style="--h:0.5;--d:-3.30s"></i><i style="--h:1;--d:-3.41s"></i><i style="--h:0.6;--d:-3.52s"></i><i style="--h:0.9;--d:-3.63s"></i><i style="--h:0.4;--d:-3.74s"></i><i style="--h:0.8;--d:-3.85s"></i><i style="--h:0.55;--d:-3.96s"></i><i style="--h:1;--d:-4.07s"></i><i style="--h:0.7;--d:-4.18s"></i><i style="--h:0.45;--d:-4.29s"></i><i style="--h:0.9;--d:-4.40s"></i><i style="--h:0.35;--d:-4.51s"></i><i style="--h:0.75;--d:-4.62s"></i><i style="--h:0.55;--d:-4.73s"></i></div>
-<p class="sy-bub d" style="--i:0"><small>Dr.</small>What brings you in today?</p>
-<p class="sy-bub p" style="--i:1"><small>Patient</small>Cold drinks hurt on the lower left.</p>
-<p class="sy-bub d" style="--i:2"><small>Dr.</small>I see decay on tooth 19. We will place a composite.</p>
-</div>
-<div class="sy-link" aria-hidden="true"><svg class="ln" viewBox="0 0 200 8" preserveAspectRatio="none"><path class="bg" d="M0 4H200"/><path class="fl" d="M0 4H200"/></svg>
-<span class="sy-ai"><i class="r1"></i><i class="r2"></i><svg class="i " aria-hidden="true"><use href="#sparkles"/></svg></span><b class="sy-ail"><span class="a">Listening</span><span class="b">Writing the note</span><span class="c">Draft ready</span><span class="d">Note signed</span></b></div>
-<div class="sy-doc">
-<div class="sy-dh"><span><b>Clinical note</b><small>Sample patient · Tooth #19 · 10/22/2026</small></span>
-<span class="sy-st4"><em class="s0">Waiting</em><em class="s1"><svg class="i " aria-hidden="true"><use href="#sparkles"/></svg>AI draft</em><em class="s2"><svg class="i " aria-hidden="true"><use href="#check"/></svg>Reviewed</em><em class="s3"><svg class="i " aria-hidden="true"><use href="#lock"/></svg>Signed</em></span></div>
-<div class="sy-f" style="--k:0"><small>Chief complaint</small><span class="sk"><i></i><i></i></span><p>Sensitivity to cold, lower left.</p></div>
-<div class="sy-f" style="--k:1"><small>Findings</small><span class="sk"><i></i><i></i></span><p>Caries on tooth #19, no swelling. <mark class="sy-ed"><span>Percussion negative.</span></mark></p><span class="sy-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#uxcur"/></svg></span></div>
-<div class="sy-f" style="--k:2"><small>Procedure</small><span class="sk"><i></i><i></i></span><p>Resin composite placed on #19.</p></div>
-<div class="sy-f" style="--k:3"><small>Plan</small><span class="sk"><i></i><i></i></span><p>Recall in six months.</p></div>
-<div class="sy-sig"><span class="ln2"><svg viewBox="0 0 96 30" aria-hidden="true"><path d="M3 21c7-17 12-19 9-3-2 9 5 9 9-3 3-8 6-6 5 1-1 6 4 5 7-1 3-6 6-5 5 1 0 5 5 5 12-7 6-6 12-6 21-5 6 1 11 3 22 2"/></svg><small>Provider signature</small></span><span class="sy-stamp"><svg class="i " aria-hidden="true"><use href="#check"/></svg>Signed · date and hash</span></div>
-</div>
-</div>
-<ol class="sy-steps"><li><button type="button" class="sy-s" data-k="0"><span class="bar"><i></i></span><b><em>01</em>Listen</b><span>The visit is recorded and transcribed as it happens.</span></button></li><li><button type="button" class="sy-s" data-k="1"><span class="bar"><i></i></span><b><em>02</em>Generate</b><span>One tap turns the conversation into a structured note.</span></button></li><li><button type="button" class="sy-s" data-k="2"><span class="bar"><i></i></span><b><em>03</em>Review</b><span>Edit anything. The note stays yours.</span></button></li><li><button type="button" class="sy-s" data-k="3"><span class="bar"><i></i></span><b><em>04</em>Sign</b><span>Your signature closes the record with the date and a hash.</span></button></li></ol>
+<div class="nc-pan rv" data-nc role="img" aria-label="Animation: what is said during a visit is written into a clinical note on the phone, the dentist signs it, and then the patient reads and signs it from the portal. Sample data.">
+<div class="nc-ph"><img src="img/nota/dentist.jpg" alt="" width="2016" height="1512" loading="lazy" decoding="async"><span class="nc-rec"><i></i><b class="a">Listening…</b><b class="b">Visit recorded</b></span><p class="nc-sub"></p></div>
+<figure class="mph"><div class="mph-scr"><div class="mph-bar" aria-hidden="true"><span>9:41</span><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .8 3.5L2 4.8a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.3 0 2.5.5 3.5 1.3l1.2-1.3A7 7 0 0 0 8 4.2a7 7 0 0 0-4.7 1.8l1.2 1.3c1-.8 2.2-1.3 3.5-1.3Zm0 3.5a1.6 1.6 0 0 0-1.2.5L8 11.4l1.2-1.4A1.6 1.6 0 0 0 8 9.5Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4Z" opacity=".4"/></svg></span></div><div class="mph-view"><div class="nc-app"><div class="nc-ah"><svg viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><b>Clinical note - Liseth Roman</b></div><div class="nc-ab"><div class="nc-doc">
+<div class="nc-lh"><span class="lg">RD</span><span><b>Red Dental Studio</b><small>Los Angeles · 789 N Sunrise Street, 90012</small></span></div>
+<p class="nc-k">Dental clinical note</p><p class="nc-n">Liseth Roman</p>
+<div class="nc-m"><span><small>Date of birth</small><b>08/15/1993 (33 yrs)</b></span><span><small>Date of visit</small><b>Nov 14, 2026</b></span></div>
+<p class="nc-h"><i>1</i>Medical History</p><div class="nc-l" data-l="0"><b>Current medications:</b><p><strong>Ibuprofen</strong> 400 mg · as needed.</p></div><div class="nc-l" data-l="1"><b>Known allergies:</b><p>Allergy to penicillin. Skin – Hives.</p></div>
+<p class="nc-h"><i>2</i>Intraoral Examination</p><div class="nc-l" data-l="2"><p>Missing tooth on <strong>#19</strong> (bone level adequate for implant placement).</p></div>
+<p class="nc-h"><i>3</i>Additional Notes</p><div class="nc-l" data-l="3"><p>Daily care and regular maintenance appointments were discussed.</p></div>
+<div class="nc-sig"><svg viewBox="0 0 96 30"><path pathLength="1" d="M3 21c7-17 12-19 9-3-2 9 5 9 9-3 3-8 6-6 5 1-1 6 4 5 7-1 3-6 6-5 5 1 0 5 5 5 12-7 6-6 12-6 21-5 6 1 11 3 22 2"/></svg><b>Paul Navarro · Provider</b><small><span class="q0">Not signed yet</span><span class="q1">Signed electronically · Nov 14, 2026</span></small></div>
+</div></div><div class="nc-af"><span>Sign clinical note</span></div></div><img src="img/portal/pa-1a.webp" data-p="1" alt="" width="804" height="1624" loading="lazy" decoding="async"><img src="img/nota/note-top.webp" data-p="2" alt="" width="804" height="1624" loading="lazy" decoding="async"><img src="img/nota/note-sign.webp" data-p="4" alt="" width="804" height="1624" loading="lazy" decoding="async"><img src="img/nota/note-signed.webp" data-p="5" alt="" width="804" height="1624" loading="lazy" decoding="async"><i class="nc-tap"></i></div></div><span class="mph-island"></span></figure>
 </div></div></section>
 
 <!-- I · Patient portal. Real screens of the portal demo (img/portal/MANIFEST.md), 390x844 @3x; the three phones share one size and one crop line -->
@@ -3106,7 +3134,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <button type="button" class="tp-i" role="tab" aria-selected="false"><span class="t"><svg class="i" aria-hidden="true"><use href="#sign"/></svg>Sign from their phone</span><span class="d"><span>Patients read each document and sign it, drawn or typed, with e&#8209;sign consent. Or reject it.</span></span><span class="tp-bar"><i></i></span></button>
 <button type="button" class="tp-i" role="tab" aria-selected="false"><span class="t"><svg class="i" aria-hidden="true"><use href="#clip"/></svg>Review and accept treatment plans</span><span class="d"><span>Each option shows their portion and the number of visits. They pick one from home.</span></span><span class="tp-bar"><i></i></span></button>
 </div></div>
-<div class="cg tp-pan" aria-hidden="true"><div class="cg-in">
+<div class="cg tp-pan" aria-hidden="true"><img class="gx-bg" src="img/fotos/costa.jpg" alt="" width="1920" height="1440" loading="lazy" decoding="async"><div class="cg-in">
 <div class="sc sa on">
 <div class="cgc a1"><h4>Needs your attention <span class="cnt">6</span></h4>
 <div class="ro ro1" style="--i:0"><span class="ic"><svg class="i" aria-hidden="true"><use href="#cal"/></svg></span><span class="tx"><b>Cleaning, Tue 10:30</b><small>Proposed by the practice</small></span><span class="bs"><span class="bt p"><span class="a">Confirm</span><span class="b2">Confirmed</span></span><span class="bt">Cancel</span></span></div>
@@ -3216,7 +3244,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <li><button type="button" class="pp-st" role="tab" aria-selected="false" data-i="1"><span class="n">02</span><span class="tx"><b>Sign the consent</b><span>Patients read and sign at home, with the e-sign consent built in.</span></span><span class="bar"><i></i></span></button></li>
 <li><button type="button" class="pp-st" role="tab" aria-selected="false" data-i="2"><span class="n">03</span><span class="tx"><b>Accept the treatment plan</b><span>They compare the options, see their portion and accept one.</span></span><span class="bar"><i></i></span></button></li>
 </ol>
-<div class="pp-stage"><div class="pp-in" data-s="0">
+<div class="pp-stage"><img class="gx-bg" src="img/fotos/agua.jpg" alt="" width="1920" height="1440" loading="lazy" decoding="async"><div class="pp-in" data-s="0">
 <figure class="mph"><div class="mph-scr"><div class="mph-bar" aria-hidden="true"><span>9:41</span><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .8 3.5L2 4.8a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.3 0 2.5.5 3.5 1.3l1.2-1.3A7 7 0 0 0 8 4.2a7 7 0 0 0-4.7 1.8l1.2 1.3c1-.8 2.2-1.3 3.5-1.3Zm0 3.5a1.6 1.6 0 0 0-1.2.5L8 11.4l1.2-1.4A1.6 1.6 0 0 0 8 9.5Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4Z" opacity=".4"/></svg></span></div><div class="mph-view"><img src="img/portal/pa-1a.webp" alt="Patient portal home with two proposed appointments to confirm" data-k="1a" data-sb="#1d56bc" data-ink="#fff" data-tap="72.6% 47.2%" class="on" decoding="async" width="804" height="1624"><img src="img/portal/pa-1b.webp" alt="" data-k="1b" data-sb="#1d56bc" data-ink="#fff" loading="lazy" decoding="async" width="804" height="1624"><img src="img/portal/pa-2a.webp" alt="Signing sheet with the typed signature and the e-sign consent checked" data-k="2a" data-sb="#e5e5e5" data-ink="#0b1220" data-tap="73.1% 95.1%" loading="lazy" decoding="async" width="804" height="1624"><img src="img/portal/pa-2b.webp" alt="" data-k="2b" data-sb="#fff" data-ink="#0b1220" loading="lazy" decoding="async" width="804" height="1624"><img src="img/portal/pa-3a.webp" alt="Implant restoration plan with two options and the Accept button" data-k="3a" data-sb="#fff" data-ink="#0b1220" data-tap="73.9% 96.4%" loading="lazy" decoding="async" width="804" height="1624"><img src="img/portal/pa-3b.webp" alt="" data-k="3b" data-sb="#fff" data-ink="#0b1220" loading="lazy" decoding="async" width="804" height="1624"><i class="mph-tap" aria-hidden="true"></i></div></div><span class="mph-island" aria-hidden="true"></span><figcaption class="sr-only">Real screens of the Confidentally patient portal, demo data.</figcaption></figure>
 <span class="pp-fly" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span>
 <div class="pp-rec" aria-hidden="true"><div class="rh"><b><i class="ph0">Appointment</i><i class="ph1">Consent form</i><i class="ph2">Treatment plan</i></b><small>Liseth Roman &middot; demo</small></div>
@@ -3231,7 +3259,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <section class="sec sx sx-map" id="reach" aria-labelledby="sxmh">
 <div class="wrap">
 <div class="head left rvg">
-<h2 class="h2" id="sxmh">Built in Florida, for practices across the US.</h2>
+<h2 class="h2" id="sxmh">Built in Florida, <span class="nb">for practices across the US.</span></h2>
 </div>
 <div class="gstage" id="wmap">
 <p class="gword" aria-hidden="true">Join us</p>
@@ -3255,6 +3283,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 </div>
 </section>
 
+<div hidden><div data-seq><div class="pin"><ol class="snav"></ol></div></div></div>
 </main>
 
 <footer class="foot" id="contact">
@@ -3334,7 +3363,7 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 
   // overview deal: stacked deck at the grid centre -> each card flies to its slot (FLIP, transform only), pinned while dealing
   const deal = d.querySelector('.deal'), dgrid = deal.firstElementChild, cards = [...dgrid.querySelectorAll('.b9')];
-  const ROT = [0, 0, 0, 0, 0, 0], dhead = d.querySelector('#overview .head');
+  const ROT = [0, 0, 0, 0, 0, 0], dhead = d.querySelector('.gx-dh');
   let dealAt = [];
   const dealFit = () => {
     cards.forEach(c => { c.style.translate = c.style.rotate = c.style.scale = ''; c.style.zIndex = ''; });
@@ -3816,6 +3845,21 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 })();
 </script>
 <script id="r18js">
+/* r34 · idioma: corre primero para que la intro ya tome el título traducido */
+(()=>{const ES={"Skip to content":"Ir al contenido","Overview":"Resumen","Features":"Funciones","Patient portal":"Portal del paciente","Clinical notes":"Notas clínicas","Patient app":"App del paciente","Log in":"Ingresar","Book a demo":"Pedir una demo","Contact":"Contacto","Every visit documented.":"Cada visita documentada.","Every decision defended.":"Cada decisión defendida.","Cloud-based clinical records for dental practices. Chart in real time or after the visit, get consents signed on screen, and close every visit with a signed note. HIPAA compliant.":"Historias clínicas en la nube para consultorios dentales. Registra en tiempo real o después de la visita, haz firmar los consentimientos en pantalla y cierra cada visita con una nota firmada. Cumple con HIPAA.","Call +1 (954) 310-6351":"Llamar al +1 (954) 310-6351","Paperwork is a liability.":"El papeleo es un riesgo.","Poor documentation leads to liability and litigation. Confidentally keeps the whole visit in one record, from the front desk to the signed note.":"Una mala documentación termina en reclamos y juicios. Confidentally guarda toda la visita en un solo registro, desde la recepción hasta la nota firmada.","Consents linked to CDT codes":"Consentimientos vinculados a códigos CDT","Notes signed with the date and a hash":"Notas firmadas con fecha y hash","HIPAA compliant":"Cumple con HIPAA","Find any patient fast":"Encuentra a cualquier paciente","Search patients and open their complete record.":"Busca pacientes y abre su historia completa.","English, Spanish or both":"Inglés, español o ambos","Built for mixed-language practices.":"Para consultorios que atienden en dos idiomas.","Consents, signed on screen":"Consentimientos en pantalla","Linked to CDT codes. No paper.":"Vinculados a códigos CDT. Sin papel.","Every wait, timed":"Cada espera, medida","From check-in to the waiting room to the chair.":"Del check-in a la sala de espera y al sillón.","Treatment plans":"Planes de tratamiento","Track progress on every case and share it with the patient.":"Sigue el avance de cada caso y compártelo con el paciente.","Works where you work":"Funciona donde trabajas","Use Confidentally from your desktop, your iPad or Android device.":"Usa Confidentally desde tu computadora, tu iPad o tu Android.","Confidentally is made for thorough, defensible records.":"Confidentally está hecho para registros completos y defendibles.","Before the visit":"Antes de la visita","In the chair":"En el sillón","Across the practice":"En todo el consultorio","Your whole day, at a glance.":"Todo tu día, de un vistazo.","The dashboard opens on today: appointments, the waiting room and open encounters, with who is still to check in and which patient is in each room.":"El dashboard abre en el día de hoy: citas, sala de espera y consultas abiertas, con quién falta registrar y qué paciente está en cada sala.","Chart chairside, tooth by tooth.":"Registra junto al sillón, diente por diente.","Clinical Mode is a full-screen workspace with only the patient in the chair. Mark conditions and procedures on a 32-tooth odontogram by tap, and go from vitals to radiographs in one place.":"Clinical Mode es un espacio a pantalla completa con sólo el paciente que está en el sillón. Marca condiciones y procedimientos en un odontograma de 32 dientes con un toque, y pasa de los signos vitales a las radiografías en un mismo lugar.","Built for the whole practice.":"Pensado para todo el consultorio.","See a week of every operatory at a glance and set roles and permissions per location.":"Mira la semana de cada sala de un vistazo y define roles y permisos por sede.","Say it once. The note writes itself.":"Dilo una vez. La nota se escribe sola.","Talk through the visit as you normally would. Confidentally turns the conversation into a structured clinical note you review and sign.":"Habla durante la visita como siempre. Confidentally convierte la conversación en una nota clínica estructurada que revisas y firmas.","Listening…":"Escuchando…","Visit recorded":"Visita grabada","Patients get their own portal.":"Los pacientes tienen su propio portal.","Everything in one place":"Todo en un solo lugar","Patients see what needs their attention and confirm or cancel proposed appointments.":"Ven qué necesita su atención y confirman o cancelan las citas propuestas.","Sign from their phone":"Firman desde el celular","Patients read each document and sign it, drawn or typed, with e‑sign consent. Or reject it.":"Leen cada documento y lo firman, a mano o escribiendo su nombre, con consentimiento de firma electrónica. O lo rechazan.","Review and accept treatment plans":"Revisan y aceptan planes de tratamiento","Each option shows their portion and the number of visits. They pick one from home.":"Cada opción muestra lo que les toca pagar y la cantidad de visitas. Eligen una desde su casa.","Real time, or after the visit.":"En tiempo real, o después de la visita.","Chart in the chair as the visit happens, or finish the record at the end of the day. Every part of Clinical Mode is designed to keep your attention on the patient, not the paperwork.":"Registra en el sillón mientras atiendes, o termina al final del día. Cada parte de Clinical Mode está pensada para que tu atención esté en el paciente y no en el papeleo.","Built for the chair":"Hecho para el sillón","A full-screen workspace with only the patient in the chair.":"Pantalla completa, con sólo el paciente en el sillón.","Desktop and iPad":"Computadora y iPad","From vitals to radiographs":"De signos vitales a radiografías","Only the patient in view":"Sólo el paciente a la vista","Findings in one panel":"Hallazgos en un panel","Every finding from every exam, in one list.":"Todos los hallazgos de cada examen, en una lista.","Findings from every exam":"Hallazgos de cada examen","Active, In treatment or Discarded":"Activo, en tratamiento o descartado","One list for the whole visit":"Una lista para toda la visita","Tap a tooth, any tooth":"Toca un diente, el que sea","Chart one tooth, or select several at once.":"Registra un diente o selecciona varios.","32 teeth, Universal numbering":"32 dientes, numeración universal","Select several at once":"Selecciona varios a la vez","Chart them together":"Regístralos juntos","Real time, or after":"En vivo, o después","Chart in the chair or finish at the end of the day.":"Registra en el sillón o termina al final del día.","Chart during the visit":"Registra durante la visita","Finish after the visit":"Termina después de la visita","The same signed record":"El mismo registro firmado","Listening":"Escuchando","Loved by dental teams.":"Los equipos dentales lo adoran.","What dentists say after moving their charts, consents and signatures to Confidentally.":"Lo que dicen los dentistas después de pasar historias, consentimientos y firmas a Confidentally.","Half of my patients prefer Spanish. The language and Interpreter required fields sit right on the chart, so the front desk knows before the patient sits down.":"La mitad de mis pacientes prefiere español. El idioma y la necesidad de intérprete están en la ficha, así que recepción lo sabe antes de que el paciente se siente.","After thirty years of paper charts I was skeptical. Now every note closes with my signature and the date, and I can pull any visit in seconds. That is what I want if a case is ever questioned.":"Después de treinta años con papel, tenía dudas. Ahora cada nota cierra con mi firma y la fecha, y encuentro cualquier visita en segundos. Eso es lo que quiero si alguna vez cuestionan un caso.","Parents sign the consent on the iPad in the operatory, before we start. No clipboards and no chasing signatures at the end of the day.":"Los padres firman el consentimiento en el iPad, en la sala, antes de empezar. Sin planillas y sin perseguir firmas al final del día.","I chart in Clinical Mode while I work: tap the tooth, add the finding, move on. By the time the patient leaves, the note is done.":"Registro en Clinical Mode mientras trabajo: toco el diente, agrego el hallazgo y sigo. Cuando el paciente se va, la nota está lista.","We run two operatories, and the dashboard shows who is checked in, who is waiting and for how long. My assistant stopped walking to the front desk to ask.":"Tenemos dos salas y el dashboard muestra quién llegó, quién espera y hace cuánto. Mi asistente dejó de ir a recepción a preguntar.","Our consent templates are linked to the CDT codes we use, so the right form comes up with the procedure. Perio consents finally match what we actually did.":"Nuestras plantillas de consentimiento están vinculadas a los códigos CDT que usamos, así que aparece el formulario correcto con cada procedimiento. Por fin los de periodoncia coinciden con lo que hicimos.","Patients compare their treatment plan options in the portal and accept one from their phone. The conversation starts before they come back.":"Los pacientes comparan las opciones de su plan en el portal y aceptan una desde el celular. La conversación empieza antes de que vuelvan.","It runs in the browser on our desktops and iPads. No server in the closet and no installation weekend.":"Funciona en el navegador, en nuestras computadoras y iPads. Sin servidor en el armario y sin un fin de semana de instalación.","Finding a patient is instant. I type a few letters of the name and I am in the chart, with allergies and medications right there.":"Encontrar a un paciente es instantáneo. Escribo unas letras del nombre y ya estoy en la ficha, con alergias y medicación a la vista.","DDS, Family Dentistry":"DDS, odontología familiar","DMD, Practice Owner":"DMD, dueño de consultorio","DDS, Pediatric Dentistry":"DDS, odontopediatría","DDS, Associate Dentist":"DDS, dentista asociado","DDS, Clinic Owner":"DDS, dirige su clínica","DDS, Periodontics":"DDS, periodoncia","DMD, General Dentistry":"DMD, odontología general","DDS, Endodontics":"DDS, endodoncia","DDS, Clinic Director":"DDS, dirección de clínica","Your patients, one tap away.":"Tus pacientes, a un toque.","The patient portal lives on their phone. Appointments get confirmed, consents get signed and treatment plans get accepted before they walk in, and every answer lands back in the record.":"El portal del paciente está en su celular. Las citas se confirman, los consentimientos se firman y los planes se aceptan antes de que lleguen, y cada respuesta vuelve a la historia clínica.","Confirm the appointment":"Confirma la cita","A proposed time shows up on their phone. One tap confirms it.":"El horario propuesto aparece en su celular. Un toque lo confirma.","Sign the consent":"Firma el consentimiento","Patients read and sign at home, with the e-sign consent built in.":"Lee y firma en su casa, con el consentimiento de firma electrónica incluido.","Accept the treatment plan":"Acepta el plan de tratamiento","They compare the options, see their portion and accept one.":"Compara las opciones, ve lo que le toca pagar y acepta una.","Built in Florida,":"Hecho en Florida,","for practices across the US.":"para consultorios de todo EE. UU.","Join us":"Súmate","Confidentally runs in the browser, so any practice in the United States can chart from day one, in English, Spanish or both.":"Confidentally funciona en el navegador, así que cualquier consultorio de Estados Unidos puede empezar a registrar desde el primer día, en inglés, en español o en ambos.","Southeast":"Sureste","West Coast":"Costa oeste","Headquarters":"Sede central","Languages":"Idiomas","Supports English, Spanish and mixed-language practices":"Para consultorios en inglés, español o ambos","Founded":"Fundación","By executives with 30+ years in dental, legal and business":"Por ejecutivos con más de 30 años en odontología, derecho y negocios","Start":"Empieza","charting records":"a registrar historias","you can":"que puedas","defend.":"defender.","or call":"o llama al","Cloud-based clinical records for dental practices.":"Historias clínicas en la nube para consultorios dentales.","Product":"Producto","Social":"Redes","© 2026 Confidentally. All rights reserved. Screenshots show demo data; all names are fictional.":"© 2026 Confidentally. Todos los derechos reservados. Las pantallas muestran datos de prueba; todos los nombres son ficticios.","Patient":"Paciente","Dr.":"Dr.","Just ibuprofen 400, when it hurts.":"Sólo ibuprofeno 400, cuando me duele.","Penicillin. It gives me hives.":"Penicilina. Me da urticaria.","Tooth 19 is missing. Bone looks good for an implant.":"Falta el diente 19. El hueso está bien para un implante.","Keep up daily care and your maintenance visits.":"Sigue con la higiene diaria y tus visitas de mantenimiento.","Reviewed and signed.":"Revisada y firmada.","The patient reads it and signs from the phone.":"El paciente la lee y la firma desde el celular.","Main":"Principal","Confidentally home":"Inicio de Confidentally","Menu":"Menú","Close menu":"Cerrar menú","Moments of the visit":"Momentos de la visita","Previous testimonial":"Testimonio anterior","Next testimonial":"Testimonio siguiente","Pause testimonials":"Pausar testimonios","Testimonials":"Testimonios","Patient portal on the phone":"Portal del paciente en el celular","Previous region":"Región anterior","Next region":"Región siguiente","US regions":"Regiones de EE. UU.","Animation: what is said during a visit is written into a clinical note on the phone, the dentist signs it, and then the patient reads and signs it from the portal. Sample data.":"Animación: lo que se dice en la visita se escribe en una nota clínica en el celular, el dentista la firma y después el paciente la lee y la firma desde el portal. Datos de muestra.","Confidentally · Every visit documented. Every decision defended.":"Confidentally · Cada visita documentada. Cada decisión defendida."},NAV={"Patient portal": "Portal", "Patient app": "App"};
+const root=document.documentElement,NO='.ux,.mph,script,style,[data-ui],.cg-in,.pp-rec,.pp-fly,.gpins,.tiles,#intro-root,svg,.nc-sub,.idi',AT=['aria-label','alt'],nodos=[],attrs=[],norm=t=>t.replace(/[^\S ]+/g,' ').trim(),tit=document.title;
+let L='en';try{L=localStorage.getItem('idioma')||'en'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='es'||q==='en')L=q;
+window.t=x=>L==='es'?ES[x]||x:x;
+const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const k=norm(n.data);if(k.length>1&&!n.parentElement.closest(NO)){const nav=n.parentElement.closest('.nav ul');if(ES[k])nodos.push([n,n.data,k,nav&&NAV[k]||ES[k]])}}
+document.querySelectorAll('[aria-label],[alt]').forEach(e=>AT.forEach(a=>{const v=e.getAttribute(a);if(v&&ES[v]&&!e.closest('.ux'))attrs.push([e,a,v])}));
+const bts=[...document.querySelectorAll('[data-idioma]')],fr=document.querySelector('[data-i18n]'),fr0=fr&&norm(fr.textContent);
+const pon=()=>{const es=L==='es';root.lang=L;document.title=es?ES[tit]||tit:tit;
+  nodos.forEach(([n,o,k,v])=>{n.data=es?o.replace(/^(\s*)[\s\S]*?(\s*)$/,(_,a,b)=>a+v+b):o});attrs.forEach(([e,a,v])=>e.setAttribute(a,es?ES[v]:v));
+  if(fr)fr.textContent=es?ES[fr0]:fr0;
+  bts.forEach(b=>{b.lastElementChild.textContent=es?'EN':'ES';b.setAttribute('aria-label',es?'Switch to English':'Cambiar a español');b.lang=es?'en':'es'})};
+bts.forEach(b=>b.addEventListener('click',()=>{L=L==='es'?'en':'es';try{localStorage.setItem('idioma',L)}catch{}pon();dispatchEvent(new Event('idioma'));dispatchEvent(new Event('resize'))}));
+pon();
+})();
 // r18 · hero dashboard scrub, equalizer bars, tabbed panels, AI note scrub (DECISIONES r18)
 (() => {
 const mq = matchMedia('(prefers-reduced-motion: reduce)');
@@ -4122,21 +4166,51 @@ document.querySelectorAll('.ux').forEach(u=>{
 });
 })();
 
-/* r29 · Say it once: una escena que avanza por cuatro pasos (Listen, Generate, Review, Sign); cada paso es un botón */
+/* r30 · Say it once: subtítulos → la nota se escribe en el celular → firma el doctor → firma el paciente */
 (()=>{
-const pan=document.querySelector('[data-sy]'); if(!pan) return;
+const pan=document.querySelector('[data-nc]'); if(!pan) return;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const D=[4800,5000,4200,4600], tabs=[...pan.querySelectorAll('.sy-s')];
-let k=-1,timer=0,vis=false;
-const set=i=>{
-  k=i; pan.dataset.k=i; pan.style.setProperty('--dur',D[i]+'ms');
-  tabs.forEach((b,j)=>{b.classList.remove('on');b.classList.toggle('past',j<i);b.setAttribute('aria-pressed',j===i?'true':'false');if(j===i){void b.offsetWidth;b.classList.add('on')}});
-  clearTimeout(timer); if(!reduce&&vis) timer=setTimeout(()=>set((k+1)%4),D[i]+(i===3?900:0));
+const TALK=[['Patient','Just ibuprofen 400, when it hurts.'],['Patient','Penicillin. It gives me hives.'],['Dr.','Tooth 19 is missing. Bone looks good for an implant.'],['Dr.','Keep up daily care and your maintenance visits.']];
+const D=[10400,3600,8900], sub=pan.querySelector('.nc-sub'), tap=pan.querySelector('.nc-tap'), lines=[...pan.querySelectorAll('.nc-l')], imgs=[...pan.querySelectorAll('.mph-view img')];
+let ts=[],vis=false,on=false,at=0;
+const later=(ms,f)=>ts.push(setTimeout(f,ms)), clear=()=>{ts.forEach(clearTimeout);ts=[]};
+const cap=(who,t,ms)=>{who=window.t?window.t(who):who;t=window.t?window.t(t):t;sub.innerHTML='<small>'+who+'</small>'+(ms?t.split(' ').map((w,i)=>'<span class="nc-w" style="--w:'+i*ms+'">'+w+'</span>').join(' '):t)};
+const show=n=>{imgs.forEach(i=>i.classList.toggle('on',+i.dataset.p===n));pan.classList.toggle('nc-home',n===1);pan.classList.toggle('nc-lit',n>1)};
+const press=(x,y)=>{tap.classList.remove('go');tap.style.left=x+'%';tap.style.top=y+'%';void tap.offsetWidth;tap.classList.add('go')};
+const fill=n=>lines.forEach((l,i)=>{l.classList.toggle('in',i<n);l.classList.remove('hot')});
+const phase=k=>{
+  clear();at=k;on=true;
+  ['nc-s0','nc-s1','nc-s2'].forEach((c,i)=>pan.classList.toggle(c,i===k)); pan.classList.toggle('nc-sgd',k===2);
+  if(k===0){fill(0);show(0);sub.innerHTML='';
+    TALK.forEach(([w,t],i)=>{const t0=600+i*2350;later(t0,()=>cap(w,t,130));later(t0+Math.min(1500,t.split(' ').length*130+250),()=>{lines[i].classList.add('in','hot');later(1100,()=>lines[i].classList.remove('hot'))})})}
+  if(k===1){fill(4);show(0);cap('Dr.','Reviewed and signed.');later(500,()=>press(76,95));later(900,()=>pan.classList.add('nc-sgd'))}
+  if(k===2){fill(4);show(0);cap('Patient portal','The patient reads it and signs from the phone.');
+    later(300,()=>show(1));later(2100,()=>press(50,71));later(2450,()=>show(2));later(4200,()=>press(74,96));later(4550,()=>show(4));later(6200,()=>press(73,94));later(6550,()=>show(5))}
+  later(D[k],()=>vis?phase((k+1)%3):(on=false));
 };
-if(reduce) set(3);
-else new IntersectionObserver(([e])=>{vis=e.isIntersecting; if(vis) set(k<0?0:k); else clearTimeout(timer)},{threshold:.35}).observe(pan);
-tabs.forEach((b,i)=>b.addEventListener('click',()=>{vis=true;set(i)}));
+if(reduce){phase(2);clear();show(5);return}
+new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!on)phase(at);if(!vis){clear();on=false}},{threshold:.25}).observe(pan);
 })();
+/* r31 · índice fijo con avance, y cinta que corre mientras se ve */
+(()=>{
+const sec=document.querySelector('[data-gx-when]');
+if(sec){const links=[...sec.querySelectorAll('.gx-ix a')],arts=[...sec.querySelectorAll('.gx-list article')];let raf=0;
+  const draw=()=>{raf=0;const line=innerHeight*.5;arts.forEach((a,i)=>{const r=a.getBoundingClientRect(),p=Math.min(1,Math.max(0,(line-r.top)/r.height));links[i].style.setProperty('--p',p.toFixed(3));const on=p>0&&p<1;links[i].classList.toggle('on',on);if(on)links[i].setAttribute('aria-current','true');else links[i].removeAttribute('aria-current')})};
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(draw)},{passive:true});addEventListener('resize',draw);draw();}
+const rib=document.querySelector('[data-gx-rib] svg');
+if(rib&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let vis=false,last=0,raf=0;
+  const rows=[['.ti',4],['.to',4]].map(([q,n])=>({t:rib.querySelector(q),tp:rib.querySelector(q+' textPath'),n,L:0,x:0}));
+  const f=t=>{raf=vis?requestAnimationFrame(f):0;const dt=Math.min(60,t-last);last=t;rows.forEach(r=>{if(!r.L)r.L=r.t.getComputedTextLength()/r.n;if(!r.L)return;r.x=(r.x+dt*.055)%r.L;r.tp.setAttribute('startOffset',(r.x-r.L).toFixed(1))})};
+  document.fonts.ready.then(()=>new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!raf){last=performance.now();raf=requestAnimationFrame(f)}}).observe(rib));}
+})();
+/* en celular el mismo mazo: las cards salen apiladas y se abren en el carrusel */
+(()=>{const g=document.querySelector('.gx-deck .b9grid');if(!g)return;g.querySelectorAll('.b9').forEach((c,i)=>c.style.setProperty('--n',i));
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){g.classList.add('dealt');o.disconnect()}},{threshold:.55}).observe(g)})();
+/* r33 · Paperwork: con el scroll se enciende la frase y los papeles se ordenan en una sola nota firmada */
+(()=>{const box=document.querySelector('[data-gx-lia]');if(!box)return;const st=box.querySelector('[data-frase]');let ws=[],raf=0;
+const armar=()=>{st.innerHTML=st.textContent.trim().split(/\s+/).map(w=>'<span>'+w+'</span>').join(' ');ws=[...st.children];draw()};
+const draw=()=>{raf=0;const r=box.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.72-r.top)/(innerHeight*.56)));ws.forEach((w,i)=>w.classList.toggle('on',p*1.15>i/ws.length));const g=Math.min(1,Math.max(0,(p-.3)/.62)),e=g*g*(3-2*g);box.style.setProperty('--g',e.toFixed(4));box.classList.toggle('fin',g>=1)};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(draw)},{passive:true});addEventListener('resize',draw);addEventListener('idioma',armar);armar()})();
 </script>
 </body>
 </html>
