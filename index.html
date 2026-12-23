@@ -3194,6 +3194,33 @@ html[lang=es] .sx-portal.tpsec{--sh:128px}html[lang=es] .sec.pp{--sh:122px;--ph:
 /* consentimiento firmado: el tilde va al lado de "Signed" y "To sign" se va al firmar */
 .sb .sgn .ok .i{position:static;flex:none}.sb .sgn .ok{line-height:1.3}
 .sb.on .pill-s{animation:sgV .3s ease 3.2s both}@keyframes sgV{to{opacity:0}}
+/* ================= r44 ================= */
+@media (max-width:767px){
+/* en un teléfono no hay mouse: queda sólo el toque (el cursor con sombra dejaba un rastro oscuro en iOS) */
+.gx-app .cu,.gx-app[data-lu] .cu{display:none}
+/* app del paciente: queda fija y el scroll pasa los tres pasos */
+.sx-portal.tpsec{height:calc(100svh + 150vh)}
+/* pop up: una sola línea, como un aviso del teléfono */
+.sec.pp .pp-rec{width:272px!important;padding:9px 10px;border-radius:14px}.pp-rec .rh{display:none}
+.sec.pp .pp-in .pp-rec,.sec.pp .pp-in:not([data-s="0"]) .pp-rec{top:calc(100% - var(--v) - 24px)!important}
+.pp-rec .rr{min-height:0;padding:0;gap:8px;align-items:center}.pp-rec .rr .tx{flex:1;gap:1px}.pp-rec .rr .tx b,.pp-rec .rr .tx small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pp-rec .rr .tx b{font-size:12px}.pp-rec .rr .tx small{font-size:10.5px}
+.pp-rec .rr .ic{width:22px;height:22px}.pp-rec .rr .tx .dr{display:none}.pp-rec .rr .tx small::first-letter{text-transform:uppercase}.na-st span{white-space:nowrap}.pp-rec .rr .st{align-self:center;margin:0}.pp-rec .rr .st i{font-size:10.5px;padding:3px 8px}
+.sec.pp .pp-in{--v:calc(var(--ph) - 74px)}
+}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){
+.sec.pp{height:calc(100svh + 150vh)}
+.sec.pp .pp-grid{position:sticky;top:var(--hdr);height:calc(100svh - var(--hdr));display:flex;flex-direction:column;align-items:stretch;overflow:hidden}
+.sec.pp .pp-head,.sec.pp .pp-steps{flex:none;order:0;align-self:stretch}.sec.pp .pp-stage{flex:1;min-height:0}.sec.pp .pp-in{height:100%;container-type:size}
+.sec.pp .pp-in .mph,.sec.pp .pp-in .pp-rec{--v:calc(100cqh - 74px)!important}
+.sec.pp .pp-st .bar i{animation:none!important;transform:scaleX(var(--p,0))}
+}
+/* nota con IA: la app queda fija y el scroll responde, redacta y firma */
+@media (max-width:500px) and (prefers-reduced-motion:no-preference){
+.sec.na{overflow:clip}.sec.na .wrap::after{content:"";order:4;flex:none;height:120vh}
+.na-w{position:sticky;top:calc(var(--hdr) + max(8px,(100svh - var(--hdr) - (100vw - 40px)*1.1034 - 92px)/2))}
+.na-w .gx-app img.wr{animation:none;clip-path:inset(0 0 var(--w,74%) 0)}
+.na-w .na-st li::before{transform:scaleX(var(--q,0))!important;transition:none}
+}
 /* r34 · botón de idioma */
 .idi{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 8px;border-radius:8px;font:500 14px/1 Inter,sans-serif;color:var(--ink-soft);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .idi .i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}
@@ -3496,9 +3523,9 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <figure class="mph"><div class="mph-scr"><div class="mph-bar" aria-hidden="true"><span>9:41</span><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .8 3.5L2 4.8a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.3 0 2.5.5 3.5 1.3l1.2-1.3A7 7 0 0 0 8 4.2a7 7 0 0 0-4.7 1.8l1.2 1.3c1-.8 2.2-1.3 3.5-1.3Zm0 3.5a1.6 1.6 0 0 0-1.2.5L8 11.4l1.2-1.4A1.6 1.6 0 0 0 8 9.5Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4Z" opacity=".4"/></svg></span></div><div class="mph-view"><img src="img/portal/pa-1a.webp" alt="Patient portal home with two proposed appointments to confirm" data-k="1a" data-sb="#1d56bc" data-ink="#fff" data-tap="72.6% 47.2%" class="on" decoding="async" width="804" height="1624"><img src="img/portal/pa-1b.webp" alt="" data-k="1b" data-sb="#1d56bc" data-ink="#fff" loading="lazy" decoding="async" width="804" height="1624"><img src="img/portal/pa-2a.webp" alt="Signing sheet with the typed signature and the e-sign consent checked" data-k="2a" data-sb="#e5e5e5" data-ink="#0b1220" data-tap="73.1% 95.1%" loading="lazy" decoding="async" width="804" height="1624"><img src="img/portal/pa-2b.webp" alt="" data-k="2b" data-sb="#fff" data-ink="#0b1220" loading="lazy" decoding="async" width="804" height="1624"><img src="img/portal/pa-3a.webp" alt="Implant restoration plan with two options and the Accept button" data-k="3a" data-sb="#fff" data-ink="#0b1220" data-tap="73.9% 96.4%" loading="lazy" decoding="async" width="804" height="1624"><img src="img/portal/pa-3b.webp" alt="" data-k="3b" data-sb="#fff" data-ink="#0b1220" loading="lazy" decoding="async" width="804" height="1624"><i class="mph-tap" aria-hidden="true"></i></div></div><span class="mph-island" aria-hidden="true"></span><figcaption class="sr-only">Real screens of the Confidentally patient portal, demo data.</figcaption></figure>
 <span class="pp-fly" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span>
 <div class="pp-rec" aria-hidden="true"><div class="rh"><b><i class="ph0">Appointment</i><i class="ph1">Consent form</i><i class="ph2">Treatment plan</i></b><small>Liseth Roman &middot; demo</small></div>
-<div class="rr r0"><span class="ic"><svg class="i" aria-hidden="true"><use href="#cal"/></svg></span><span class="tx"><b>Implant consultation</b><small>Dec 9 &middot; 10:00 AM &middot; Dr. Elena Martinez</small></span><em class="st"><i class="p">Proposed</i><i class="d">Confirmed</i></em></div>
+<div class="rr r0"><span class="ic"><svg class="i" aria-hidden="true"><use href="#cal"/></svg></span><span class="tx"><b>Implant consultation</b><small>Dec 9 &middot; 10:00 AM<span class="dr"> &middot; Dr. Elena Martinez</span></small></span><em class="st"><i class="p">Proposed</i><i class="d">Confirmed</i></em></div>
 <div class="rr r1"><span class="ic"><svg class="i" aria-hidden="true"><use href="#sign"/></svg></span><span class="tx"><b>Medical History Update</b><small>Signed with date and hash</small></span><em class="st"><i class="p">Sent</i><i class="d">Signed</i></em></div>
-<div class="rr r2"><span class="ic"><svg class="i" aria-hidden="true"><use href="#filecheck"/></svg></span><span class="tx"><b>Implant restoration</b><small>Option 1 &middot; your portion $2,250</small></span><em class="st"><i class="p">Presented</i><i class="d">Accepted</i></em></div>
+<div class="rr r2"><span class="ic"><svg class="i" aria-hidden="true"><use href="#filecheck"/></svg></span><span class="tx"><b>Implant restoration</b><small><span class="dr">Option 1 &middot; </span>your portion $2,250</small></span><em class="st"><i class="p">Presented</i><i class="d">Accepted</i></em></div>
 </div>
 </div></div>
 </div>
@@ -4365,7 +4392,8 @@ document.querySelectorAll('[data-pp]').forEach((sec) => {
   const st = [...sec.querySelectorAll('.pp-st')], box = sec.querySelector('.pp-in'), scr = box.querySelector('.mph-scr');
   const imgs = Object.fromEntries([...box.querySelectorAll('.mph-view img')].map((i) => [i.dataset.k, i]));
   const tap = box.querySelector('.mph-tap'), fly = box.querySelector('.pp-fly'), rows = [...box.querySelectorAll('.rr')];
-  let cur = 0, timers = [], started = false;
+  let cur = 0, timers = [], started = false, fase = 0;
+  const SC = matchMedia('(max-width:767px) and (prefers-reduced-motion:no-preference)');
   const at = (ms, fn) => timers.push(setTimeout(fn, ms));
   const show = (k) => { const n = imgs[k]; Object.values(imgs).forEach((i) => i.classList.toggle('on', i === n)); scr.style.setProperty('--sb', n.dataset.sb); scr.style.setProperty('--ink2', n.dataset.ink); };
   const rel = (el) => { const a = el.getBoundingClientRect(), b = box.getBoundingClientRect(); return [a.left - b.left + a.width / 2, a.top - b.top + a.height / 2]; };
@@ -4381,15 +4409,21 @@ document.querySelectorAll('[data-pp]').forEach((sec) => {
     cur = (i + 3) % 3; const n = cur + 1;
     st.forEach((b, k) => { b.classList.toggle('on', k === cur); b.setAttribute('aria-selected', k === cur ? 'true' : 'false'); });
     box.classList.remove('ppv'); box.dataset.s = cur; done(cur); show(n + 'a');
-    if (mq.matches) return;
+    if (mq.matches || SC.matches) return;
     at(2300, () => press(imgs[n + 'a']));
     at(2520, () => show(n + 'b'));
     at(2760, () => box.classList.add('ppv')); at(6700, () => box.classList.remove('ppv'));
     at(3700, () => done(n));
   };
   st.forEach((b, i) => { b.addEventListener('click', () => go(i)); b.querySelector('.bar i').addEventListener('animationend', () => b.classList.contains('on') && go(cur + 1)); });
+  sec.ppScroll = (i, u) => { // u: avance dentro del paso, 0 a 1
+    const f = u < .3 ? 0 : u < .38 ? 1 : u < .46 ? 2 : u < .62 ? 3 : 4; if (i === cur && f === fase && started) return;
+    if (i !== cur || !started) { started = true; go(i); fase = 0; }
+    if (f === 1 && fase === 0) press(imgs[i + 1 + 'a']);
+    fase = f; show(i + 1 + (f > 1 ? 'b' : 'a')); box.classList.toggle('ppv', f > 2); done(f > 3 ? i + 1 : i);
+  };
   sec.classList.add('pz');
-  new IntersectionObserver(([e]) => { sec.classList.toggle('pz', !e.isIntersecting); if (e.isIntersecting && !started) { started = true; go(0); } }, { threshold: .35 }).observe(sec);
+  new IntersectionObserver(([e]) => { sec.classList.toggle('pz', !e.isIntersecting); if (e.isIntersecting && !started && !SC.matches) { started = true; go(0); } }, { threshold: .35 }).observe(sec);
 });
 })();
 
@@ -4438,7 +4472,7 @@ new IntersectionObserver(([e],o)=>{if(e.isIntersecting){g.classList.add('dealt')
 document.querySelectorAll('[data-pwf]').forEach(e=>new IntersectionObserver(([x],o)=>{if(x.isIntersecting){e.classList.add('in');o.disconnect()}},{threshold:.35}).observe(e));
 /* r35 · app real: cada pantalla repite una secuencia corta (f: cuadro, c: cursor, t: clic) mientras se ve */
 (()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const S={h:[9600,[900,'c',.2997,.4113],[1800,'f',1],[2150,'t'],[2300,'f',2],[4300,'c',.7261,.4419],[5250,'t'],[5400,'f',3],[8600,'r']],k:[9800,[900,'c',.6843,.2037],[1850,'t'],[2e3,'f',1],[3e3,'c',.8361,.7188],[3950,'t'],[4100,'f',2],[4700,'c',.8748,.7188],[5500,'t'],[5650,'f',3],[8900,'r']],s:[7600,[900,'c',.3981,.6],[1850,'t'],[2e3,'f',1],[6700,'r']],hh:[11200,[700,'z',0,.0766,.345,.2667,.0925,1.75],[1300,'c',.2997,.4113],[2250,'t'],[2420,'z'],[2520,'f',2],[2950,'z',2,.0188,.9133,.2776,.0542,1.7],[4500,'z'],[4900,'z',2,.6833,.4142,.2667,.1058,1.6],[5400,'c',.9317,.4411],[6300,'t'],[6450,'f',3],[6470,'z',3,.6833,.4142,.2667,.425,1.3],[10300,'z'],[10700,'r']],kk:[11400,[700,'z',0,.2355,.1755,.7095,.0583,1.3],[1300,'c',.6843,.2037],[2250,'t'],[2450,'z'],[2520,'f',1],[3300,'z',1,.6237,.606,.3128,.379,1.7],[4e3,'c',.8361,.7188],[4950,'t'],[5080,'n',2],[5100,'f',2],[5700,'c',.8748,.7188],[6500,'t'],[6630,'n',3],[6650,'f',3],[10300,'z'],[10900,'r']],n:[14200,[0,'p',0],[1500,'c',.8359,.122],[2500,'t'],[2650,'f',1],[2660,'p',1],[4400,'w',2],[8300,'f',3],[8310,'p',2],[8900,'c',.8539,.9531],[9900,'t'],[10050,'f',4],[13900,'r']],t:[7400,[700,'c',.679,.298],[1600,'t'],[1720,'f',1],[2300,'c',.803,.298],[3050,'t'],[3170,'f',2],[6600,'r']]};
+const NM=matchMedia('(max-width:500px)');const S={h:[9600,[900,'c',.2997,.4113],[1800,'f',1],[2150,'t'],[2300,'f',2],[4300,'c',.7261,.4419],[5250,'t'],[5400,'f',3],[8600,'r']],k:[9800,[900,'c',.6843,.2037],[1850,'t'],[2e3,'f',1],[3e3,'c',.8361,.7188],[3950,'t'],[4100,'f',2],[4700,'c',.8748,.7188],[5500,'t'],[5650,'f',3],[8900,'r']],s:[7600,[900,'c',.3981,.6],[1850,'t'],[2e3,'f',1],[6700,'r']],hh:[11200,[700,'z',0,.0766,.345,.2667,.0925,1.75],[1300,'c',.2997,.4113],[2250,'t'],[2420,'z'],[2520,'f',2],[2950,'z',2,.0188,.9133,.2776,.0542,1.7],[4500,'z'],[4900,'z',2,.6833,.4142,.2667,.1058,1.6],[5400,'c',.9317,.4411],[6300,'t'],[6450,'f',3],[6470,'z',3,.6833,.4142,.2667,.425,1.3],[10300,'z'],[10700,'r']],kk:[11400,[700,'z',0,.2355,.1755,.7095,.0583,1.3],[1300,'c',.6843,.2037],[2250,'t'],[2450,'z'],[2520,'f',1],[3300,'z',1,.6237,.606,.3128,.379,1.7],[4e3,'c',.8361,.7188],[4950,'t'],[5080,'n',2],[5100,'f',2],[5700,'c',.8748,.7188],[6500,'t'],[6630,'n',3],[6650,'f',3],[10300,'z'],[10900,'r']],n:[14200,[0,'p',0],[1500,'c',.8359,.122],[2500,'t'],[2650,'f',1],[2660,'p',1],[4400,'w',2],[8300,'f',3],[8310,'p',2],[8900,'c',.8539,.9531],[9900,'t'],[10050,'f',4],[13900,'r']],t:[7400,[700,'c',.679,.298],[1600,'t'],[1720,'f',1],[2300,'c',.803,.298],[3050,'t'],[3170,'f',2],[6600,'r']]};
 document.querySelectorAll('[data-app]').forEach(a=>{const lu=a.querySelector('.lu'),ve=a.querySelector('.ve'),q=S[lu?a.dataset.app+a.dataset.app:a.dataset.app],cam=a.firstElementChild,im=[...cam.querySelectorAll('img')],cu=cam.querySelector('.cu'),tp=cam.querySelector('.tp'),host=a.closest('[data-w],.czc');let ts=[],vis=false,run=false,L=null;
 const f=n=>im.forEach((i,k)=>{i.classList.toggle('on',k===n);i.classList.remove('wr')}),pan=(x,y)=>{if(lu)return;const m=(v,W,w)=>Math.max(0,Math.min(v*W-w/2,W-w));cam.style.transform=x==null?'':`translate(${-m(x,cam.offsetWidth,a.clientWidth)}px,${-m(y,cam.offsetHeight,a.clientHeight)}px)`},
  // levanta un recorte real de la pantalla (cuadro n, región en fracciones) sin mover el resto
@@ -4446,8 +4480,8 @@ const f=n=>im.forEach((i,k)=>{i.classList.toggle('on',k===n);i.classList.remove(
  Object.assign(lu.style,{transition:'none',transform:'',left:x*100+'%',top:y*100+'%',width:w*100+'%',height:h*100+'%',backgroundImage:`url("${im[n].currentSrc||im[n].src}")`,backgroundSize:`${100/w}% ${100/h}%`,backgroundPosition:`${x/(1-w)*100}% ${y/(1-h)*100}%`});void lu.offsetWidth;lu.style.transition='';lu.classList.add('on');lu.style.transform=`translate(${(X-cx)*W}px,${(Y-cy)*H}px) scale(${k})`;L=[cx,cy,X,Y,k]},
  r=()=>{f(0);if(lu)z();cu.style.left='';cu.style.top='';pan()},
  go=()=>{q.slice(1).forEach(([ms,c,...a5])=>{let[x,y]=a5;ts.push(setTimeout(()=>{if(c==='f')f(x);else if(c==='z')z(...a5);else if(c==='w')im[x].classList.add('on','wr');else if(c==='p')a.closest('[data-p]').dataset.p=x;else if(c==='n')lu.style.backgroundImage=`url("${im[x].src}")`;else if(c==='r')r();else if(c==='c'){if(L){x=L[2]+(x-L[0])*L[4];y=L[3]+(y-L[1])*L[4]}cu.style.left=x*100+'%';cu.style.top=y*100+'%';tp.style.left=x*100+'%';tp.style.top=y*100+'%';pan(x,y)}else{tp.classList.remove('go');void tp.offsetWidth;tp.classList.add('go')}},ms))});ts.push(setTimeout(()=>{ts=[];go()},q[0]))},
- upd=()=>{const g=vis&&(!host||host.classList.contains('on'));if(g===run)return;run=g;ts.forEach(clearTimeout);ts=[];if(g){r();go()}};
-if(RM)return;new IntersectionObserver(([e])=>{vis=e.isIntersecting;upd()},{threshold:.2}).observe(a);if(host)new MutationObserver(upd).observe(host,{attributes:true,attributeFilter:['class']})});
+ upd=()=>{const g=vis&&!(a.dataset.app==='n'&&NM.matches)&&(!host||host.classList.contains('on'));if(g===run)return;run=g;ts.forEach(clearTimeout);ts=[];if(g){r();go()}};
+if(RM)return;new IntersectionObserver(([e])=>{vis=e.isIntersecting;upd()},{threshold:.2}).observe(a);if(a.dataset.app==='n')NM.addEventListener('change',upd);if(host)new MutationObserver(upd).observe(host,{attributes:true,attributeFilter:['class']})});
 /* sección fija: el scroll trae cada ventana desde abajo hasta la última */
 const sec=document.querySelector('[data-gx-pin]');if(sec){const li=[...sec.querySelectorAll('li')],ba=[...sec.querySelectorAll('.ba b')],w=[...sec.querySelectorAll('[data-w]')],fo=[...sec.querySelectorAll('.fo')],fix=sec.firstElementChild,T=2.75,c=v=>Math.min(1,Math.max(0,v)),e=v=>v*v*(3-2*v);let raf=0,cur=-1;
 const draw=()=>{raf=0;const top=parseFloat(getComputedStyle(fix).top),x=c((top-sec.getBoundingClientRect().top)/(sec.offsetHeight-fix.offsetHeight))*T,en=i=>i?e(c((x-i+.45)/.5)):1;
@@ -4480,6 +4514,19 @@ vp.addEventListener('scroll',()=>{if(!M.matches)return;clearTimeout(vp._f);vp._f
 vp.addEventListener('touchstart',()=>{libre=false},{passive:true});
 ctl.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(M.matches){va(k+ +b.dataset.go);reloj()}}));wp.addEventListener('click',()=>{libre=true});
 new IntersectionObserver(([e])=>{ve=e.isIntersecting},{threshold:.4}).observe(vp);di();reloj()})();
+/* r44 · celular: el scroll mueve la app del paciente y la nota con IA */
+(()=>{const c=v=>Math.min(1,Math.max(0,v)),R=matchMedia('(prefers-reduced-motion:reduce)');
+const pp=document.querySelector('.sec.pp'),fx=pp.querySelector('.pp-grid'),st=[...pp.querySelectorAll('.pp-st')],ba=st.map(b=>b.querySelector('.bar i')),M=matchMedia('(max-width:767px)'),hd=()=>parseFloat(getComputedStyle(fx).top)||0,lar=()=>pp.offsetHeight-fx.offsetHeight;
+const na=document.querySelector('.sec.na .wrap'),nw=na.querySelector('.na-w'),im=[...nw.querySelectorAll('.cam img')],tp=nw.querySelector('.tp'),li=[...nw.querySelectorAll('.na-st li')],N=matchMedia('(max-width:500px)');let raf=0,k=-1;
+const toca=(x,y)=>{tp.style.left=x*100+'%';tp.style.top=y*100+'%';tp.classList.remove('go');void tp.offsetWidth;tp.classList.add('go')};
+const pinta=()=>{raf=0;if(R.matches)return;
+ if(M.matches){const r=pp.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){const x=c((hd()-r.top)/lar())*3,i=Math.min(2,Math.floor(x));ba.forEach((b,n)=>b.style.setProperty('--p',c((x-n)/(n===2?.9:1)).toFixed(3)));pp.ppScroll(i,x-i)}}
+ if(N.matches){const w=na.getBoundingClientRect(),q=nw.getBoundingClientRect();if(q.top<innerHeight&&w.bottom>0){const ex=parseFloat(getComputedStyle(na,'::after').height)||1,p=c(1-(w.bottom-q.bottom)/ex),n=p<.16?0:p<.2?1:p<.26?2:p<.6?3:p<.74?4:p<.8?5:6;
+  if(n===3)nw.style.setProperty('--w',(74*(1-c((p-.26)/.34))).toFixed(1)+'%');
+  li.forEach((l,i)=>l.style.setProperty('--q',c([p/.2,(p-.2)/.4,(p-.6)/.34][i]).toFixed(3)));
+  if(n!==k){const f=[0,0,1,2,3,3,4][n];im.forEach((e,i)=>{e.classList.toggle('on',i===f||(n===3&&i===1));e.classList.toggle('wr',n===3&&i===2)});nw.dataset.p=n<2?0:n<4?1:2;if(n===1&&k<1)toca(.8359,.122);if(n===5&&k<5)toca(.8539,.9531);k=n}}}else k=-1};
+pp.addEventListener('click',e=>{const i=st.indexOf(e.target.closest('.pp-st'));if(i<0||!M.matches||R.matches)return;e.stopPropagation();scrollTo({top:pp.getBoundingClientRect().top+scrollY-hd()+lar()*(i+.06)/3,behavior:'smooth'})},true);
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(pinta)},{passive:true});addEventListener('resize',pinta);M.addEventListener('change',()=>{if(!M.matches)st[0].click()});pinta()})();
 </script>
 </body>
 </html>
