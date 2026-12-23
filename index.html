@@ -3283,26 +3283,26 @@ html[lang=es] .sx-portal.tpsec{--sh:128px}html[lang=es] .sec.pp{--sh:122px;--ph:
 @media (min-width:1000px) and (max-height:760px){.na-st li{padding:13px 10px;font-size:13.5px;gap:7px}}
 /* ================= r46 ================= */
 /* portal: más recorrido por paso y cambios más suaves */
-@media (min-width:768px) and (min-height:560px) and (prefers-reduced-motion:no-preference){.sec.pp{height:calc(100svh + 290vh)}.sx-portal.tpsec{height:calc(100svh + 250vh)}}
-@media (max-width:767px){.sx-portal.tpsec{height:calc(100svh + 270vh)}}
-@media (max-width:767px) and (prefers-reduced-motion:no-preference){.sec.pp{height:calc(100svh + 290vh)}}
+@media (min-width:768px) and (min-height:560px) and (prefers-reduced-motion:no-preference){.sec.pp{height:calc(100svh + 195vh)}.sx-portal.tpsec{height:calc(100svh + 185vh)}}
+@media (max-width:767px){.sx-portal.tpsec{height:calc(100svh + 185vh)}}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){.sec.pp{height:calc(100svh + 195vh)}}
 @media (prefers-reduced-motion:no-preference){
 /* pop up: sube despacio desde el teléfono, sin rebote, y se va antes de cambiar de paso */
-.sec.pp .pp-in .pp-rec,.sec.pp .pp-in:not([data-s="0"]) .pp-rec{transform:translate(-50%,56px) scale(.86)!important;transition:transform .55s cubic-bezier(.5,0,.2,1),opacity .3s ease .1s}
-.sec.pp .pp-in.ppv .pp-rec{transform:translate(-50%,-50%)!important;transition:transform 1.15s cubic-bezier(.22,1,.36,1),opacity .3s ease}
-.pp-rec .rr .st i{transition:opacity .55s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.sec.pp .pp-in .pp-rec,.sec.pp .pp-in:not([data-s="0"]) .pp-rec{transform:translate(-50%,56px) scale(.86)!important;transition:transform .3s cubic-bezier(.5,0,.2,1),opacity .2s ease}
+.sec.pp .pp-in.ppv .pp-rec{transform:translate(-50%,-50%)!important;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .22s ease}
+.pp-rec .rr .st i{transition:opacity .3s ease,transform .45s cubic-bezier(.22,1,.36,1)}
 /* pantallas del teléfono: la nueva entra encima de la anterior, sin parpadeo */
-.sec.pp .mph-view img{will-change:opacity,translate;scale:1;translate:7% 0;transition:opacity 0s .75s,translate 0s .75s}
+.sec.pp .mph-view img{will-change:opacity,translate;scale:1;translate:7% 0;transition:opacity 0s .45s,translate 0s .45s}
 .sec.pp .mph-view img[data-k$=b]{translate:0 0}
-.sec.pp .mph-view img.on{z-index:1;translate:0 0;transition:opacity .65s ease,translate .75s cubic-bezier(.22,1,.36,1)}
-.sec.pp .mph-scr{transition:background-color .65s ease}.sec.pp .mph-bar{transition:color .65s ease}
-.mph-tap.go{animation-duration:1s}
-.sec.pp .pp-st{transition:color .6s ease}.sec.pp .pp-st .tx>span{transition:grid-template-rows .8s cubic-bezier(.22,1,.36,1),padding .8s cubic-bezier(.22,1,.36,1)}
+.sec.pp .mph-view img.on{z-index:1;translate:0 0;transition:opacity .35s ease,translate .45s cubic-bezier(.22,1,.36,1)}
+.sec.pp .mph-scr{transition:background-color .35s ease}.sec.pp .mph-bar{transition:color .35s ease}
+.mph-tap.go{animation-duration:.6s}
+.sec.pp .pp-st{transition:color .35s ease}.sec.pp .pp-st .tx>span{transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1),padding .5s cubic-bezier(.22,1,.36,1)}
 /* tarjetas: sale una, entra la otra */
-.tpsec .sc{transition:none}.tpsec .sc.on{transition:opacity .7s ease}
+.tpsec .sc{transition:none}.tpsec .sc.on{transition:opacity .35s ease}
 }
-@media (max-width:1023px) and (prefers-reduced-motion:no-preference){.sec.pp .pp-st .tx{transition:opacity .25s ease,visibility 0s .25s}.sec.pp .pp-st.on .tx{transition:opacity .6s ease .2s,visibility 0s .2s}}
-@media (max-width:767px) and (prefers-reduced-motion:no-preference){.tpsec .tp-i .t,.tpsec .tp-i .d{transition:opacity .25s ease,visibility 0s .25s}.tpsec .tp-i.on .t,.tpsec .tp-i.on .d{transition:opacity .6s ease .2s,visibility 0s .2s}}
+@media (max-width:1023px) and (prefers-reduced-motion:no-preference){.sec.pp .pp-st .tx{transition:opacity .15s ease,visibility 0s .15s}.sec.pp .pp-st.on .tx{transition:opacity .3s ease .12s,visibility 0s .12s}}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){.tpsec .tp-i .t,.tpsec .tp-i .d{transition:opacity .15s ease,visibility 0s .15s}.tpsec .tp-i.on .t,.tpsec .tp-i.on .d{transition:opacity .3s ease .12s,visibility 0s .12s}}
 /* r34 · botón de idioma */
 .idi{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 8px;border-radius:8px;font:500 14px/1 Inter,sans-serif;color:var(--ink-soft);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .idi .i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}
@@ -4498,8 +4498,8 @@ document.querySelectorAll('[data-pp]').forEach((sec) => {
     at(3700, () => done(n));
   };
   st.forEach((b, i) => { b.addEventListener('click', () => go(i)); b.querySelector('.bar i').addEventListener('animationend', () => b.classList.contains('on') && go(cur + 1)); });
-  sec.ppScroll = (i, u) => { // u: avance dentro del paso, 0 a 1
-    const f = u < .12 ? 0 : u < .19 ? 1 : u < .3 ? 2 : u < .5 ? 3 : u < .88 || i > 1 ? 4 : 5; if (i === cur && f === fase && started) return;
+  sec.ppScroll = (i, u) => { // u: fase del paso, 0 a 5
+    const f = u; if (i === cur && f === fase && started) return;
     if (i !== cur || !started) { started = true; go(i); fase = 0; }
     if (f === 1 && fase === 0) press(imgs[i + 1 + 'a']);
     fase = f; show(i + 1 + (f > 1 ? 'b' : 'a')); box.classList.toggle('ppv', f > 2 && f < 5); done(f > 3 ? i + 1 : i);
@@ -4601,20 +4601,23 @@ const pinta=()=>{raf=0;if(R.matches)return;
   li.forEach((l,i)=>l.style.setProperty('--q',c([p/.2,(p-.2)/.4,(p-.6)/.34][i]).toFixed(3)));
   const h=p<.04?[.6,.46]:n<4?[.8359,.122]:[.8539,.9531];cu.style.left=h[0]*100+'%';cu.style.top=h[1]*100+'%';if(n!==k){const f=[0,0,1,2,3,3,4][n];im.forEach((e,i)=>{e.classList.toggle('on',i===f||(n===3&&i===1));e.classList.toggle('wr',n===3&&i===2)});nw.dataset.p=n<2?0:n<4?1:2;if(n===1&&k<1)toca(.8359,.122);if(n===5&&k<5)toca(.8539,.9531);k=n}}}else k=-1};
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(pinta)},{passive:true});addEventListener('resize',pinta);M.addEventListener('change',()=>{if(!M.matches)st[0].click()});pinta()})();
-/* r46 · portal: el scroll marca el destino y la animación lo sigue con un ritmo tope, así un gesto rápido no saltea el pop up */
-(()=>{const c=v=>Math.min(1,Math.max(0,v)),M=matchMedia('(max-width:767px),(min-height:560px)'),R=matchMedia('(prefers-reduced-motion:reduce)');
-const ritmo=(sec,fix,bot,N,seg,pausa,dibuja)=>{let d=-1,raf=0,t0=0,fijo=null,tf=0;const arriba=()=>parseFloat(getComputedStyle(fix).top)||0,largo=()=>sec.offsetHeight-fix.offsetHeight;
-const paso=t=>{raf=0;if(!M.matches||(pausa&&R.matches)){d=-1;return}const r=sec.getBoundingClientRect(),m=fijo===null?c((arriba()-r.top)/(largo()||1))*N:fijo,dt=Math.min(.05,Math.max(0,(t-t0)/1000));t0=t;
- if(d<0||R.matches||r.top>innerHeight||r.bottom<0)d=m;else{const k=(m-d)*(1-Math.exp(-dt/.22)),v=dt/seg;d+=Math.max(-v*3,Math.min(v,k));if(Math.floor(Math.min(m,N-.001))-Math.floor(d)>1&&d%1>.97)d=Math.floor(Math.min(m,N-.001));if(Math.abs(m-d)<.0015)d=m}
- const i=Math.min(N-1,Math.floor(d));bot.forEach((b,n)=>b.querySelector('.bar i,.tp-bar i').style.setProperty('--p',c((d-n)/(n===N-1?.9:1)).toFixed(4)));dibuja(i,d-i);if(d!==m)raf=requestAnimationFrame(paso)};
+/* r46 · portal: el scroll elige el paso; al entrar, su animación corre sola y espera un mínimo (MIN) antes de pasar al siguiente */
+(()=>{const c=v=>Math.min(1,Math.max(0,v)),M=matchMedia('(max-width:767px),(min-height:560px)'),R=matchMedia('(prefers-reduced-motion:reduce)'),MIN=2100,SAL=220;
+const ritmo=(sec,fix,bot,N,pausa,dibuja)=>{let i=-1,el=0,sal=0,pb=0,raf=0,t0=0,fijo=null,tf=0;const arriba=()=>parseFloat(getComputedStyle(fix).top)||0,largo=()=>sec.offsetHeight-fix.offsetHeight;
+const paso=t=>{raf=0;if(!M.matches||(pausa&&R.matches)){i=-1;return}const r=sec.getBoundingClientRect(),H=innerHeight,m=fijo===null?c((arriba()-r.top)/(largo()||1))*N:fijo,k=Math.min(N-1,Math.floor(m)),dt=Math.min(100,Math.max(0,t-t0));t0=t;let sigue=true;
+ if(i<0||R.matches||r.top>H||r.bottom<0){i=k;sal=0;el=R.matches||m>=N?MIN:0;pb=c(m-i);sigue=false}
+ else{if(r.top<H*.35)el+=dt;else sigue=false;
+  if(sal||(k>i&&el>=MIN)){sal+=dt;if(sal>=SAL){sal=0;if(k>i){i++;el=0;pb=0}else el=MIN}}else if(k<i&&el>300){i--;el=MIN;pb=1}
+  const q=Math.min(c((m-i)/(i===N-1?.9:1)),el/MIN);pb+=(q-pb)*(1-Math.exp(-dt/110));if(Math.abs(q-pb)<.002)pb=q;if(el>=MIN+600&&!sal&&k===i&&pb===q)sigue=false}
+ bot.forEach((b,n)=>b.querySelector('.bar i,.tp-bar i').style.setProperty('--p',(n<i?1:n>i?0:pb).toFixed(4)));dibuja(i,el,sal/SAL);if(sigue)raf=requestAnimationFrame(paso)};
 const va=()=>{if(!raf){t0=performance.now();raf=requestAnimationFrame(paso)}},suelta=()=>{if(fijo!==null){fijo=null;clearTimeout(tf);va()}};
-sec.addEventListener('click',e=>{const i=bot.indexOf(e.target.closest('button'));if(i<0||!e.isTrusted||!M.matches||(pausa&&R.matches))return;e.stopPropagation();fijo=d=i+.06;clearTimeout(tf);tf=setTimeout(suelta,1200);va();scrollTo({top:sec.getBoundingClientRect().top+scrollY-arriba()+largo()*(i+.06)/N,behavior:'smooth'})},true);
+sec.addEventListener('click',e=>{const n=bot.indexOf(e.target.closest('button'));if(n<0||!e.isTrusted||!M.matches||(pausa&&R.matches))return;e.stopPropagation();i=n;el=sal=pb=0;fijo=n+.06;clearTimeout(tf);tf=setTimeout(suelta,1200);va();scrollTo({top:sec.getBoundingClientRect().top+scrollY-arriba()+largo()*(n+.06)/N,behavior:'smooth'})},true);
 ['wheel','touchstart'].forEach(e=>addEventListener(e,suelta,{passive:true}));addEventListener('scroll',va,{passive:true});addEventListener('resize',va);M.addEventListener('change',va);va()};
-/* las tres tarjetas: el toque, la firma y el aviso avanzan con el recorrido; la entrada de la tarjeta corre sola */
+/* las tres tarjetas: la entrada corre sola; el toque, la firma y el aviso, comprimidos para verse en 1,3 s */
 const tp=document.querySelector('.tpsec'),it=[...tp.querySelectorAll('.tp-i')],sc=[...tp.querySelectorAll('.sc')],cg=tp.querySelector('.cg-in');
-ritmo(tp,tp.querySelector('.wrap'),it,3,3.6,false,(i,u)=>{if(!it[i].classList.contains('on'))it[i].click();if(R.matches)return;cg.style.opacity=i<2?c((1-u)/.08).toFixed(3):'';sc[i].getAnimations({subtree:true}).forEach(a=>{const e=a.effect.getTiming();if(!a.animationName||(e.delay<1000&&e.duration<6000))return;a.pause();a.currentTime=1100+u*4900})});
+ritmo(tp,tp.querySelector('.wrap'),it,3,false,(i,el,s)=>{if(!it[i].classList.contains('on'))it[i].click();if(R.matches)return;cg.style.opacity=s?(1-s).toFixed(3):'';sc[i].getAnimations({subtree:true}).forEach(a=>{const e=a.effect.getTiming();if(!a.animationName||(e.delay<1000&&e.duration<6000))return;a.pause();a.currentTime=Math.min(5900,1100+Math.max(0,el-300)*3)})});
 const pp=document.querySelector('.sec.pp');const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;io.disconnect();pp.querySelectorAll('.mph-view img').forEach(i=>{i.loading='eager';i.decode().catch(()=>{})})},{rootMargin:'150% 0px'});io.observe(pp);
-ritmo(pp,pp.querySelector('.pp-grid'),[...pp.querySelectorAll('.pp-st')],3,4.2,true,(i,u)=>pp.ppScroll(i,u))})();
+ritmo(pp,pp.querySelector('.pp-grid'),[...pp.querySelectorAll('.pp-st')],3,true,(i,el,s)=>pp.ppScroll(i,s?5:el<350?0:el<560?1:el<700?2:el<1200?3:4))})();
 </script>
 </body>
 </html>
