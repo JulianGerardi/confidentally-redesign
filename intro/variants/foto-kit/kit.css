@@ -12,6 +12,7 @@
 .fi-skip:focus-visible{outline:2px solid #1d56bc;outline-offset:3px}
 .fi-h1{position:absolute;margin:0;transform-origin:0 0;font-family:var(--serif);font-weight:350;font-optical-sizing:auto;text-wrap:balance}
 .fi-h1 span{color:inherit}
+@media (min-width:768px){.fi-h1 span{display:block}}
 .fi-tinta{position:absolute;inset:0;background:linear-gradient(120deg,#1d56bc,#2f86d6);mix-blend-mode:multiply}
 .fi-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgb(6 20 60/.86),rgb(6 20 60/.62) 38%,rgb(6 20 60/.05) 78%)}
 .fi-big{position:absolute;left:0;right:0;top:50%;margin:-.55em 0 0;text-align:center;font-family:var(--serif);font-weight:350;font-size:min(18vw,300px);line-height:1;letter-spacing:-.05em;color:#1d56bc}
