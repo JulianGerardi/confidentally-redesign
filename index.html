@@ -21,8 +21,8 @@
 <meta name="description" content="Cloud-based clinical records for dental practices. Chart in real time or after the visit, get consents signed on screen and close every visit with a signed note. HIPAA compliant.">
 <script>document.documentElement.classList.add('js','intro-wait')</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<!-- default intro: intro/variants/mouth/; ?intro=<key> loads another variant, ?intro=current the previous intro/ (gallery: intro-variants.html) -->
-<script>{const k=new URLSearchParams(location.search).get('intro'),v=k=='current'?'':['medilens','dentalo','oravieo','smilix','vista','mouth','logo','ia','ib','ic','nombre','lente','papeles'].includes(k)?k:'lente',d=v?`intro/variants/${v}/`:'intro/';document.documentElement.dataset.introKey=v||'current';window.__introDir=d;document.write(`<link rel="modulepreload" href="${d}intro.js">${['nombre','lente','papeles'].includes(v)?'<link rel="preload" href="img/app/h0.webp" as="image"><link rel="preload" href="img/fotos/consulta.jpg" as="image">':['logo','ia','ib','ic'].includes(v)?'<link rel="preload" href="intro/logo-white.png" as="image">':`<link rel="preload" href="${v=='smilix'?d+'tooth':'intro/molar'}.bin" as="fetch" crossorigin>`}<link rel="preload" href="intro/logo-${v=='oravieo'?'white':'full'}.png" as="image"><link rel="stylesheet" href="${d}intro.css">`)}</script>
+<!-- default intro: intro/variants/clinica/; ?intro=<key> loads another variant, ?intro=current the previous intro/ (gallery: intro-variants.html) -->
+<script>{const k=new URLSearchParams(location.search).get('intro'),v=k=='current'?'':['medilens','dentalo','oravieo','smilix','vista','mouth','logo','ia','ib','ic','nombre','lente','papeles','clinica'].includes(k)?k:'clinica',d=v?`intro/variants/${v}/`:'intro/';document.documentElement.dataset.introKey=v||'current';window.__introDir=d;document.write(v=='clinica'?`<link rel="modulepreload" href="${d}intro.js"><link rel="modulepreload" href="intro/variants/foto-kit/logo.js"><link rel="preload" as="image" href="img/fotos/consulta-ancha.webp" media="(max-width:960px),(max-width:1180px) and (max-aspect-ratio:9/10)"><link rel="preload" as="image" href="img/fotos/consulta-hero.webp" imagesrcset="img/fotos/consulta-hero-m.webp 2200w,img/fotos/consulta-hero.webp 4400w" imagesizes="(min-width:1921px) calc(55vw + 1848px),152vw" media="(min-width:1181px),(min-width:961px) and (min-aspect-ratio:901/1000)"><link rel="stylesheet" href="${d}intro.css">`:`<link rel="modulepreload" href="${d}intro.js">${['nombre','lente','papeles'].includes(v)?'<link rel="preload" href="img/app/h0.webp" as="image"><link rel="preload" href="img/fotos/consulta.jpg" as="image">':['logo','ia','ib','ic'].includes(v)?'<link rel="preload" href="intro/logo-white.png" as="image">':`<link rel="preload" href="${v=='smilix'?d+'tooth':'intro/molar'}.bin" as="fetch" crossorigin>`}<link rel="preload" href="intro/logo-${v=='oravieo'?'white':'full'}.png" as="image"><link rel="stylesheet" href="${d}intro.css">`)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Serif:opsz,wght@8..144,300..500&display=swap" rel="stylesheet">
@@ -3500,6 +3500,45 @@ html[lang=es] .sx-portal.tpsec{--sh:128px}html[lang=es] .sec.pp{--sh:122px;--ph:
 @media (prefers-reduced-motion:reduce){.mn-w,.mn-w *{transition:none!important;animation:none!important}}
 
 /* r51 · el tramo fijo cambia de largo: que el navegador no corra la página por su cuenta */html{overflow-anchor:none}
+
+/* ===== r52 · hero: la foto ocupa todo, el texto va centrado sobre la pared y la nota abajo a la derecha ===== */
+html{scrollbar-gutter:stable} /* con barra clásica (Windows) el ancho y los vw miden lo mismo durante la intro y después */
+.s1{overflow:visible}
+/* --u: ancho de la foto sin la pared agregada (en ventanas bajas se achica para que la cabeza no quede detrás del menú: --tope); --fx: aire entre la cabeza del dentista y el borde; --nz: alto que ocupa la nota (la mano con la tablet termina justo arriba) */
+.hf{--e:cubic-bezier(.22,1,.36,1);--hh:clamp(600px,min(100svh,62.5vw),max(980px,46vw));--tope:calc((var(--hh) - var(--nz) - 78px)*3.689);--u:max(79vw,min(max(110vw,calc(var(--hh)*1.92)),var(--tope)));--fx:3.9vw;--nz:175px;--fondo:#c3c7c8;position:relative;height:var(--hh);overflow:clip;background:var(--fondo)}
+.hf-i{position:absolute;inset:0;overflow:hidden}.hf-i img{position:absolute;right:calc(var(--fx) - var(--u)*.153);top:max(calc(var(--hh) - var(--u)*.5625),min(0px,calc(var(--hh) - var(--nz) - var(--u)*.4365)));width:calc(var(--u)*1.375);max-width:none;height:auto}
+.hf-i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(236 243 253/.8),rgb(236 243 253/.7) 26%,rgb(236 243 253/0) 54%),linear-gradient(rgb(244 247 252/.8),rgb(244 247 252/0) 120px)}
+.hf>.col{position:relative;z-index:2;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;height:100%;padding-top:var(--hdr)}
+.hf-t{width:min(512px,46vw);padding-bottom:calc(var(--hh)*.02)}
+.hf h1{max-width:9em;margin:0 0 0 -.045em;font:350 clamp(47px,calc(var(--hh)*.074),70px)/1 var(--serif);letter-spacing:-.034em;color:var(--ink)}.hf h1 span{display:block;color:var(--blue)}
+.hf .lead{max-width:min(372px,33vw);margin:18px 0 0;font-size:17px;line-height:1.55;color:#3f4657;text-wrap:pretty}.hf .gx-cta{margin-top:20px}.hf .btn-secondary:not(:hover){background:rgb(255 255 255/.92)}
+/* monitores muy anchos: la foto deja de crecer con la pantalla y se corre a la derecha, así no se mete debajo del título */
+@media (min-width:1921px){.hf{--w:calc(100vw - 1920px);--hh:clamp(600px,min(100svh,62.5vw),calc(980px + var(--w)*.31));--u:max(74vw,min(max(calc(2112px + var(--w)*.4),calc(var(--hh)*1.92)),var(--tope)));--fx:min(calc(75px + var(--w)*.2),calc(var(--u)*.153))}}
+/* la nota: una línea por vez y la firma */
+.hf-n{position:absolute;right:0;bottom:28px}
+.hf-s{box-sizing:border-box;width:344px;padding:16px 18px 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgb(20 50 110/.06),0 26px 50px -22px rgb(10 24 54/.6);font:400 15px/1.4 Inter,system-ui,sans-serif;color:#0f1c38}.hf-s :is(i,em){font-style:normal}
+.hf-c{display:flex;align-items:center;gap:12px;padding-bottom:12px}.hf-c .av{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;font-size:14px}.hf-c span{display:grid}.hf-c b{font-size:16px;font-weight:600}.hf-c small{font-size:13px;color:#5a6785}
+.hf-c em{display:grid;justify-items:end;margin-left:auto}.hf-c em i{grid-area:1/1;padding:5px 11px;border-radius:8px;font-size:13px;font-weight:600;transition:opacity .3s,transform .5s var(--e)}.hf-c .e0{background:#eef2f8;color:#4a5671}.hf-c .e1{background:#e3f4ea;color:#166b40;opacity:0;transform:scale(.9)}
+.hf-l{position:relative;height:46px;border-top:1px solid #e8eef8}.hf-l>*{position:absolute;left:0;top:14px;margin:0;font-size:16px;line-height:1.4;font-weight:500;opacity:0;filter:blur(6px);transform:translateY(8px);transition:opacity .35s ease,filter .45s ease,transform .5s var(--e)}
+.hf-l img{top:16px;width:170px;height:auto;filter:none;transform:none;clip-path:inset(-10% 100% -20% 0);transition:opacity .25s ease,clip-path 1.2s cubic-bezier(.5,0,.3,1) .25s}
+.hf[data-hp="1"] .q1,.hf[data-hp="2"] .q2,.hf[data-hp="3"] .q3{opacity:1;filter:none;transform:none;transition-delay:.12s}.hf:is([data-hp="5"],[data-hp="6"]) .hf-l img,html:not(.js) .hf-l img{opacity:1;clip-path:inset(-10% 0 -20% 0)}
+.hf[data-hp="6"] .e0,html:not(.js) .hf-c .e0{opacity:0;transform:scale(.9)}.hf[data-hp="6"] .e1,html:not(.js) .hf-c .e1{opacity:1;transform:none}
+@media (min-width:961px) and (max-height:760px),(min-width:961px) and (max-width:1279px) and (min-aspect-ratio:9/10){.hf{--nz:155px}.hf-n{bottom:24px}.hf-s{width:316px;padding:13px 16px 9px}.hf-c{padding-bottom:10px}.hf-l{height:42px}.hf-l>*{top:12px}}
+/* tablet parada (también las de 13 pulgadas) y celular: texto arriba, foto más grande abajo, la nota asoma por el borde. --o: cuánto asoma; --bruma: hasta dónde se funde la foto con el fondo (la intro usa las dos) */
+@media (max-width:960px),(max-width:1180px) and (max-aspect-ratio:9/10){.hf{--u:135vw;--fx:11.4vw;--o:max(26px,calc(154px - var(--u)*.126));--bruma:34%;--fondo:linear-gradient(#edf2f8,#dfe5ec 46%,#cfd4d7 calc(100% - var(--o)),var(--page) calc(100% - var(--o)));display:flex;flex-direction:column;height:auto;padding-bottom:var(--o);overflow:visible}
+.hf>.col{position:static;display:block;height:auto;padding-top:calc(var(--hdr) + 56px)}.hf-t{position:relative;z-index:2;width:auto;padding:0}.hf h1{max-width:none;font-size:58px}.hf .lead{max-width:500px}
+.hf-i{position:relative;order:2;inset:auto;height:calc(var(--u)*.5625);margin-top:-132px;-webkit-mask:linear-gradient(transparent,#000 var(--bruma));mask:linear-gradient(transparent,#000 var(--bruma))}.hf-i img{top:0;width:var(--u)}.hf-i::after{display:none}
+.hf-n{right:var(--gut);bottom:12px;z-index:3}}
+@media (max-width:767px){.hf{--u:min(225vw,calc(640px + 62vw));--fx:min(20vw,calc(40px + 9vw))}.hf>.col{padding-top:calc(var(--hdr) + 40px)}.hf h1{font-size:min(11.9vw,50px)}.hf .lead{max-width:560px;margin-top:20px}.hf .gx-cta{margin-top:26px}
+.hf-i{margin-top:calc(14px - var(--u)*.0737)}.hf-n{right:20px}.hf-s{width:min(306px,calc(100vw - 40px))}}
+@media (max-width:560px){.hf .gx-cta a{width:100%}}
+@media (max-width:359px){.hf-n{left:20px}.hf-s{padding:13px 14px 9px}.hf-c{gap:10px;padding-bottom:10px}.hf-c small{white-space:nowrap;font-size:12px}.hf-l{height:42px}}
+/* entrada: la intro termina con la foto y el título ya en su lugar; lo demás sube después */
+html.js .hf-t>*{transition:opacity .8s cubic-bezier(.23,1,.32,1),transform 1s cubic-bezier(.23,1,.32,1)}html.js .hf-t>:nth-child(2){transition-delay:.08s}html.js .hf-t>:nth-child(3){transition-delay:.16s}
+html.js .hf-n{transition:opacity .7s cubic-bezier(.23,1,.32,1) .34s,transform 1s cubic-bezier(.23,1,.32,1) .34s}
+.intro-wait .hf{background:none}.intro-wait .hf-i{opacity:0}.intro-wait .hf-t>*{opacity:0;transform:translateY(18px)}.intro-wait .hf-n{opacity:0;transform:translateY(34px)}
+html.fi-tit .hf-t>h1{opacity:1!important;transform:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.hf,.hf *{transition:none!important;animation:none!important}}
 /* r34 · botón de idioma */
 .idi{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 8px;border-radius:8px;font:500 14px/1 Inter,sans-serif;color:var(--ink-soft);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .idi .i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}
@@ -3526,7 +3565,7 @@ const fail = (e) => { document.documentElement.classList.remove('intro-wait'); r
 // the hero rises while the intro fades over it
 root.addEventListener('intro:reveal', () => document.documentElement.classList.remove('intro-wait'), { once: true });
 window.__introPending = true;
-import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mountIntro(root, { logoDestino: document.querySelector('.nav-logo img') }); } catch (e) { fail(e); } }, fail);
+import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { Promise.resolve().then(() => m.mountIntro(root, { logoDestino: document.querySelector('.nav-logo img') })).catch(fail); }, fail);
 </script>
 <script>addEventListener('load', () => { const r = document.getElementById('intro-root'); if (r && !r.firstElementChild && !window.__introPending) { r.remove(); document.documentElement.classList.remove('intro-wait'); } });</script>
 <a class="skip" href="#main">Skip to content</a>
@@ -3605,17 +3644,12 @@ import(`./${window.__introDir || 'intro/'}intro.js`).then((m) => { try { m.mount
 <a class="btn btn-secondary xl" href="https://juliangerardi.github.io/red-dental-studio/#/login">Log in</a>
 </div>
 </div>
-<div class="gx-hero"><div class="gx-ht">
+<div class="hf"><div class="hf-i" aria-hidden="true"><picture><source media="(max-width:960px),(max-width:1180px) and (max-aspect-ratio:9/10)" srcset="img/fotos/consulta-ancha.webp"><img src="img/fotos/consulta-hero.webp" srcset="img/fotos/consulta-hero-m.webp 2200w,img/fotos/consulta-hero.webp 4400w" sizes="(min-width:1921px) calc(55vw + 1848px),152vw" alt="" width="4400" height="1800" fetchpriority="high"></picture></div><div class="col"><div class="hf-t">
 <h1>Every visit documented. <span>Every decision defended.</span></h1>
 <p class="lead">Cloud-based clinical records for dental practices. Chart in real time or after the visit, get consents signed on screen, and close every visit with a signed note. HIPAA compliant.</p>
 <div class="gx-cta"><a class="btn btn-primary xl" href="mailto:info@confidentally.com?subject=Demo%20request">Book a demo<svg class="i i-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
 <a class="btn btn-secondary xl" href="tel:+19543106351"><svg class="i" aria-hidden="true"><use href="#phone"/></svg>Call +1 (954) 310-6351</a></div>
-</div>
-<div class="gx-col" aria-hidden="true"><i class="p1"><img src="img/fotos/consulta.jpg" alt="" width="2880" height="2160"></i><i class="p2"></i>
-<div class="gx-win"><span class="gx-dots"><i></i><i></i><i></i></span><div class="gx-app" data-lu data-app="h" aria-hidden="true"><div class="cam" style="aspect-ratio:1920/1200"><img src="img/app/h0.webp" alt="" width="1920" height="1200" decoding="async" class=on><img src="img/app/h1.webp" alt="" width="1920" height="1200" decoding="async"><img src="img/app/h2.webp" alt="" width="1920" height="1200" decoding="async"><img src="img/app/h3.webp" alt="" width="1920" height="1200" decoding="async"><i class="ve"></i><i class="lu"></i><svg class="cu" viewBox="0 0 24 24"><use href="#uxcur"/></svg><i class="tp"></i></div></div></div>
-</div>
-<div class="hz" aria-hidden="true"><img class="hz-a" src="img/fotos/agua.jpg" alt="" width="1920" height="1440"><div class="hz-f"><img src="img/nota/firma-bloque.webp" alt="" width="722" height="250"><span><svg viewBox="0 0 12 12"><path d="m2.2 6.4 2.6 2.5 5-5.6"/></svg>Clinical note signed</span></div></div>
-</div>
+</div><div class="hf-n" data-ui aria-hidden="true"><div class="hf-s"><div class="hf-c"><i class="av">AV</i><span><b>Abril Viola</b><small>Visit note, 9:25 AM</small></span><em><i class="e0">Draft</i><i class="e1">Signed</i></em></div><div class="hf-l"><p class="q1">Tooth 14, occlusal caries</p><p class="q2">Composite, D2391</p><p class="q3">Consent signed on screen</p><img src="img/nota/firma.webp" alt="" width="404" height="57"></div></div></div></div></div>
 </header>
 
 <main id="main">
@@ -4893,6 +4927,15 @@ addEventListener('wheel',toca,{passive:true});addEventListener('touchmove',toca,
 addEventListener('keydown',e=>{if([' ','PageDown','ArrowDown'].includes(e.key))toca();else if(['End','Home','Tab'].includes(e.key)){libre=true;ent=-1e9;ult=performance.now()}});
 addEventListener('click',e=>{if(e.target.closest('a[href*="#"],button')){libre=true;ent=-1e9;ult=performance.now()}},true);
 let an=innerWidth;addEventListener('resize',()=>{if(an===innerWidth&&matchMedia('(pointer:coarse)').matches)return va();an=innerWidth;Z.forEach(z=>{if(z.ex)largo(z,0)});va()})})();
+
+/* r52 · hero: la nota se escribe y se firma en bucle mientras se ve; arranca cuando termina la intro */
+(()=>{const h=document.querySelector('.hf');if(!h)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){h.dataset.hp=6;return}
+const d=document.documentElement,T=[900,700,700,500,0,1500,5200];let n=0,ve=false;
+new IntersectionObserver(e=>{ve=e[e.length-1].isIntersecting}).observe(h.querySelector('.hf-n'));
+const va=()=>setTimeout(()=>{if(ve&&!document.hidden){n=n===6?0:n===3?5:n+1;n?h.dataset.hp=n:delete h.dataset.hp}va()},T[n]),ya=()=>!d.classList.contains('intro-wait');
+if(ya())va();else new MutationObserver((m,o)=>{if(ya()){o.disconnect();va()}}).observe(d,{attributes:true,attributeFilter:['class']})})();
+/* tablet: con la página ya cargada baja la foto de la otra orientación, así al girar no queda mal encuadrada */
+addEventListener('load',()=>setTimeout(()=>{const p=document.querySelector('.hf-i picture');if(!p||Math.min(screen.width,screen.height)<600||!matchMedia('(pointer:coarse)').matches)return;const m=p.querySelector('img'),i=new Image();if(/ancha/.test(m.currentSrc)){i.sizes=m.sizes;i.srcset=m.srcset}else i.src=p.querySelector('source').srcset},2500));
 </script>
 </body>
 </html>

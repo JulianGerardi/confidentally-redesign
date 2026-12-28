@@ -1,0 +1,16 @@
+/* Intro "clinica": el logo es una ventana a la foto del hero. Ver intro.js */
+#intro-root{position:absolute!important;height:0!important;min-height:0!important;margin:0!important}
+.fi{pointer-events:auto;position:fixed;inset:0;z-index:60;overflow:hidden;contain:strict;cursor:default;--serif:"Roboto Serif","Iowan Old Style",Georgia,serif;color:#09090b;-webkit-font-smoothing:antialiased}
+.fi *{box-sizing:border-box}
+.fi path{transform-box:fill-box}
+.fi-bg,.fi-ph,.fi-tinta,.fi-scrim,.fi-tapa{position:absolute;inset:0}
+.fi-bg{background:#fafbfe}
+.fi-ph{z-index:1;overflow:hidden}
+.fi-m{position:absolute;transform-origin:0 0;will-change:transform}.fi-m img{position:absolute;inset:0;width:100%;height:100%;max-width:none;will-change:transform}
+.fi-caja,.fi-caja>i{position:absolute;overflow:hidden}
+.fi-tinta{background:linear-gradient(120deg,#1d56bc,#2f86d6);mix-blend-mode:multiply}
+.fi-scrim{background:linear-gradient(90deg,rgb(6 20 60/.86),rgb(6 20 60/.62) 38%,rgb(6 20 60/.05) 78%)}
+.fi-tapa{z-index:3}.fi-tapa svg{position:absolute;inset:0}
+.fi-h1{position:absolute;z-index:4;margin:0;transform-origin:0 0;font-family:var(--serif);font-weight:350;font-optical-sizing:auto;text-wrap:balance}.fi-h1 span{display:block}
+.fi-skip{all:unset;position:absolute;z-index:9;right:28px;bottom:24px;padding:9px 16px;border-radius:99px;background:rgb(255 255 255/.86);box-shadow:0 0 0 1px rgb(15 30 60/.1);font:500 13px/1.3 Inter,sans-serif;color:#3f3f46;cursor:pointer}
+.fi-skip:focus-visible{outline:2px solid #1d56bc;outline-offset:3px}
